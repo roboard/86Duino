@@ -76,6 +76,35 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
   }
 
+  private static boolean oldCustomKeyChecked;
+
+  /**
+   * Once per IDE run: a Custom key that an older version stored as
+   * OPENAI_API_KEY gets its own name (so an OpenAI key is never sent to a
+   * Custom server). Done in the background; a new conversation waits for it
+   * as for settings saved with OK.
+   */
+  static void moveOldCustomKey() {
+    if (oldCustomKeyChecked) {
+      return;
+    }
+    oldCustomKeyChecked = true;
+    AiSettings s = AiSettings.load();
+    HermesBundle bundle = HermesBundle.forHome(s.homePath);
+    if (!bundle.isInstalled() || !bundle.hasOldCustomKey(s)) {
+      return;
+    }
+    CompletableFuture<Void> previous = pendingSave;
+    pendingSave = previous.handle((v, t) -> null).thenRunAsync(() -> {
+      try {
+        bundle.moveOldCustomKey();
+      } catch (Exception e) {
+        System.err.println("Could not move the Custom API key: " + e);
+      }
+    });
+    pendingSave.whenComplete((v, t) -> SwingUtilities.invokeLater(AiPreferencesPanel::refreshAllEditors));
+  }
+
   private final boolean installed = HermesBundle.getDefault().isInstalled();
 
   private final JComboBox<AiSettings.Provider> providerCombo = new JComboBox<>(AiSettings.PROVIDERS.toArray(new AiSettings.Provider[0]));
@@ -395,7 +424,10 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     modelCombo.setSelectedItem("");
     baseUrlLabel.setVisible(p.needsBaseUrl);
     baseUrlField.setVisible(p.needsBaseUrl);
-    fillTrialKey(p);
+    if (p.needsBaseUrl && baseUrlField.getText().trim().isEmpty()) {
+      // the local llama.cpp server we suggest; a URL saved before is shown as it is
+      baseUrlField.setText(AiSettings.DEFAULT_CUSTOM_BASE_URL);
+    }
     updateKeyStatus();
     if (!loading) {
       // with a saved key for this provider, list its models and pick the newest
@@ -442,36 +474,13 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     return p != null && p.apiKeyEnv.equals(storedKeyEnv);
   }
 
-  /** Shown with the free trial key: the users' code goes to Google's free tier. */
-  private static String trialDataNotice() {
-    return tr("Please note: under the terms of Google's free tier, what you send (including your code) may be used by Google to improve its products.");
-  }
-
-  private static boolean isTrialKey(String key) {
-    for (AiSettings.Provider p : AiSettings.PROVIDERS) {
-      if (p.trialKey != null && p.trialKey.equals(key)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   /**
-   * Fills in 86Duino's free trial key when this provider has one and the user
-   * has no own key for it; removes a trial key that belongs to another provider.
+   * Lists the models only with a saved key (or the saved Custom server, which
+   * may need no key): a typed key or a new server is listed after Test Connection.
    */
-  private void fillTrialKey(AiSettings.Provider p) {
-    String typed = typedKey();
-    if (p.trialKey != null && !hasSavedKeyFor(p) && typed.isEmpty()) {
-      apiKeyField.setText(p.trialKey);
-    } else if (isTrialKey(typed) && !typed.equals(p.trialKey)) {
-      apiKeyField.setText("");
-    }
-  }
-
-  /** Lists the models only with a saved key: a typed key is listed after Test Connection. */
   private void loadModelsWithSavedKey(boolean pickNewest) {
-    if (hasSavedKeyFor(selectedProvider())) {
+    AiSettings.Provider p = selectedProvider();
+    if (hasSavedKeyFor(p) || (p != null && p.keyOptional() && isSavedServer(p))) {
       loadModels(pickNewest);
     } else {
       modelStatus.setForeground(Color.GRAY);
@@ -479,12 +488,17 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
   }
 
+  /** The Custom server in the Base URL box is the one saved with OK. */
+  private boolean isSavedServer(AiSettings.Provider p) {
+    String url = baseUrlField.getText().trim();
+    return p == loaded.getProvider() && !url.isEmpty() && url.equals(loaded.baseUrl.trim());
+  }
+
   private void homeChanged() {
     String env = currentBundle().storedApiKeyEnv();
     boolean same = env == null ? storedKeyEnv == null : env.equals(storedKeyEnv);
     storedKeyEnv = env;
     if (!same) {
-      fillTrialKey(selectedProvider());
       updateKeyStatus();
       loadModelsWithSavedKey(false);
     } else {
@@ -507,24 +521,21 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     if (p == null) {
       return;
     }
-    String typed = typedKey();
-    if (p.trialKey != null && hasSavedKeyFor(p) && typed.isEmpty()
-               && p.trialKey.equals(currentBundle().readEnvValue(p.apiKeyEnv))) {
-      apiKeyStatus.setForeground(GREEN);
-      apiKeyStatus.setText(tr("Using the free trial API key provided by 86Duino (shared usage limits).") + "\n" + trialDataNotice());
-      removeKeyButton.setVisible(true);
-    } else if (p.trialKey != null && p.trialKey.equals(typed)) {
-      apiKeyStatus.setForeground(GREEN);
-      apiKeyStatus.setText(tr("The free trial API key provided by 86Duino is filled in (shared usage limits). Press Test Connection, then OK.")
-                           + "\n" + trialDataNotice());
-      removeKeyButton.setVisible(false);
-    } else if (storedKeyEnv == null) {
+    if (storedKeyEnv == null) {
       apiKeyStatus.setForeground(Color.GRAY);
-      apiKeyStatus.setText(tr("No API key saved yet. Enter one, press Test Connection, then OK."));
+      apiKeyStatus.setText(p.keyOptional()
+          ? tr("A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK.")
+          : tr("No API key saved yet. Enter one, press Test Connection, then OK."));
       removeKeyButton.setVisible(false);
     } else if (storedKeyEnv.equals(p.apiKeyEnv)) {
       apiKeyStatus.setForeground(GREEN);
       apiKeyStatus.setText(tr("An API key is saved. Leave the field empty to keep it."));
+      removeKeyButton.setVisible(true);
+    } else if (p.keyOptional()) {
+      // another provider's key is kept for that provider, never sent to this server
+      apiKeyStatus.setForeground(Color.GRAY);
+      apiKeyStatus.setText(I18n.format(tr("The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."),
+                                       providerLabelForEnv(storedKeyEnv)));
       removeKeyButton.setVisible(true);
     } else {
       apiKeyStatus.setForeground(RED);
@@ -573,7 +584,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
       return;
     }
     String key = keyForRequests();
-    if (key.isEmpty() || (p.needsBaseUrl && baseUrlField.getText().trim().isEmpty())) {
+    if ((key.isEmpty() && !p.keyOptional()) || (p.needsBaseUrl && baseUrlField.getText().trim().isEmpty())) {
       modelStatus.setForeground(Color.GRAY);
       modelStatus.setText(tr("After Test Connection succeeds, the models this API key can use are listed here."));
       return;
@@ -809,9 +820,8 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
     // No model or Base URL yet is fine: OK saves what is set, the AI panel asks for the rest.
     String key = typedKey();
-    // A key the user typed must pass Test Connection before it is saved; say so. The
-    // auto-filled trial key is simply not saved until it was tested (it is filled in again).
-    if (!key.isEmpty() && !isTrialKey(key) && !verificationKey(key).equals(verified)) {
+    // A key the user typed must pass Test Connection before it is saved; say so.
+    if (!key.isEmpty() && !verificationKey(key).equals(verified)) {
       return tr("The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK.");
     }
     File home = new File(homeField.getText().trim());
@@ -829,7 +839,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     AiSettings s = collect();
     s.save();
     String typed = typedKey();
-    // only a key that passed Test Connection is stored (an untested trial key is not)
+    // only a key that passed Test Connection is stored
     String key = !typed.isEmpty() && verificationKey(typed).equals(verified) ? typed : "";
     boolean hermesChanged = !s.runtimeSignature().equals(loaded.runtimeSignature()) || !key.isEmpty();
     if (!hermesChanged) {
@@ -891,7 +901,6 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
       modelCombo.setModel(new DefaultComboBoxModel<>());
       modelCombo.setSelectedItem(model);
       loadModelsWithSavedKey(false);
-      fillTrialKey(selectedProvider());
       updateKeyStatus();
       refreshAllEditors();
     }));
@@ -928,6 +937,34 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     refreshAllEditors();
   }
 
+  /**
+   * "Yes" to the local AI server found by the AI panel: saved as if Custom with
+   * this Base URL and model, and no API key, were chosen here and OK pressed.
+   */
+  static void saveLocalServer(String baseUrl, String model) {
+    AiSettings s = AiSettings.load();
+    s.provider = AiSettings.findProvider("custom").id;
+    s.baseUrl = baseUrl;
+    s.model = model;
+    s.save();
+    HermesBundle bundle = HermesBundle.forHome(s.homePath);
+    CompletableFuture<Void> previous = pendingSave;
+    pendingSave = previous.handle((v, t) -> null).thenRunAsync(() -> {
+      try {
+        bundle.applySettings(s, null, false);
+      } catch (Exception e) {
+        SwingUtilities.invokeLater(() -> Base.showWarning(tr("AI Assistant"),
+            tr("Could not save the AI settings:") + "\n" + e.getMessage(), null));
+        throw new RuntimeException(e);
+      }
+    });
+    pendingSave.whenComplete((v, t) -> SwingUtilities.invokeLater(() -> {
+      AiChatPanel.forgetModelLists();
+      refreshAllEditors();
+    }));
+    refreshAllEditors();
+  }
+
   /** True while settings saved with OK are still being written. */
   public static boolean isSaving() {
     return !pendingSave.isDone();
@@ -956,7 +993,8 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
     String typed = typedKey();
     String key = keyForRequests();
-    if (key.isEmpty()) {
+    if (key.isEmpty() && !p.keyOptional()) {
+      // (a Custom server, e.g. llama.cpp, is tested without a key)
       showTestResult(false, tr("Please enter an API key first."));
       return;
     }

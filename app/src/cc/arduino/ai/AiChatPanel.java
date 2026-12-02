@@ -148,10 +148,29 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private boolean fillingModels;
   /** The model list the model box shows, see {@link #modelLists}. */
   private CompletableFuture<List<String>> shownModels;
-  /** "Could not find any models on the network." in the conversation, taken away when the list is fetched again. */
+  /**
+   * "Could not find any models on the network." (with Retry), or for a local
+   * AI server "could not connect, looked for every 3 seconds", in the
+   * conversation; taken away when the list is fetched again.
+   */
   private Component modelNotice;
+  /**
+   * Counts the background looks for a local AI server that did not answer
+   * (every 3 seconds): a look of an older count stops. Changed on the event
+   * thread only.
+   */
+  private volatile int serverProbe;
+  /** Send waits for the local AI server's quick check. */
+  private boolean checkingServer;
+  /** The local AI server answered the check just now: send without checking again. */
+  private boolean serverChecked;
   /** "Retry", shown when the model list could not be fetched. */
   private final JButton retryButton = new JButton(tr("Retry"));
+  private final JButton openPrefsButton = new JButton(tr("Open AI Settings..."));
+  /** Counts the checks for the local AI server, so the answer of an older one (the panel closed since) is ignored. */
+  private int localServerCheck;
+  /** This panel set up the local AI server: says so once the chat is shown. */
+  private boolean localServerNotice;
   /** A text area, not an HTML label: HTML labels do not wrap Chinese text. */
   private final JTextArea setupText = new JTextArea();
   private final JPanel cards = new JPanel(new CardLayout());
@@ -437,8 +456,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     setupText.setFont(new JLabel().getFont());
     setupText.setBorder(null);
     setup.add(setupText, BorderLayout.NORTH);
-    JButton openPrefs = new JButton(tr("Open AI Settings..."));
-    openPrefs.addActionListener(e -> openSettings());
+    openPrefsButton.addActionListener(e -> openSettings());
     retryButton.addActionListener(e -> {
       pickFailedFor = null; // try the model list again
       refreshSetupState();
@@ -446,22 +464,37 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
     p.add(retryButton);
     p.add(Box.createHorizontalStrut(Theme.scale(6)));
-    p.add(openPrefs);
+    p.add(openPrefsButton);
     setup.add(p, BorderLayout.CENTER);
     cards.add(setup, CARD_SETUP);
     add(cards, BorderLayout.CENTER);
 
-    // the model list is fetched when the panel is opened (again, after it failed)
+    // the model list is fetched when the panel is opened (again, after it failed);
+    // without an API key, a local AI server is looked for each time it is opened
     addHierarchyListener(e -> {
-      if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+      if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) == 0) {
+        return;
+      }
+      if (isShowing()) {
         AiSettings settings = AiSettings.load();
         HermesBundle bundle = HermesBundle.getDefault();
         if (setupProblem(settings, bundle) == null) {
           showModelList(settings, bundle, true);
+          checkServerOnOpen(settings, bundle);
+        } else {
+          checkLocalServer();
         }
+      } else {
+        // closed: a check still running is ignored, and the next opening looks again
+        localServerCheck++;
+        // the same for the local AI server looked for every 3 seconds (its note goes with it)
+        serverProbe++;
+        chatView.removeNote(modelNotice);
+        modelNotice = null;
       }
     });
     PANELS.add(this);
+    AiPreferencesPanel.moveOldCustomKey(); // before the first check: it may still be stored the old way
     refreshSetupState();
   }
 
@@ -614,6 +647,11 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       if (isShowing()) {
         showModelList(settings, bundle, false);
       }
+      if (localServerNotice) {
+        localServerNotice = false;
+        appendNotice(I18n.format(tr("The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."),
+                                 AiSettings.DEFAULT_CUSTOM_BASE_URL).replace("&gt;", ">"));
+      }
       ((CardLayout) cards.getLayout()).show(cards, CARD_CHAT);
       newButton.setEnabled(true);
     } else {
@@ -628,13 +666,83 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     if (!bundle.isInstalled()) {
       return I18n.format(tr("The AI component (Hermes Agent) was not found in:<br>{0}"), bundle.getBundleDir().getAbsolutePath());
     }
-    if (!bundle.hasApiKey(s.getProvider().apiKeyEnv)) {
+    if (!bundle.keyReady(s.getProvider())) {
       return tr("The AI Assistant did not find an API key for the AI model. Please set it in Preferences &gt; AI.");
     }
     if (s.model == null || s.model.trim().isEmpty()) {
       return tr("No AI model is selected. Choose one in Preferences &gt; AI.");
     }
     return null;
+  }
+
+  // ------------------------------------------------------------------ local AI server
+
+  /** The saved settings have no API key (the hint the local AI server replaces). */
+  private static boolean noApiKey() {
+    HermesBundle bundle = HermesBundle.getDefault();
+    return bundle.isInstalled() && !bundle.keyReady(AiSettings.load().getProvider()) && !AiPreferencesPanel.isSaving();
+  }
+
+  /**
+   * Opened without an API key: asks the local AI server (llama.cpp's address)
+   * for its models in the background, while the "API key" hint is shown. When
+   * it answers, it is saved like OK in Preferences &gt; AI (Custom, that
+   * address, no API key, the server's first model); otherwise nothing changes.
+   */
+  private void checkLocalServer() {
+    if (!noApiKey()) {
+      return;
+    }
+    int check = ++localServerCheck;
+    Thread t = new Thread(() -> {
+      List<String> models = localServerModelList(AiSettings.DEFAULT_CUSTOM_BASE_URL);
+      SwingUtilities.invokeLater(() -> {
+        if (check != localServerCheck || !isShowing() || models.isEmpty() || !noApiKey()) {
+          return;
+        }
+        localServerNotice = true;
+        AiPreferencesPanel.saveLocalServer(AiSettings.DEFAULT_CUSTOM_BASE_URL, models.get(0));
+      });
+    }, "ai-local-server");
+    t.setDaemon(true);
+    t.start();
+  }
+
+  /** The models an OpenAI-compatible server at this address lists, or none within about 2 seconds. */
+  static List<String> localServerModelList(String baseUrl) {
+    return localServerModelList(baseUrl, null);
+  }
+
+  /** The same with the server's API key (sent when not empty). */
+  static List<String> localServerModelList(String baseUrl, String apiKey) {
+    List<String> models = new ArrayList<>();
+    try {
+      java.net.URL url = new java.net.URL(baseUrl.trim().replaceAll("/+$", "") + "/models");
+      java.net.HttpURLConnection con = (java.net.HttpURLConnection) url.openConnection(java.net.Proxy.NO_PROXY);
+      con.setConnectTimeout(2000);
+      con.setReadTimeout(2000);
+      if (apiKey != null && !apiKey.trim().isEmpty()) {
+        con.setRequestProperty("Authorization", "Bearer " + apiKey.trim());
+      }
+      try {
+        if (con.getResponseCode() != 200) {
+          return models;
+        }
+        try (java.io.InputStream in = con.getInputStream()) {
+          for (JsonNode m : new com.fasterxml.jackson.databind.ObjectMapper().readTree(in).path("data")) {
+            String id = m.path("id").asText("").trim();
+            if (!id.isEmpty() && !models.contains(id)) {
+              models.add(id);
+            }
+          }
+        }
+      } finally {
+        con.disconnect();
+      }
+    } catch (Exception e) {
+      // not running (or not such a server): the "API key" hint stays
+    }
+    return models;
   }
 
   /** An automatic model choice is running (shared by all editor windows). */
@@ -652,7 +760,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   /** A key is saved, no model is, and the model list could not be fetched for it. */
   private static boolean modelListFailed(AiSettings s, HermesBundle bundle) {
     boolean modelMissing = s.model == null || s.model.trim().isEmpty();
-    return bundle.isInstalled() && modelMissing && bundle.hasApiKey(s.getProvider().apiKeyEnv)
+    return bundle.isInstalled() && modelMissing && bundle.keyReady(s.getProvider())
            && pickAttempt(s, bundle).equals(pickFailedFor);
   }
 
@@ -665,7 +773,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private static boolean pickModelAutomatically(AiSettings s, HermesBundle bundle) {
     AiSettings.Provider p = s.getProvider();
     boolean modelMissing = s.model == null || s.model.trim().isEmpty();
-    if (!bundle.isInstalled() || !modelMissing || !bundle.hasApiKey(p.apiKeyEnv)
+    if (!bundle.isInstalled() || !modelMissing || !bundle.keyReady(p)
         || (p.needsBaseUrl && (s.baseUrl == null || s.baseUrl.trim().isEmpty()))) {
       return false;
     }
@@ -737,6 +845,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     // a new list: the old "no models" line no longer holds (it comes back if this one fails too)
     chatView.removeNote(modelNotice);
     modelNotice = null;
+    serverProbe++;
     // until the list arrives: the model in use
     fillModels(java.util.Collections.singletonList(settings.model.trim()));
     CompletableFuture<List<String>> shown = list;
@@ -746,12 +855,186 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       }
       if (error != null) {
         fillModels(java.util.Collections.emptyList());
-        chatView.removeNote(modelNotice);
-        modelNotice = appendNotice(tr("Could not find any models on the network."));
+        if (isLocalServer(settings)) {
+          serverNotFound(settings, bundle, false);
+        } else {
+          chatView.removeNote(modelNotice);
+          modelNotice = chatView.addNote(tr("Could not find any models on the network."), false, tr("Retry"), this::retryModelList);
+          lastWasAssistantText = false;
+        }
       } else {
         fillModels(models);
       }
     }));
+  }
+
+  /** Retry in "Could not find any models on the network.": the list is fetched again. */
+  private void retryModelList() {
+    chatView.removeNote(modelNotice);
+    modelNotice = null;
+    AiSettings settings = AiSettings.load();
+    HermesBundle bundle = HermesBundle.getDefault();
+    if (setupProblem(settings, bundle) == null) {
+      showModelList(settings, bundle, true);
+    }
+  }
+
+  // ------------------------------------------------------------------ local AI server not running
+
+  /** How often a local AI server that does not answer is looked for again. */
+  private static final int SERVER_PROBE_MS = 3000;
+
+  /** An OpenAI-compatible server on this computer (llama.cpp and the like), not a cloud service. */
+  static boolean isLocalServer(AiSettings s) {
+    if (!s.getProvider().needsBaseUrl || s.baseUrl == null) {
+      return false;
+    }
+    try {
+      String host = new java.net.URL(s.baseUrl.trim()).getHost().toLowerCase(java.util.Locale.ROOT);
+      return host.equals("127.0.0.1") || host.equals("localhost") || host.equals("[::1]") || host.equals("::1");
+    } catch (java.net.MalformedURLException e) {
+      return false;
+    }
+  }
+
+  /**
+   * The local AI server did not answer (the model list, or the check before a
+   * message, which then was not sent): says so, and looks for it every 3
+   * seconds in the background; once it answers, the model list is shown.
+   */
+  private void serverNotFound(AiSettings settings, HermesBundle bundle, boolean messageNotSent) {
+    chatView.removeNote(modelNotice);
+    String text = messageNotSent
+                  ? tr("The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again.")
+                  : tr("Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs.");
+    modelNotice = appendNotice(I18n.format(text, settings.baseUrl.trim()));
+    int probe = ++serverProbe;
+    String key = pickAttempt(settings, bundle);
+    String url = settings.baseUrl;
+    String apiKey = bundle.readEnvValue(settings.getProvider().apiKeyEnv);
+    Thread t = new Thread(() -> {
+      long next = System.currentTimeMillis() + SERVER_PROBE_MS;
+      while (true) {
+        long wait = next - System.currentTimeMillis();
+        if (wait > 0) {
+          try {
+            Thread.sleep(wait);
+          } catch (InterruptedException e) {
+            return;
+          }
+        }
+        if (probe != serverProbe) {
+          return; // closed, or another list shown
+        }
+        next = System.currentTimeMillis() + SERVER_PROBE_MS;
+        List<String> models = localServerModelList(url, apiKey);
+        if (!models.isEmpty()) {
+          SwingUtilities.invokeLater(() -> serverFound(probe, key, models));
+          return;
+        }
+      }
+    }, "ai-server-probe");
+    t.setDaemon(true);
+    t.start();
+  }
+
+  /** The local AI server answers again: its models in the model box, and a line that says so. */
+  private void serverFound(int probe, String key, List<String> models) {
+    if (probe != serverProbe) {
+      return;
+    }
+    serverProbe++;
+    AiSettings settings = AiSettings.load();
+    HermesBundle bundle = HermesBundle.getDefault();
+    if (!pickAttempt(settings, bundle).equals(key) || setupProblem(settings, bundle) != null) {
+      return; // the settings changed meanwhile
+    }
+    chatView.removeNote(modelNotice);
+    modelNotice = null;
+    modelLists.put(key, CompletableFuture.completedFuture(models));
+    showModelList(settings, bundle, false);
+    appendNotice(I18n.format(tr("Connected to the local AI server {0}."), settings.baseUrl.trim()));
+  }
+
+  /**
+   * Opened with a local AI server whose model list was fetched before: it may
+   * have been stopped since, so a quick look; when it does not answer, the
+   * same as a list that failed (says so, looked for every 3 seconds).
+   */
+  private void checkServerOnOpen(AiSettings settings, HermesBundle bundle) {
+    CompletableFuture<List<String>> list = shownModels;
+    if (!isLocalServer(settings) || list == null || !list.isDone() || list.isCompletedExceptionally()) {
+      return; // fetched now: a failure says so itself
+    }
+    int probe = serverProbe;
+    String url = settings.baseUrl;
+    String apiKey = bundle.readEnvValue(settings.getProvider().apiKeyEnv);
+    Thread t = new Thread(() -> {
+      boolean running = !localServerModelList(url, apiKey).isEmpty();
+      SwingUtilities.invokeLater(() -> {
+        if (!running && probe == serverProbe && shownModels == list && isShowing()) {
+          serverNotFound(settings, bundle, false);
+        }
+      });
+    }, "ai-server-check");
+    t.setDaemon(true);
+    t.start();
+  }
+
+  /** "Could not connect ..., the message was not sent." (a cloud service, a Custom server elsewhere), or null. */
+  private Component sendNotice;
+
+  /**
+   * Before a message: a quick look whether the AI service can be reached (at
+   * most about 2 seconds on this computer, 3 elsewhere), so the message does
+   * not wait for Hermes' retries (minutes) when the network is down or the
+   * server was not started. Send goes on when it answers. A server on this
+   * computer must list its models, and is looked for every 3 seconds when it
+   * does not; others (the company network, cloud services) need only accept
+   * the connection (see {@link ServerCheck}).
+   */
+  private void checkServerThenSend(AiSettings settings, HermesBundle bundle) {
+    boolean local = isLocalServer(settings);
+    boolean custom = settings.getProvider().needsBaseUrl;
+    String address = ServerCheck.address(settings);
+    String service = custom ? ServerCheck.host(address) : settings.getProvider().label;
+    checkingServer = true;
+    sendButton.setEnabled(false);
+    statusLabel.setText(local ? tr("Checking the local AI server...")
+                        : custom ? tr("Checking the AI server...") : I18n.format(tr("Checking the connection to {0}..."), service));
+    String apiKey = bundle.readEnvValue(settings.getProvider().apiKeyEnv);
+    Thread t = new Thread(() -> {
+      boolean ok = local ? !localServerModelList(address, apiKey).isEmpty() : ServerCheck.reachable(address);
+      SwingUtilities.invokeLater(() -> {
+        checkingServer = false;
+        sendButton.setEnabled(true);
+        statusLabel.setText(" ");
+        chatView.removeNote(sendNotice);
+        sendNotice = null;
+        if (!ok && local) {
+          serverNotFound(settings, bundle, true);
+          return;
+        }
+        if (!ok && custom) {
+          sendNotice = appendNotice(I18n.format(tr("Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."),
+                                                address));
+          return;
+        }
+        if (!ok) {
+          sendNotice = appendNotice(I18n.format(tr("Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."),
+                                                service, ServerCheck.host(address)));
+          return;
+        }
+        serverChecked = true;
+        try {
+          send();
+        } finally {
+          serverChecked = false;
+        }
+      });
+    }, "ai-server-check");
+    t.setDaemon(true);
+    t.start();
   }
 
   /**
@@ -813,9 +1096,10 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       return;
     }
     String model = item.toString().trim();
-    if (!model.isEmpty() && !model.equals(AiSettings.load().model.trim())) {
-      AiPreferencesPanel.saveModel(model);
+    if (model.isEmpty() || model.equals(AiSettings.load().model.trim())) {
+      return;
     }
+    AiPreferencesPanel.saveModel(model);
   }
 
   // ------------------------------------------------------------------ saved conversation
@@ -932,7 +1216,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
 
   private void send() {
     String text = input.getText().trim();
-    if (text.isEmpty() || busy) {
+    if (text.isEmpty() || busy || checkingServer) {
       return;
     }
     AiSettings settings = AiSettings.load();
@@ -940,6 +1224,10 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     String problem = setupProblem(settings, bundle);
     if (problem != null) {
       refreshSetupState();
+      return;
+    }
+    if (!serverChecked && ServerCheck.address(settings) != null) {
+      checkServerThenSend(settings, bundle);
       return;
     }
     if (!prepareSketch()) {

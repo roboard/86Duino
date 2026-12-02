@@ -245,6 +245,11 @@ final class ChatView extends JPanel implements Scrollable {
 
   /** A note (gray) or an error (red), centered between the messages; returned so it can be taken away. */
   Component addNote(String text, boolean error) {
+    return addNote(text, error, null, null);
+  }
+
+  /** The same, with a link after the text (e.g. "Retry") that runs {@code action} when clicked. */
+  Component addNote(String text, boolean error, String link, Runnable action) {
     boolean follow = atBottom();
     endAnswer();
     JTextPane note = new JTextPane();
@@ -252,6 +257,52 @@ final class ChatView extends JPanel implements Scrollable {
     SimpleAttributeSet center = new SimpleAttributeSet();
     StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
     StyledDocument doc = note.getStyledDocument();
+    if (link != null) {
+      int start = doc.getLength() + 1;
+      SimpleAttributeSet linkStyle = new SimpleAttributeSet();
+      StyleConstants.setForeground(linkStyle, AiTheme.linkFg());
+      StyleConstants.setUnderline(linkStyle, true);
+      StyleConstants.setItalic(linkStyle, false);
+      try {
+        doc.insertString(doc.getLength(), " ", null);
+        doc.insertString(doc.getLength(), link, linkStyle);
+      } catch (javax.swing.text.BadLocationException e) {
+        throw new IllegalStateException(e);
+      }
+      int end = start + link.length();
+      java.awt.event.MouseAdapter mouse = new java.awt.event.MouseAdapter() {
+        /** On one of the link's characters (not just nearest to it: the space beside the line is not). */
+        private boolean onLink(java.awt.event.MouseEvent e) {
+          try {
+            for (int i = start; i < end; i++) {
+              Rectangle a = note.modelToView(i);
+              Rectangle b = note.modelToView(i + 1);
+              if (a != null && b != null && a.y == b.y
+                  && new Rectangle(a.x, a.y, b.x - a.x, a.height).contains(e.getPoint())) {
+                return true;
+              }
+            }
+          } catch (javax.swing.text.BadLocationException ex) {
+            // laid out again meanwhile
+          }
+          return false;
+        }
+
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent e) {
+          if (SwingUtilities.isLeftMouseButton(e) && onLink(e)) {
+            action.run();
+          }
+        }
+
+        @Override
+        public void mouseMoved(java.awt.event.MouseEvent e) {
+          note.setCursor(onLink(e) ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR) : null);
+        }
+      };
+      note.addMouseListener(mouse);
+      note.addMouseMotionListener(mouse);
+    }
     doc.setParagraphAttributes(0, doc.getLength(), center, false);
     note.setForeground(error ? AiTheme.errorFg() : AiTheme.faint(AiTheme.chatBg(), AiTheme.chatFg(), 0.5));
     readOnly(note);

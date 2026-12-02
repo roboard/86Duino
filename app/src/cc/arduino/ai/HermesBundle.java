@@ -537,6 +537,56 @@ public class HermesBundle {
     return sb.append(']').toString();
   }
 
+  /**
+   * The provider can be used as far as the API key goes: its key is stored,
+   * or it needs none (a Custom server).
+   */
+  public boolean keyReady(AiSettings.Provider p) {
+    return p.keyOptional() || hasApiKey(p.apiKeyEnv);
+  }
+
+  /**
+   * Versions before 2026-11 stored the Custom server's key as OPENAI_API_KEY.
+   * True when Custom is chosen and its key is still stored that way.
+   */
+  public boolean hasOldCustomKey(AiSettings s) {
+    // Custom saved by this version reads CUSTOM_API_KEY: an OPENAI_API_KEY kept then is OpenAI's own
+    return s.getProvider().keyOptional() && hasApiKey("OPENAI_API_KEY") && !hasApiKey(AiSettings.CUSTOM_KEY_ENV)
+           && !readsCustomKey();
+  }
+
+  /** config.yaml tells Hermes to read the Custom server's key from CUSTOM_API_KEY. */
+  private boolean readsCustomKey() {
+    File config = new File(homeDir, "config.yaml");
+    if (!config.isFile()) {
+      return false;
+    }
+    try {
+      for (String line : Files.readAllLines(config.toPath(), StandardCharsets.UTF_8)) {
+        String l = line.trim().replace("'", "").replace("\"", "");
+        if (l.equals("key_env: " + AiSettings.CUSTOM_KEY_ENV)) {
+          return true;
+        }
+      }
+    } catch (IOException e) {
+      // treat as the old way
+    }
+    return false;
+  }
+
+  /** Stores the old Custom key ({@link #hasOldCustomKey}) under its own name, and Hermes reads it from there. */
+  public void moveOldCustomKey() throws IOException, InterruptedException {
+    String key = readEnvValue("OPENAI_API_KEY");
+    if (key == null || key.trim().isEmpty()) {
+      return;
+    }
+    com.fasterxml.jackson.databind.node.ArrayNode ops = new com.fasterxml.jackson.databind.ObjectMapper().createArrayNode();
+    ops.addArray().add("set").add(AiSettings.CUSTOM_KEY_ENV).add(key.trim());
+    ops.addArray().add("unset").add("OPENAI_API_KEY");
+    ops.addArray().add("set").add("model.key_env").add(AiSettings.CUSTOM_KEY_ENV);
+    runConfigOps(ops);
+  }
+
   /** True when HERMES_HOME\.env already holds a non-empty value for the key. */
   public boolean hasApiKey(String envName) {
     File env = new File(homeDir, ".env");
@@ -560,7 +610,8 @@ public class HermesBundle {
   /**
    * Sends one short prompt with the given settings, using a temporary Hermes
    * home so the user's real settings are not changed before they press OK.
-   * The stored key of the real home is used when apiKey is empty.
+   * The stored key of the real home is used when apiKey is empty; a Custom
+   * server is tested without a key when none is stored either.
    */
   public Result testConnection(AiSettings s, String apiKey) throws IOException, InterruptedException {
     File tmpHome = Files.createTempDirectory("hermes-test").toFile();
@@ -572,7 +623,7 @@ public class HermesBundle {
       if (key == null || key.trim().isEmpty()) {
         key = readEnvValue(s.getProvider().apiKeyEnv);
       }
-      if (key == null || key.trim().isEmpty()) {
+      if ((key == null || key.trim().isEmpty()) && !s.getProvider().keyOptional()) {
         return new Result(1, "No API key");
       }
       tmp.applySettings(s, key, false);
@@ -675,7 +726,8 @@ public class HermesBundle {
     "                      r'babbage|davinci|computer-use|sora|veo|imagen|aqa|^gpt-3\\.5-turbo-instruct', re.I)",
     "def live_models():",
     "    url = (base + '/models') if provider == 'custom' else ENDPOINTS.get(provider)",
-    "    if not url or (not key and provider != 'openrouter'):",
+    "    # OpenRouter lists its models to anyone; a Custom server (llama.cpp) may need no key",
+    "    if not url or (not key and provider not in ('openrouter', 'custom')):",
     "        return None",
     "    headers = {'User-Agent': '86Duino-IDE'}",
     "    if provider == 'anthropic':",
@@ -752,7 +804,7 @@ public class HermesBundle {
     "    models = [m for m, _ in items]",
     "    recommended = next((m for m in models if not SPECIAL.search(m)), models[0])",
     "    if provider == 'gemini':",
-    "        # a fast, low-cost 'flash' model (also what the free trial key can use): newest first,",
+    "        # a fast, low-cost 'flash' model: newest first,",
     "        # a full flash before a flash-lite; no aliases (-latest) or omni/special variants",
     "        flash = [m for m in models if 'flash' in m and not SPECIAL.search(m)",
     "                 and 'latest' not in m and 'omni' not in m]",

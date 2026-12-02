@@ -3293,20 +3293,8 @@ msgid "The newest model \"{0}\" was selected automatically; you can choose anoth
 msgstr "已自動選擇最新的模型「{0}」，可在「模型」欄改成其他模型。"
 
 #: cc/arduino/ai
-msgid "The free trial API key provided by 86Duino is filled in (shared usage limits). Press Test Connection, then OK."
-msgstr "已自動填入 86Duino 提供的免費體驗 API Key（所有使用者共用使用量上限）。按「測試連線」成功後，再按「確定」即可使用。"
-
-#: cc/arduino/ai
 msgid "The newest flash model \"{0}\" was selected automatically; you can choose another one in the Model box."
 msgstr "已自動選擇最新的 flash 模型「{0}」，可在「模型」欄改成其他模型。"
-
-#: cc/arduino/ai
-msgid "Using the free trial API key provided by 86Duino (shared usage limits)."
-msgstr "目前使用 86Duino 提供的免費體驗 API Key（所有使用者共用使用量上限）。"
-
-#: cc/arduino/ai
-msgid "Please note: under the terms of Google's free tier, what you send (including your code) may be used by Google to improve its products."
-msgstr "請注意，依 Google 免費方案的條款，送出的內容（包含使用者的程式碼）可能被 Google 用來改進產品。"
 
 #: cc/arduino/ai
 msgid "AI workspace:"
@@ -3479,3 +3467,79 @@ msgstr "...（還有 {0} 行未貼上）"
 #: cc/arduino/ai
 msgid "Please help me fix the compile errors."
 msgstr "請幫我修正編譯錯誤訊息"
+
+#: cc/arduino/ai
+msgid "Apply"
+msgstr "套用"
+
+#: cc/arduino/ai
+msgid "Diff"
+msgstr "比對"
+
+#: cc/arduino/ai
+msgid "Shows how this code differs from a tab of the sketch"
+msgstr "顯示這段程式碼和草稿碼分頁的差異"
+
+#: cc/arduino/ai
+msgid "Replaces all the code of a tab with this code (Ctrl+Z undoes it)"
+msgstr "用這段程式碼取代分頁的全部內容（Ctrl+Z 可復原）"
+
+#: cc/arduino/ai
+msgid "Differences from {0}"
+msgstr "與 {0} 的差異"
+
+#: cc/arduino/ai
+msgid "No differences: {0} already has this code."
+msgstr "沒有差異：{0} 的內容和這段程式碼相同。"
+
+#: cc/arduino/ai
+msgid "Red: lines of the tab that the code removes. Green: lines that the code adds."
+msgstr "紅色：分頁中會被這段程式碼移除的行。綠色：這段程式碼新增的行。"
+
+#: cc/arduino/ai
+msgid "Apply to {0}"
+msgstr "套用到 {0}"
+
+#: cc/arduino/ai
+msgid "A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK."
+msgstr "本地端 AI 伺服器（例如 llama.cpp）不需要 API Key，欄位留空即可；伺服器需要時再輸入。按「測試連線」成功後，再按「確定」儲存。"
+
+#: cc/arduino/ai
+msgid "The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."
+msgstr "目前儲存的是 {0} 的 API Key，不會送到這個伺服器。伺服器需要 API Key 時才輸入（會取代舊的）。"
+
+#: cc/arduino/ai
+msgid "The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."
+msgstr "AI 助手已自動設定為使用本地端 AI 伺服器 {0}，可到「偏好設定 &gt; AI」更改。"
+
+#: cc/arduino/ai
+msgid "The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again."
+msgstr "本地端 AI 伺服器 {0} 沒有回應，訊息沒有送出。請開啟伺服器；AI 助手正在自動偵測（每 3 秒一次），連上後會通知你，再按一次「傳送」即可。"
+
+#: cc/arduino/ai
+msgid "Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs."
+msgstr "無法連線到本地端 AI 伺服器 {0}。請開啟伺服器；AI 助手正在自動偵測（每 3 秒一次），伺服器開啟後就會自動連線。"
+
+#: cc/arduino/ai
+msgid "Connected to the local AI server {0}."
+msgstr "已連線到本地端 AI 伺服器 {0}，可以開始對話了。"
+
+#: cc/arduino/ai
+msgid "Checking the local AI server..."
+msgstr "正在確認本地端 AI 伺服器…"
+
+#: cc/arduino/ai
+msgid "Checking the AI server..."
+msgstr "正在確認 AI 伺服器…"
+
+#: cc/arduino/ai
+msgid "Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."
+msgstr "無法連線到 AI 伺服器 {0}，訊息沒有送出。請確認網路連線正常、伺服器已開啟，再按一次「傳送」。"
+
+#: cc/arduino/ai
+msgid "Checking the connection to {0}..."
+msgstr "正在確認與 {0} 的連線…"
+
+#: cc/arduino/ai
+msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
+msgstr "無法連線到 {0}（{1}），訊息沒有送出。請確認網路連線正常，再按一次「傳送」。"

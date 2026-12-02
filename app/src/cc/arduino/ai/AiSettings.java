@@ -49,16 +49,10 @@ public class AiSettings {
   /** Separator used to store several skill folders in one preference value. */
   private static final String DIR_SEPARATOR = File.pathSeparator;
 
-  /**
-   * Free Gemini key 86Duino provides so users without their own key can try the
-   * assistant (free tier: shared usage limits). It is filled in when Gemini is
-   * chosen. Not a secret (anyone can read it from the jar); it is only stored
-   * reversed so automated key scanners do not flag the source code.
-   */
-  private static final String GEMINI_TRIAL_KEY =
-      new StringBuilder("w6XCYpWlACtDx8h6aT-cvVjdZORMjxLQnW29brYvKNFL6NR8bA.QA").reverse().toString();
+  /** The Base URL filled in when Custom is chosen and none was set: a local llama.cpp server. */
+  public static final String DEFAULT_CUSTOM_BASE_URL = "http://127.0.0.1:8080/v1";
 
-  /**
+/**
    * A model provider supported by the Preferences page. There is no built-in
    * model list: models are listed only after Test Connection succeeded, so the
    * user never picks a model the key cannot use.
@@ -68,19 +62,20 @@ public class AiSettings {
     public final String label;
     public final String apiKeyEnv;
     public final boolean needsBaseUrl;
-    /** Free trial key 86Duino provides for this provider, or null. */
-    public final String trialKey;
 
     Provider(String id, String label, String apiKeyEnv, boolean needsBaseUrl) {
-      this(id, label, apiKeyEnv, needsBaseUrl, null);
-    }
-
-    Provider(String id, String label, String apiKeyEnv, boolean needsBaseUrl, String trialKey) {
       this.id = id;
       this.label = label;
       this.apiKeyEnv = apiKeyEnv;
       this.needsBaseUrl = needsBaseUrl;
-      this.trialKey = trialKey;
+    }
+
+    /**
+     * The user's own server (Custom) may need no API key: a local llama.cpp
+     * server does not. The public providers always need one.
+     */
+    public boolean keyOptional() {
+      return needsBaseUrl;
     }
 
     @Override
@@ -89,13 +84,17 @@ public class AiSettings {
     }
   }
 
-  public static final List<Provider> PROVIDERS = Collections.unmodifiableList(Arrays.asList(
+  /** The Custom server's API key. Versions before 2026-11 kept it as OPENAI_API_KEY. */
+  public static final String CUSTOM_KEY_ENV = "CUSTOM_API_KEY";
+
+  public static final List<Provider> PROVIDERS =Collections.unmodifiableList(Arrays.asList(
     new Provider("openai-api", "OpenAI", "OPENAI_API_KEY", false),
     new Provider("anthropic", "Anthropic (Claude)", "ANTHROPIC_API_KEY", false),
-    new Provider("gemini", "Google Gemini", "GOOGLE_API_KEY", false, GEMINI_TRIAL_KEY),
+    new Provider("gemini", "Google Gemini", "GOOGLE_API_KEY", false),
     new Provider("openrouter", "OpenRouter", "OPENROUTER_API_KEY", false),
     new Provider("deepseek", "DeepSeek", "DEEPSEEK_API_KEY", false),
-    new Provider("custom", "Custom (OpenAI compatible)", "OPENAI_API_KEY", true)
+    // its own key (Hermes' usual name for it): an OpenAI key is never sent to another server
+    new Provider("custom", "Custom (OpenAI compatible)", CUSTOM_KEY_ENV, true)
   ));
 
   /** Every environment variable that can hold an API key (only one is kept). */
