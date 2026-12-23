@@ -20,6 +20,8 @@ import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.awt.Rectangle;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -52,14 +54,14 @@ final class ChatView extends JPanel implements Scrollable {
   private static final double USER_WIDTH = 0.8;
   private static final String ROW = "ai.row";
   private static final String SMALL = "ai.small";
-  /** More space under a copy icon: it belongs to the message above it, not to the next one. */
+  /** More space under a copy icon and time: they belong to the message above them, not to the next one. */
   private static final int AFTER_COPY = 3;
 
   private enum Row {
     USER_LABEL(SwingConstants.RIGHT, 14), USER(SwingConstants.RIGHT, 3),
     AI_LABEL(SwingConstants.LEFT, 14), AI(SwingConstants.LEFT, 3), AI_MORE(SwingConstants.LEFT, 8),
     NOTE(SwingConstants.CENTER, 8),
-    /** The copy icons under your message and under the AI's answer: close to it. */
+    /** The copy icon and time under your message and under the AI's answer: close to it. */
     COPY_USER(SwingConstants.RIGHT, 1), COPY_AI(SwingConstants.LEFT, 1);
 
     final int align;
@@ -112,6 +114,15 @@ final class ChatView extends JPanel implements Scrollable {
    * the copy icon under the answer copies, without the tool lines before it.
    */
   private MarkdownView answerText;
+  /** The answer's last bubble, or null: the time of an answer without text goes under it. */
+  private Bubble answerBubble;
+  /** When the answer ended, or null (still running, or saved without a time). */
+  private LocalDateTime answerTime;
+  /** When your last message was sent, or null. */
+  private LocalDateTime userTime;
+  /** The day the times are shown for: on a new one, yesterday's get their date. */
+  private LocalDate today = LocalDate.now();
+  private final javax.swing.Timer dayTimer = new javax.swing.Timer(20000, e -> checkDay());
 
   ChatView(Font font) {
     setLayout(new Rows());
@@ -140,15 +151,19 @@ final class ChatView extends JPanel implements Scrollable {
     lastUser = null;
     endAnswer();
     answerText = null;
+    answerBubble = null;
+    answerTime = null;
+    userTime = null;
     aiLabelShown = false;
     changed(true);
   }
 
-  /** Your message; the AI's answer starts below it. */
-  void addUser(String text) {
+  /** Your message and when it was sent (null: not known); the AI's answer starts below it. */
+  void addUser(String text, String time) {
     boolean follow = true; // your own message is always shown
     closeAi();
-    addAnswerCopy(); // the answer before it has ended (a conversation shown again)
+    addAnswerFooter(); // the answer before it has ended (a conversation shown again)
+    userTime = MessageFooter.parse(time);
     aiBubble = null;
     aiLabelShown = false;
     JLabel label = label(tr("You"));
@@ -160,7 +175,7 @@ final class ChatView extends JPanel implements Scrollable {
     }
     add(lastUser, Row.USER);
     if (!text.trim().isEmpty()) {
-      add(new CopyButton(() -> text), Row.COPY_USER);
+      add(footer(new CopyButton(() -> text), userTime, null, true), Row.COPY_USER);
     }
     changed(follow);
   }
@@ -196,34 +211,82 @@ final class ChatView extends JPanel implements Scrollable {
     }
   }
 
+  /** When the answer shown last ended; its line appears with {@link #answerDone} or the next message. */
+  void setAnswerTime(String time) {
+    answerTime = MessageFooter.parse(time);
+  }
+
   /** The answer has ended: its last block is complete (the buttons of its code blocks work). */
   void answerDone() {
     boolean follow = atBottom();
     closeAi();
-    addAnswerCopy();
+    addAnswerFooter();
     changed(follow);
   }
 
   /**
-   * The copy icon of the answer that has ended, under the bubble with its
-   * last text (notes after it, like "Stopped.", stay below the icon). An
-   * answer of tool lines only gets none.
+   * The copy icon and the time of the answer that has ended, under the bubble
+   * with its last text (notes after it, like "Stopped.", stay below them). An
+   * answer of tool lines only gets the time alone.
    */
-  private void addAnswerCopy() {
+  private void addAnswerFooter() {
     MarkdownView block = answerText;
+    Component bubble = answerBubble;
+    LocalDateTime time = answerTime;
     answerText = null;
-    if (block == null || block.source().trim().isEmpty()) {
+    answerBubble = null;
+    answerTime = null;
+    CopyButton copy = null;
+    if (block != null && !block.source().trim().isEmpty()) {
+      copy = new CopyButton(block::source);
+      bubble = block.getParent();
+    }
+    if (copy == null && time == null) {
       return;
     }
-    Component bubble = block.getParent();
     if (bubble == null || bubble.getParent() != this) {
       return;
     }
-    CopyButton copy = new CopyButton(block::source);
-    copy.putClientProperty(ROW, Row.COPY_AI);
-    copy.putClientProperty(SMALL, Boolean.TRUE);
-    copy.setFont(small);
-    add(copy, getComponentZOrder(bubble) + 1);
+    MessageFooter footer = footer(copy, time, userTime, false);
+    footer.putClientProperty(ROW, Row.COPY_AI);
+    add(footer, getComponentZOrder(bubble) + 1);
+  }
+
+  /** The line under a message, in the small font. */
+  private MessageFooter footer(CopyButton copy, LocalDateTime time, LocalDateTime since, boolean right) {
+    MessageFooter footer = new MessageFooter(copy, time, since, right);
+    for (Component c : footer.getComponents()) {
+      ((JComponent) c).putClientProperty(SMALL, Boolean.TRUE);
+      c.setFont(small);
+    }
+    return footer;
+  }
+
+  @Override
+  public void addNotify() {
+    super.addNotify();
+    checkDay();
+    dayTimer.start();
+  }
+
+  @Override
+  public void removeNotify() {
+    dayTimer.stop(); // a running timer would keep a closed window's conversation
+    super.removeNotify();
+  }
+
+  /** After midnight the times of the day before are shown with their date. */
+  private void checkDay() {
+    LocalDate now = LocalDate.now();
+    if (now.equals(today)) {
+      return;
+    }
+    today = now;
+    for (Component c : getComponents()) {
+      if (c instanceof MessageFooter) {
+        ((MessageFooter) c).dayChanged();
+      }
+    }
   }
 
   private void renderNow() {
@@ -337,6 +400,7 @@ final class ChatView extends JPanel implements Scrollable {
                             AiTheme.assistantAccent(), false);
       add(aiBubble, row);
     }
+    answerBubble = aiBubble;
     return aiBubble;
   }
 
@@ -359,10 +423,6 @@ final class ChatView extends JPanel implements Scrollable {
 
   private void add(Component c, Row row) {
     ((JComponent) c).putClientProperty(ROW, row);
-    if (c instanceof CopyButton) {
-      ((JComponent) c).putClientProperty(SMALL, Boolean.TRUE);
-      c.setFont(small);
-    }
     add(c);
   }
 

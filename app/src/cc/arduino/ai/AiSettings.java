@@ -35,6 +35,8 @@ public class AiSettings {
   public static final String PREF_BUILTIN_SKILLS = "ai.skill_dirs.builtin";
   public static final String PREF_CONFIRM_EDITS = "ai.confirm_edits";
   public static final String PREF_ALLOW_TERMINAL = "ai.allow_terminal";
+  /** New Chat keeps the old conversation (chat_backup_*.json), to be opened again from the history menu. */
+  public static final String PREF_KEEP_HISTORY = "ai.chat_history";
   public static final String PREF_PANEL_VISIBLE = "ai.panel.visible";
   public static final String PREF_PANEL_WIDTH = "ai.panel.width";
   /** Height of the message box area (below the conversation), in pixels. */
@@ -127,6 +129,8 @@ public class AiSettings {
   public boolean builtinSkills = true;
   public boolean confirmEdits;
   public boolean allowTerminal;
+  /** New Chat keeps the old conversation (see {@link #PREF_KEEP_HISTORY}). */
+  public boolean keepHistory = true;
   /** Empty means the default AI data folder. */
   public String homePath = "";
 
@@ -142,8 +146,9 @@ public class AiSettings {
     if (s.skillDirs.removeIf(d -> samePath(d, builtin))) {
       s.builtinSkills = true;
     }
-    s.confirmEdits = PreferencesData.getBoolean(PREF_CONFIRM_EDITS, true);
-    s.allowTerminal = PreferencesData.getBoolean(PREF_ALLOW_TERMINAL, false);
+    s.confirmEdits = PreferencesData.getBoolean(PREF_CONFIRM_EDITS, false);
+    s.allowTerminal = PreferencesData.getBoolean(PREF_ALLOW_TERMINAL, true);
+    s.keepHistory = PreferencesData.getBoolean(PREF_KEEP_HISTORY, true);
     s.homePath = PreferencesData.get(PREF_HOME_PATH, "");
     return s;
   }
@@ -156,6 +161,7 @@ public class AiSettings {
     PreferencesData.setBoolean(PREF_BUILTIN_SKILLS, builtinSkills);
     PreferencesData.setBoolean(PREF_CONFIRM_EDITS, confirmEdits);
     PreferencesData.setBoolean(PREF_ALLOW_TERMINAL, allowTerminal);
+    PreferencesData.setBoolean(PREF_KEEP_HISTORY, keepHistory);
     PreferencesData.set(PREF_HOME_PATH, homePath == null ? "" : homePath);
   }
 

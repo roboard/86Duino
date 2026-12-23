@@ -101,7 +101,7 @@ final class AiWidgets {
 
   /** Icons drawn in the color of the component's text, so they follow the theme and the size. */
   enum Shape {
-    PLAY, STOP, CLOSE, DOWN
+    PLAY, STOP, CLOSE, DOWN, CHECK
   }
 
   static final class ShapeIcon implements Icon {
@@ -158,6 +158,12 @@ final class AiWidgets {
           int h = s / 2;
           int top = y + (s - h) / 2;
           g.fillPolygon(new Polygon(new int[]{x, x + s, x + s / 2}, new int[]{top, top, top + h}, 3));
+          break;
+        }
+        case CHECK: {
+          g.setStroke(new BasicStroke(Math.max(1.5f, s / 7f), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+          g.draw(new Line2D.Float(x + s * 0.1f, y + s * 0.55f, x + s * 0.4f, y + s * 0.85f));
+          g.draw(new Line2D.Float(x + s * 0.4f, y + s * 0.85f, x + s * 0.92f, y + s * 0.2f));
           break;
         }
       }

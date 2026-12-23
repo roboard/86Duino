@@ -143,6 +143,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   private boolean skillsChecked;
   private final JCheckBox confirmEditsBox = new JCheckBox(tr("Ask before the AI changes a file (shows the changes first)"));
   private final JCheckBox allowTerminalBox = new JCheckBox(tr("Allow the AI to run terminal commands (always asks first)"));
+  private final JCheckBox keepHistoryBox = new JCheckBox(tr("Keep a history of conversations"));
   private final JTextField homeField = new JTextField(30);
   private final char echoChar;
 
@@ -291,6 +292,8 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     skillPanel.add(skillButtonsWrap, BorderLayout.EAST);
     add(skillPanel, field(row++));
 
+    keepHistoryBox.setToolTipText(tr("New Chat keeps the conversation, to be opened again from the \u25bc beside New Chat"));
+    add(keepHistoryBox, gbc(0, row++, 3));
     add(confirmEditsBox, gbc(0, row++, 3));
     add(allowTerminalBox, gbc(0, row++, 3));
 
@@ -329,7 +332,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
 
     for (JComponent c : new JComponent[]{providerCombo, modelCombo, baseUrlField, apiKeyField, showKeyBox,
                                          removeKeyButton, testButton, skillList, addSkill, removeSkill,
-                                         confirmEditsBox, allowTerminalBox, homeField, chooseHome}) {
+                                         keepHistoryBox, confirmEditsBox, allowTerminalBox, homeField, chooseHome}) {
       c.setEnabled(installed);
     }
     load();
@@ -398,6 +401,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
     confirmEditsBox.setSelected(loaded.confirmEdits);
     allowTerminalBox.setSelected(loaded.allowTerminal);
+    keepHistoryBox.setSelected(loaded.keepHistory);
     loading = false;
     loadModelsWithSavedKey(false);
   }
@@ -807,6 +811,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     s.skillDirs = dirs;
     s.confirmEdits = confirmEditsBox.isSelected();
     s.allowTerminal = allowTerminalBox.isSelected();
+    s.keepHistory = keepHistoryBox.isSelected();
     // the default folder is stored as "" so it follows %APPDATA% on every computer
     File home = new File(homeField.getText().trim());
     s.homePath = home.getAbsoluteFile().equals(HermesBundle.defaultHomeDir().getAbsoluteFile()) ? "" : home.getAbsolutePath();

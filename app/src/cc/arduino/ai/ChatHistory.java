@@ -45,10 +45,17 @@ final class ChatHistory {
   static final class Entry {
     final String type;
     String text;
+    /**
+     * "2026-12-12 14:08:53": when your message was sent, or when the AI's
+     * answer ended (on the last text or tool line of the answer). Null for the
+     * other entries and for conversations saved before times were kept.
+     */
+    String time;
 
-    Entry(String type, String text) {
+    Entry(String type, String text, String time) {
       this.type = type;
       this.text = text;
+      this.time = time;
     }
 
     boolean isMessage() {
@@ -99,6 +106,24 @@ final class ChatHistory {
     omitted = 0;
   }
 
+  /** The AI's answer to the last message ended at this time (nothing when it has none, or its time already). */
+  boolean answerEnded(String time) {
+    for (int i = entries.size() - 1; i >= 0; i--) {
+      Entry e = entries.get(i);
+      if (USER.equals(e.type)) {
+        return false;
+      }
+      if (AI.equals(e.type) || TOOL.equals(e.type)) {
+        if (e.time != null) {
+          return false;
+        }
+        e.time = time;
+        return true;
+      }
+    }
+    return false;
+  }
+
   /** Drops the oldest messages beyond {@link #MAX_MESSAGES}; true when something was dropped. */
   boolean trim() {
     int messages = 0;
@@ -139,7 +164,7 @@ final class ChatHistory {
       for (JsonNode m : root.path("messages")) {
         String type = m.path("type").asText("");
         if (!type.isEmpty()) {
-          h.entries.add(new Entry(type, m.path("text").asText("")));
+          h.entries.add(new Entry(type, m.path("text").asText(""), m.hasNonNull("time") ? m.get("time").asText() : null));
         }
       }
       return h;
@@ -164,7 +189,10 @@ final class ChatHistory {
     root.put("omitted", omitted);
     ArrayNode messages = root.putArray("messages");
     for (Entry e : entries) {
-      messages.addObject().put("type", e.type).put("text", e.text);
+      ObjectNode m = messages.addObject().put("type", e.type).put("text", e.text);
+      if (e.time != null) {
+        m.put("time", e.time);
+      }
     }
     File dir = file.getParentFile();
     Files.createDirectories(dir.toPath());
@@ -175,12 +203,12 @@ final class ChatHistory {
 
   /**
    * Keeps the conversation as chat_backup_yyyyMMddHHmmss.json next to it
-   * (New Chat). The IDE never reads these files; renamed to chat.json by hand
-   * (with the IDE closed) the conversation is back.
+   * (New Chat with the conversation history on): the history menu beside New
+   * Chat opens it again. Returns the kept file, or null.
    */
-  static void backup(File file) {
+  static File backup(File file) {
     if (!file.isFile()) {
-      return;
+      return null;
     }
     File dir = file.getParentFile();
     String stamp = new java.text.SimpleDateFormat("yyyyMMddHHmmss").format(new java.util.Date());
@@ -190,9 +218,67 @@ final class ChatHistory {
     }
     try {
       Files.move(file.toPath(), to.toPath());
+      return to;
     } catch (IOException e) {
       System.err.println("Could not back up the AI conversation " + file + ": " + e);
+      return null;
     }
+  }
+
+  private static final java.util.regex.Pattern BACKUP_NAME =
+      java.util.regex.Pattern.compile("chat_backup_(\\d{14})(?:_(\\d+))?\\.json");
+
+  /** The kept conversations in this folder (data\.ai), the newest first. */
+  static List<File> backups(File dir) {
+    List<File> found = new ArrayList<>();
+    File[] files = dir == null ? null : dir.listFiles();
+    if (files == null) {
+      return found;
+    }
+    for (File f : files) {
+      if (f.isFile() && BACKUP_NAME.matcher(f.getName()).matches()) {
+        found.add(f);
+      }
+    }
+    // by the time in the name, then by the number after it (_2, _3 ...)
+    found.sort((a, b) -> {
+      java.util.regex.Matcher ma = BACKUP_NAME.matcher(a.getName());
+      java.util.regex.Matcher mb = BACKUP_NAME.matcher(b.getName());
+      ma.matches();
+      mb.matches();
+      int c = mb.group(1).compareTo(ma.group(1));
+      if (c != 0) {
+        return c;
+      }
+      int na = ma.group(2) == null ? 1 : Integer.parseInt(ma.group(2));
+      int nb = mb.group(2) == null ? 1 : Integer.parseInt(mb.group(2));
+      return Integer.compare(nb, na);
+    });
+    return found;
+  }
+
+  /** When a kept conversation was put away, from its name ("2026-11-18 13:30"), or null. */
+  static String backupTime(String name) {
+    java.util.regex.Matcher m = BACKUP_NAME.matcher(name);
+    if (!m.matches()) {
+      return null;
+    }
+    try {
+      java.util.Date d = new java.text.SimpleDateFormat("yyyyMMddHHmmss").parse(m.group(1));
+      return new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(d);
+    } catch (java.text.ParseException e) {
+      return null;
+    }
+  }
+
+  /** The first question of the conversation on one line, or "". */
+  String firstQuestion() {
+    for (Entry e : entries) {
+      if (USER.equals(e.type)) {
+        return e.text.replaceAll("\\s+", " ").trim();
+      }
+    }
+    return "";
   }
 
   /** Removes the saved conversation, and the .ai and data folders when nothing else is in them. */

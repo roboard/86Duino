@@ -3543,3 +3543,59 @@ msgstr "正在確認與 {0} 的連線…"
 #: cc/arduino/ai
 msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
 msgstr "無法連線到 {0}（{1}），訊息沒有送出。請確認網路連線正常，再按一次「傳送」。"
+
+#: cc/arduino/ai
+msgid "Keep a history of conversations"
+msgstr "啟用對話歷史紀錄"
+
+#: cc/arduino/ai
+msgid "New Chat keeps the conversation, to be opened again from the ▼ beside New Chat"
+msgstr "按「新對話」時會保存原本的對話，可從「新對話」旁的 ▼ 切回"
+
+#: cc/arduino/ai
+msgid "Conversation history"
+msgstr "對話歷史紀錄"
+
+#: cc/arduino/ai
+msgid "History: {0}"
+msgstr "歷史對話：{0}"
+
+#: cc/arduino/ai
+msgid "Current conversation"
+msgstr "目前對話"
+
+#: cc/arduino/ai
+msgid "The current conversation was kept as \"{0}\". It can be opened again from the ▼ beside New Chat."
+msgstr "原本的目前對話已保存為「{0}」，可從「新對話」旁的 ▼ 切回。"
+
+#: cc/arduino/ai
+msgid "The previous conversation was kept. It can be opened again from the ▼ beside New Chat."
+msgstr "先前的對話已保存，可從「新對話」旁的 ▼ 切回。"
+
+#: cc/arduino/ai
+msgid "Delete Conversation"
+msgstr "刪除歷史對話"
+
+#: cc/arduino/ai
+msgid "Delete the conversation \"{0}\"?\nIt cannot be undone."
+msgstr "確定要刪除歷史對話「{0}」嗎？\n刪除後無法復原。"
+
+#: cc/arduino/ai
+msgid "Could not delete {0}."
+msgstr "無法刪除 {0}。"
+
+#: cc/arduino/ai
+msgid "{0} (took {1})"
+msgstr "{0}（耗時 {1}）"
+
+#: cc/arduino/ai
+msgid "{0} h {1} min {2} s"
+msgstr "{0} 小時 {1} 分 {2} 秒"
+
+#: cc/arduino/ai
+msgid "{0} min {1} s"
+msgstr "{0} 分 {1} 秒"
+
+#: cc/arduino/ai
+msgid "{0} s"
+msgstr "{0} 秒"

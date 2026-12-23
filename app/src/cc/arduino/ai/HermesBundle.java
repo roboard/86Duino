@@ -404,15 +404,27 @@ public class HermesBundle {
    */
   private static final String IDE_CONFIG_MARKER = "ide-config.txt";
 
-  /** The compression limit, the skill folders and the chat's tools. */
+  /**
+   * Hermes deletes conversations not used for 90 days (sessions.auto_prune,
+   * sessions.retention_days); the conversations kept in a sketch could then no
+   * longer be continued. The IDE turns that off once, only while config.yaml
+   * does not say otherwise: a user who wants old conversations deleted (to
+   * keep state.db small) sets sessions.auto_prune: true there, and the IDE
+   * leaves it.
+   */
+  static final String KEEP_SESSIONS = "sessions.auto_prune";
+
+  /** The compression limit, the skill folders, the chat's tools, and old conversations kept. */
   private static void addIdeConfigOps(com.fasterxml.jackson.databind.node.ArrayNode ops, AiSettings s) {
     ops.addArray().add("set").add("skills.external_dirs").add(toYamlList(s.allSkillDirs()));
     addToolsetOps(ops, s);
     ops.addArray().add("set").add("compression.threshold_tokens").add(String.valueOf(COMPRESSION_THRESHOLD_TOKENS));
+    ops.addArray().add("default").add(KEEP_SESSIONS).add("false");
   }
 
   private static String ideConfigSignature(AiSettings s) {
-    return COMPRESSION_THRESHOLD_TOKENS + "\n" + acpToolsets(s) + "\n" + String.join("\n", s.allSkillDirs()) + "\n";
+    return COMPRESSION_THRESHOLD_TOKENS + "\n" + acpToolsets(s) + "\n" + String.join("\n", s.allSkillDirs()) + "\n"
+           + KEEP_SESSIONS + "\n";
   }
 
   private void writeIdeConfigMarker(AiSettings s) throws IOException {
@@ -446,7 +458,11 @@ public class HermesBundle {
     }
   }
 
-  /** Runs ["set", key, value] / ["unset", key] operations in one Hermes Python process. */
+  /**
+   * Runs ["set", key, value] / ["unset", key] / ["default", key, value]
+   * (set only when config.yaml does not have the key) operations in one
+   * Hermes Python process.
+   */
   private void runConfigOps(com.fasterxml.jackson.databind.node.ArrayNode ops) throws IOException, InterruptedException {
     com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
     ensureHome();
@@ -489,17 +505,27 @@ public class HermesBundle {
     "import json, os, sys",
     "sys._hermes_pin_default_home = True",
     "import hermes_bootstrap",
-    "from hermes_cli.config import set_config_value, unset_config_value",
+    "from hermes_cli.config import set_config_value, unset_config_value, read_user_config_raw",
+    "def has_key(path):",
+    "    node = read_user_config_raw()",
+    "    for part in path.split('.'):",
+    "        if not isinstance(node, dict) or part not in node:",
+    "            return False",
+    "        node = node[part]",
+    "    return True",
     "errors = []",
     "for op in json.loads(os.environ['IDE_AI_OPS']):",
     "    try:",
     "        if op[0] == 'set':",
     "            set_config_value(op[1], op[2])",
+    "        elif op[0] == 'default':",
+    "            if not has_key(op[1]):",
+    "                set_config_value(op[1], op[2])",
     "        else:",
     "            unset_config_value(op[1])",
     "    except SystemExit as e:",
     "        # unsetting a value that is not set exits with an error: that is fine",
-    "        if op[0] == 'set' and e.code not in (0, None):",
+    "        if op[0] != 'unset' and e.code not in (0, None):",
     "            errors.append(op[1])",
     "    except Exception as e:",
     "        errors.append(op[1] + ': ' + str(e))",

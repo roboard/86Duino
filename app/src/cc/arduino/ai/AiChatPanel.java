@@ -104,6 +104,9 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private AiWidgets.ShapeIcon stopIcon;
   private final JButton newButton = AiWidgets.button(tr("New Chat"), AiTheme.chatBg(), AiTheme.chatFg(),
                                                      AiTheme.mix(AiTheme.chatBg(), AiTheme.chatFg(), 0.25));
+  /** The \u25bc right beside New Chat: the conversations New Chat kept (only with the conversation history on). */
+  private final JButton historyButton = AiWidgets.button("", AiTheme.chatBg(), AiTheme.chatFg(),
+                                                         AiTheme.mix(AiTheme.chatBg(), AiTheme.chatFg(), 0.25));
   /** Under the title bar: what the AI is doing ("Thinking...", "Reading xxx"). */
   private final StatusLine statusLabel = new StatusLine();
   /** The title bar with the model's logo and the model box, and the status line. */
@@ -228,6 +231,20 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private String resumeSessionId;
   /** Set (by the turn thread) while Hermes replays a continued session: that replay is not shown. */
   private volatile boolean replaying;
+  /**
+   * The kept conversation shown (the name of a chat_backup_*.json in
+   * data\.ai), or null: the current conversation (chat.json). Kept as a name,
+   * so it follows the sketch through Save As (the data folder is copied).
+   */
+  private String shownBackup;
+  /** The chat is shown, not the setup hint: New Chat and the \u25bc can be used. */
+  private boolean chatReady;
+  /** The history menu shows this many conversations at most; more scroll. */
+  private static final int HISTORY_ROWS = 10;
+  /** The first New Chat that kept a conversation said where it went (once, for all windows). */
+  private static final String PREF_HISTORY_HINT = "ai.chat_history.hint_shown";
+  /** The history menu's text of each kept conversation, by its path and time of change. */
+  private static final Map<String, String> backupLabels = new ConcurrentHashMap<>();
 
   /** Edit tool calls of the current turn: toolCallId to the files it touches. */
   private final Map<String, List<File>> editToolCalls = new ConcurrentHashMap<>();
@@ -259,6 +276,10 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     newButton.setToolTipText(tr("Start a new conversation"));
     newButton.addActionListener(e -> newConversation());
     headerButtons.add(newButton);
+    // the \u25bc touches New Chat: the two look like one button
+    historyButton.setToolTipText(tr("Conversation history"));
+    historyButton.addActionListener(e -> showHistoryMenu());
+    headerButtons.add(historyButton);
     headerButtons.add(Box.createHorizontalStrut(Theme.scale(6)));
     JButton hide = AiWidgets.button("", AiTheme.chatBg(), AiTheme.chatFg(),
                                     AiTheme.mix(AiTheme.chatBg(), AiTheme.chatFg(), 0.25));
@@ -277,6 +298,14 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     hide.setMinimumSize(hide.getPreferredSize());
     hide.setMaximumSize(hide.getPreferredSize());
     newButton.setMaximumSize(newButton.getPreferredSize());
+    // the \u25bc as tall as New Chat, a little narrower than tall
+    historyButton.setIcon(new AiWidgets.ShapeIcon(AiWidgets.Shape.DOWN, cross));
+    historyButton.setBorder(BorderFactory.createEmptyBorder());
+    Dimension arrowSize = new Dimension(Math.max(cross + Theme.scale(8), side * 4 / 5), side);
+    historyButton.setPreferredSize(arrowSize);
+    historyButton.setMinimumSize(arrowSize);
+    historyButton.setMaximumSize(arrowSize);
+    historyButton.setVisible(false);
     headerButtons.add(hide);
     header = new AiHeader(editor, title, modelCombo, headerButtons, statusLabel);
     add(header, BorderLayout.NORTH);
@@ -653,13 +682,30 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
                                  AiSettings.DEFAULT_CUSTOM_BASE_URL).replace("&gt;", ">"));
       }
       ((CardLayout) cards.getLayout()).show(cards, CARD_CHAT);
-      newButton.setEnabled(true);
+      chatReady = true;
     } else {
       // the messages are shared with HTML labels: turn them into plain text
       setupText.setText(problem.replace("<br>", "\n").replace("&gt;", ">").replace("&lt;", "<").replace("&amp;", "&"));
       ((CardLayout) cards.getLayout()).show(cards, CARD_SETUP);
-      newButton.setEnabled(false);
+      chatReady = false;
     }
+    updateHeaderButtons();
+  }
+
+  /**
+   * New Chat and the \u25bc can be used with the chat shown, not while the AI
+   * answers; the \u25bc is there with the conversation history on, for a
+   * sketch that can keep its conversation (not a read-only example).
+   */
+  private void updateHeaderButtons() {
+    newButton.setEnabled(chatReady && !busy);
+    boolean show = AiSettings.load().keepHistory && historyFolder() != null;
+    if (historyButton.isVisible() != show) {
+      historyButton.setVisible(show);
+      historyButton.getParent().revalidate();
+      historyButton.getParent().repaint();
+    }
+    historyButton.setEnabled(chatReady && !busy);
   }
 
   private static String setupProblem(AiSettings s, HermesBundle bundle) {
@@ -1104,14 +1150,33 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
 
   // ------------------------------------------------------------------ saved conversation
 
-  /** Where the conversation of this sketch is kept; null for an untitled or read-only sketch. */
-  private File historyFile() {
+  /**
+   * Where the conversations of this sketch are kept (data\.ai); null for a
+   * read-only sketch. An untitled sketch keeps them in its temporary folder:
+   * gone when the IDE quits, unless the sketch is saved (Save As copies them).
+   */
+  private File historyFolder() {
     Sketch sketch = editor.getSketch();
     SketchController controller = editor.getSketchController();
-    if (sketch == null || controller == null || controller.isUntitled() || controller.isReadOnly()) {
+    if (sketch == null || controller == null || controller.isReadOnly()) {
       return null;
     }
-    return ChatHistory.fileFor(sketch);
+    return ChatHistory.fileFor(sketch).getParentFile();
+  }
+
+  /** The current conversation's file (chat.json), or null. */
+  private File currentHistoryFile() {
+    Sketch sketch = editor.getSketch();
+    return historyFolder() == null ? null : ChatHistory.fileFor(sketch);
+  }
+
+  /** The file of the conversation shown: chat.json, or the kept one chosen in the history menu; or null. */
+  private File historyFile() {
+    File dir = historyFolder();
+    if (dir == null) {
+      return null;
+    }
+    return shownBackup == null ? ChatHistory.fileFor(editor.getSketch()) : new File(dir, shownBackup);
   }
 
   /**
@@ -1129,10 +1194,25 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     if (saved == null || saved.entries.isEmpty()) {
       return;
     }
+    showSaved(saved);
+  }
+
+  /**
+   * Shows a saved conversation (the current one, or a kept one); the AI
+   * continues it with the next message when the AI settings are still the
+   * ones it was made with.
+   */
+  private void showSaved(ChatHistory saved) {
     history = saved;
-    String when = saved.updated > 0
-                  ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date(saved.updated)) : "";
-    showHistory(I18n.format(tr("Previous conversation: {0}"), when));
+    historyDirty = false;
+    if (shownBackup != null) {
+      String when = ChatHistory.backupTime(shownBackup);
+      showHistory(I18n.format(tr("History: {0}"), when == null ? shownBackup : when));
+    } else {
+      String when = saved.updated > 0
+                    ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date(saved.updated)) : "";
+      showHistory(I18n.format(tr("Previous conversation: {0}"), when));
+    }
     if (saved.sessionId != null && saved.sameAi(AiSettings.load())) {
       resumeSessionId = saved.sessionId;
     } else if (saved.sessionId != null) {
@@ -1184,6 +1264,10 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     refreshSetupState();
     AiSettings s = AiSettings.load();
     HermesBundle bundle = HermesBundle.getDefault();
+    // the conversation history turned off: back to the current conversation (after the answer, if one runs)
+    if (!s.keepHistory && shownBackup != null && !busy) {
+      openConversation(null);
+    }
     if (client != null && !busy && !sessionSignature(s, bundle).equals(sessionSettings)) {
       // The next message starts Hermes again with the new settings.
       shutdownClient();
@@ -1211,6 +1295,8 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     sendButton.setIcon(b ? stopIcon : playIcon);
     // Hermes switches models only between turns
     modelCombo.setEnabled(!b && modelCombo.getItemCount() > 0);
+    // New Chat and the \u25bc wait for the answer too
+    updateHeaderButtons();
     statusLabel.setText(status == null ? " " : status);
   }
 
@@ -1260,7 +1346,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     blocks.add(text);
 
     input.setText("");
-    appendUser(text);
+    appendUser(text, MessageFooter.now());
     editToolCalls.clear();
     toolCallTitles.clear();
     answeredThisTurn.clear();
@@ -1524,11 +1610,20 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     turnClient = null;
     turnSession = null;
     setBusy(false, null);
+    String now = MessageFooter.now();
+    historyDirty |= history.answerEnded(now);
+    chatView.setAnswerTime(now);
     chatView.answerDone(); // its code blocks are complete now
     lastWasAssistantText = false;
     reloadSketchFromDisk();
     // after the lines the caller adds ("Stopped.", errors)
-    SwingUtilities.invokeLater(this::saveHistory);
+    SwingUtilities.invokeLater(() -> {
+      saveHistory();
+      // the conversation history was turned off during the answer
+      if (shownBackup != null && !busy && !AiSettings.load().keepHistory) {
+        openConversation(null);
+      }
+    });
   }
 
   /**
@@ -1548,33 +1643,295 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     statusLabel.setText(tr("Stopping..."));
   }
 
+  /**
+   * New Chat. With the conversation history on, the current conversation
+   * (chat.json) is kept as chat_backup_(time).json, to be opened again from
+   * the \u25bc, and nothing is asked; with it off (or for a read-only sketch)
+   * it is thrown away, after asking.
+   */
   private void newConversation() {
     if (busy) {
-      stop();
+      return; // the button waits for the answer
+    }
+    File current = currentHistoryFile();
+    boolean keep = current != null && AiSettings.load().keepHistory;
+    if (!keep && !chatView.isEmpty() && !confirmNewConversation()) {
       return;
     }
-    if (!chatView.isEmpty() && !confirmNewConversation()) {
-      return;
-    }
-    File file = historyFile();
-    if (file != null) {
-      // the old conversation is kept as chat_backup_(time).json, never read by the IDE
-      saveHistory();
-      ChatHistory.backup(file);
-    }
+    saveHistory(); // the conversation shown, as it is now (the current one or a kept one)
+    boolean wasKept = shownBackup != null;
+    File kept = keep ? ChatHistory.backup(current) : null;
+    shownBackup = null;
     sessionId = null;
     contextSent = false;
     chatView.clear();
     lastWasAssistantText = false;
     statusLabel.setText(" ");
-    // the saved conversation goes too
-    history.clear();
+    history = new ChatHistory();
     historyDirty = false;
     resumeSessionId = null;
-    if (file != null) {
-      ChatHistory.delete(file);
+    if (current != null && !keep) {
+      ChatHistory.delete(current); // the saved conversation goes too
+    }
+    if (kept != null) {
+      String when = ChatHistory.backupTime(kept.getName());
+      if (wasKept) {
+        // a kept conversation was shown: say which one was put away
+        appendNotice(I18n.format(tr("The current conversation was kept as \"{0}\". It can be opened again from the \u25bc beside New Chat."),
+                                 when == null ? kept.getName() : when));
+      } else if (!PreferencesData.getBoolean(PREF_HISTORY_HINT, false)) {
+        PreferencesData.setBoolean(PREF_HISTORY_HINT, true);
+        appendNotice(tr("The previous conversation was kept. It can be opened again from the \u25bc beside New Chat."));
+      }
     }
     focusInput();
+  }
+
+  /**
+   * Shows the current conversation (null) or a kept one (a chat_backup_*.json
+   * name), as it is saved; the conversation shown so far is saved first. The
+   * next message continues the conversation shown, in its own file.
+   */
+  private void openConversation(String backup) {
+    if (busy || java.util.Objects.equals(backup, shownBackup)) {
+      return;
+    }
+    saveHistory();
+    shownBackup = backup;
+    sessionId = null; // the next message continues the conversation shown (or starts one)
+    contextSent = false;
+    resumeSessionId = null;
+    history = new ChatHistory();
+    historyDirty = false;
+    chatView.clear();
+    lastWasAssistantText = false;
+    statusLabel.setText(" ");
+    File file = historyFile();
+    ChatHistory saved = file == null ? null : ChatHistory.load(file);
+    if (saved != null && !saved.entries.isEmpty()) {
+      showSaved(saved);
+    } else if (backup != null) {
+      showSaved(saved == null ? new ChatHistory() : saved); // its title, at least
+    }
+    focusInput();
+  }
+
+  /**
+   * The \u25bc: "Current conversation" first, then the kept conversations, the
+   * newest first, the one shown checked. At most {@link #HISTORY_ROWS} rows,
+   * more scroll, so the menu never runs off the screen.
+   */
+  private void showHistoryMenu() {
+    File dir = historyFolder();
+    if (dir == null || busy) {
+      return;
+    }
+    List<String> names = new ArrayList<>();
+    List<String> labels = new ArrayList<>();
+    names.add(null);
+    labels.add(tr("Current conversation"));
+    for (File f : ChatHistory.backups(dir)) {
+      names.add(f.getName());
+      labels.add(backupLabel(f));
+    }
+    javax.swing.JList<String> list = new javax.swing.JList<>(labels.toArray(new String[0]));
+    list.setFont(AiTheme.inPanelFont(new JLabel().getFont()));
+    list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+    list.setVisibleRowCount(Math.min(labels.size(), HISTORY_ROWS));
+    int shown = Math.max(0, names.indexOf(shownBackup));
+    int mark = textHeight(list.getFont(), "M");
+    javax.swing.Icon check = new AiWidgets.ShapeIcon(AiWidgets.Shape.CHECK, mark);
+    javax.swing.Icon none = new javax.swing.Icon() {
+      @Override
+      public void paintIcon(Component c, Graphics g, int x, int y) {
+      }
+
+      @Override
+      public int getIconWidth() {
+        return mark;
+      }
+
+      @Override
+      public int getIconHeight() {
+        return mark;
+      }
+    };
+    list.setCellRenderer(new javax.swing.DefaultListCellRenderer() {
+      @Override
+      public Component getListCellRendererComponent(javax.swing.JList<?> l, Object value, int index,
+                                                    boolean selected, boolean focused) {
+        JLabel c = (JLabel) super.getListCellRendererComponent(l, value, index, selected, false);
+        c.setIcon(index == shown ? check : none);
+        c.setIconTextGap(Theme.scale(6));
+        c.setBorder(BorderFactory.createEmptyBorder(Theme.scale(4), Theme.scale(8), Theme.scale(4), Theme.scale(12)));
+        return c;
+      }
+    });
+    JScrollPane scroll = new JScrollPane(list, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                                         JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+    scroll.setBorder(null);
+    // the "Delete" menu of a right-clicked kept conversation, while it is open
+    javax.swing.JPopupMenu[] deleteMenu = new javax.swing.JPopupMenu[1];
+    // Swing keeps one popup menu open at a time: this one stays open under "Delete"
+    boolean[] underDelete = new boolean[1];
+    javax.swing.JPopupMenu menu = new KeptOpenPopup(underDelete);
+    menu.setLayout(new BorderLayout());
+    menu.add(scroll, BorderLayout.CENTER);
+    // the row under the mouse is marked; a click opens it, a right click on a
+    // kept conversation offers "Delete"
+    java.awt.event.MouseAdapter mouse = new java.awt.event.MouseAdapter() {
+      private int rowAt(java.awt.Point p) {
+        int i = list.locationToIndex(p);
+        return i >= 0 && list.getCellBounds(i, i).contains(p) ? i : -1;
+      }
+
+      private boolean deleteMenuShown() {
+        return deleteMenu[0] != null && deleteMenu[0].isVisible();
+      }
+
+      @Override
+      public void mouseMoved(java.awt.event.MouseEvent e) {
+        int i = rowAt(e.getPoint());
+        if (i >= 0 && i != list.getSelectedIndex() && !deleteMenuShown()) {
+          list.setSelectedIndex(i);
+        }
+      }
+
+      @Override
+      public void mouseReleased(java.awt.event.MouseEvent e) {
+        int i = rowAt(e.getPoint());
+        if (i >= 0 && SwingUtilities.isLeftMouseButton(e)) {
+          javax.swing.MenuSelectionManager.defaultManager().clearSelectedPath(); // the "Delete" menu too
+          menu.setVisible(false);
+          openConversation(names.get(i));
+        } else if (i > 0 && SwingUtilities.isRightMouseButton(e)) {
+          list.setSelectedIndex(i);
+          String name = names.get(i);
+          String label = labels.get(i);
+          if (deleteMenuShown()) {
+            deleteMenu[0].setVisible(false);
+          }
+          javax.swing.JPopupMenu del = new javax.swing.JPopupMenu();
+          javax.swing.JMenuItem item = new javax.swing.JMenuItem(tr("Delete"));
+          item.setFont(list.getFont());
+          // after the menus are gone
+          item.addActionListener(ev -> {
+            del.setVisible(false); // closed already when clicked; not when chosen another way
+            SwingUtilities.invokeLater(() -> deleteKeptConversation(name, label));
+          });
+          del.add(item);
+          // "Delete" chosen, Esc or a click elsewhere: both menus close (a click on
+          // another conversation opens it, as without "Delete")
+          del.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            @Override
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent pe) {
+              underDelete[0] = false;
+              SwingUtilities.invokeLater(() -> menu.setVisible(false));
+            }
+
+            @Override
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent pe) {
+            }
+
+            @Override
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent pe) {
+            }
+          });
+          deleteMenu[0] = del;
+          underDelete[0] = true;
+          del.show(list, e.getX(), e.getY());
+        }
+      }
+    };
+    list.addMouseListener(mouse);
+    list.addMouseMotionListener(mouse);
+    list.getInputMap().put(javax.swing.KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "open");
+    list.getActionMap().put("open", new javax.swing.AbstractAction() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent e) {
+        int i = list.getSelectedIndex();
+        if (i >= 0) {
+          javax.swing.MenuSelectionManager.defaultManager().clearSelectedPath();
+          menu.setVisible(false);
+          openConversation(names.get(i));
+        }
+      }
+    });
+    list.setSelectedIndex(shown);
+    list.ensureIndexIsVisible(shown);
+    Dimension size = menu.getPreferredSize();
+    // under the \u25bc, its right edge at the button's
+    menu.show(historyButton, historyButton.getWidth() - size.width, historyButton.getHeight());
+    list.requestFocusInWindow();
+  }
+
+  /** The history menu: it stays open while {@code underDelete[0]} is set (its "Delete" menu is open over it). */
+  private static final class KeptOpenPopup extends javax.swing.JPopupMenu {
+    private final boolean[] underDelete;
+
+    KeptOpenPopup(boolean[] underDelete) {
+      this.underDelete = underDelete;
+    }
+
+    @Override
+    public void menuSelectionChanged(boolean included) {
+      if (!included && underDelete[0]) {
+        return;
+      }
+      super.menuSelectionChanged(included);
+    }
+  }
+
+  /**
+   * "Delete" on a kept conversation in the history menu: asks ("No" is the
+   * default), then deletes its chat_backup_*.json. Shown at that moment, the
+   * current conversation is shown instead. The AI workspace keeps the
+   * conversation (a sketch saved with Save As may continue it).
+   */
+  private void deleteKeptConversation(String name, String label) {
+    if (busy) {
+      return;
+    }
+    Object[] options = {javax.swing.UIManager.getString("OptionPane.yesButtonText"),
+                        javax.swing.UIManager.getString("OptionPane.noButtonText")};
+    // over the AI panel, where the menu was
+    int answer = JOptionPane.showOptionDialog(this,
+        I18n.format(tr("Delete the conversation \"{0}\"?\nIt cannot be undone."), label),
+        tr("Delete Conversation"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, options, options[1]);
+    File dir = historyFolder();
+    if (answer != 0 || dir == null || busy) {
+      return;
+    }
+    if (name.equals(shownBackup)) {
+      historyDirty = false; // nothing to save in a file about to go
+      openConversation(null);
+    }
+    File file = new File(dir, name);
+    if (file.isFile() && !file.delete()) {
+      appendNotice(I18n.format(tr("Could not delete {0}."), file.getAbsolutePath()));
+    }
+  }
+
+  /** A kept conversation in the history menu: when it was put away, and the start of its first question. */
+  private static String backupLabel(File f) {
+    String key = f.getAbsolutePath() + "|" + f.lastModified();
+    String label = backupLabels.get(key);
+    if (label != null) {
+      return label;
+    }
+    String when = ChatHistory.backupTime(f.getName());
+    label = when == null ? f.getName() : when;
+    ChatHistory saved = ChatHistory.load(f);
+    String question = saved == null ? "" : saved.firstQuestion();
+    if (!question.isEmpty()) {
+      int max = 20;
+      if (question.codePointCount(0, question.length()) > max) {
+        question = question.substring(0, question.offsetByCodePoints(0, max)) + "\u2026";
+      }
+      label += "  " + question;
+    }
+    backupLabels.put(key, label);
+    return label;
   }
 
   /** New Chat throws the conversation away for good: ask first, with "No" as the default button. */
@@ -1605,6 +1962,9 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   /** Stops Hermes and waits for it (the editor window is closing). */
   public void closeAssistant() {
     PANELS.remove(this);
+    if (busy) {
+      historyDirty |= history.answerEnded(MessageFooter.now()); // closing ends the answer
+    }
     saveHistory(); // a turn that is still running is saved as far as it got
     AcpClient c = client;
     client = null;
@@ -1843,10 +2203,11 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     return t.length() > 160 ? t.substring(0, 160) + "..." : t;
   }
 
-  private void appendUser(String text) {
-    chatView.addUser(text);
+  /** Your message and when it was sent (null: saved without a time). */
+  private void appendUser(String text, String time) {
+    chatView.addUser(text, time);
     lastWasAssistantText = false;
-    record(ChatHistory.USER, text);
+    record(ChatHistory.USER, text, time);
   }
 
   /** The line under your message saying what was sent with it. */
@@ -1901,8 +2262,12 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   }
 
   private void record(String type, String text) {
+    record(type, text, null);
+  }
+
+  private void record(String type, String text, String time) {
     if (recording) {
-      history.entries.add(new ChatHistory.Entry(type, text));
+      history.entries.add(new ChatHistory.Entry(type, text, time));
       historyDirty = true;
     }
   }
@@ -1922,7 +2287,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       for (ChatHistory.Entry e : history.entries) {
         switch (e.type) {
           case ChatHistory.USER:
-            appendUser(e.text);
+            appendUser(e.text, e.time);
             break;
           case ChatHistory.ATTACH:
             appendAttachment(e.text);
@@ -1930,9 +2295,11 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
           case ChatHistory.AI:
             lastWasAssistantText = false; // each entry is a block of its own
             appendAssistant(e.text);
+            showAnswerTime(e);
             break;
           case ChatHistory.TOOL:
             appendTool(e.text);
+            showAnswerTime(e);
             break;
           case ChatHistory.ERROR:
             appendError(e.text);
@@ -1945,6 +2312,13 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       chatView.answerDone();
     } finally {
       recording = true;
+    }
+  }
+
+  /** The saved time of an answer: on its last text or tool line. */
+  private void showAnswerTime(ChatHistory.Entry e) {
+    if (e.time != null) {
+      chatView.setAnswerTime(e.time);
     }
   }
 

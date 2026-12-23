@@ -184,6 +184,11 @@ final class AiTheme {
     return color("ai.copy.hover.color", assistantAccent());
   }
 
+  /** The time beside the copy icon: clearer than the icon, it is text to read. */
+  static Color timeFg() {
+    return color("ai.time.color", mix(chatBg(), chatFg(), 0.6));
+  }
+
   /**
    * Diffs: the Diff window of a code block and the AI's file changes shown
    * for permission. Unchanged lines, removed lines (red), added lines

@@ -15,6 +15,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -91,18 +92,19 @@ final class CopyButton extends JComponent {
   }
 
   /** Width and height of the drawing: about 2/3 of the small font's size. */
-  private int glyph() {
-    int size = getFont() != null ? Math.round(getFont().getSize2D() * 0.63f) : Theme.scale(9);
+  static int glyph(Font font) {
+    int size = font != null ? Math.round(font.getSize2D() * 0.63f) : Theme.scale(9);
     return Math.max(Theme.scale(7), size);
   }
 
-  private int pad() {
+  /** Space around the drawing. */
+  static int pad() {
     return Theme.scale(3);
   }
 
   @Override
   public Dimension getPreferredSize() {
-    int size = glyph() + 2 * pad();
+    int size = glyph(getFont()) + 2 * pad();
     return new Dimension(size, size);
   }
 
@@ -112,12 +114,17 @@ final class CopyButton extends JComponent {
   }
 
   @Override
+  public Dimension getMaximumSize() {
+    return getPreferredSize();
+  }
+
+  @Override
   protected void paintComponent(Graphics g) {
     Graphics2D g2 = (Graphics2D) g.create();
     try {
       g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
       g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
-      float s = glyph();
+      float s = glyph(getFont());
       float x = (getWidth() - s) / 2f;
       float y = (getHeight() - s) / 2f;
       float line = Math.max(1f, s / 13f);
