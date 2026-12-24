@@ -44,8 +44,9 @@ import processing.app.Theme;
 /**
  * A code block of the AI's answer: the code in the editor's colors on a pale
  * background, not wrapped (long lines scroll sideways, Shift + mouse wheel),
- * and over it the language with Copy and, for Arduino / C / C++ code,
- * Insert into Editor. The buttons wait until the whole block has arrived.
+ * and over it the language with Copy and, for Arduino / C / C++ code (and
+ * code without a language), Diff and Apply: against / into a tab of the
+ * sketch. The buttons wait until the whole block has arrived.
  */
 final class CodeBlock extends JPanel implements ChatView.Sized {
 
@@ -53,8 +54,9 @@ final class CodeBlock extends JPanel implements ChatView.Sized {
   private final ChatView.CodeActions actions;
   private final JPanel header = new JPanel(new BorderLayout());
   private final JLabel langLabel;
+  private final JButton diffButton;
   private final JButton copyButton;
-  private final JButton insertButton;
+  private final JButton applyButton;
   private final RSyntaxTextArea area = new RSyntaxTextArea();
   private final JScrollPane scroll;
   private String code = "";
@@ -100,17 +102,21 @@ final class CodeBlock extends JPanel implements ChatView.Sized {
     JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, Theme.scale(4), 0));
     buttons.setOpaque(false);
     Color line = AiTheme.mix(AiTheme.codeHeaderBg(), AiTheme.sendBg(), 0.6);
-    copyButton = AiWidgets.button(tr("Copy"), AiTheme.codeBg(), AiTheme.mix(AiTheme.sendBg(), Color.BLACK, 0.3), line);
+    Color lightFg = AiTheme.mix(AiTheme.sendBg(), Color.BLACK, 0.3);
+    boolean sketchCode = actions != null && insertable(lang);
+    diffButton = AiWidgets.button(tr("Diff"), AiTheme.codeBg(), lightFg, line);
+    diffButton.setToolTipText(tr("Shows how this code differs from a tab of the sketch"));
+    diffButton.addActionListener(e -> this.actions.diff(code, diffButton));
+    diffButton.setVisible(sketchCode);
+    buttons.add(diffButton);
+    copyButton = AiWidgets.button(tr("Copy"), AiTheme.codeBg(), lightFg, line);
     copyButton.addActionListener(e -> copy());
     buttons.add(copyButton);
-    insertButton = AiWidgets.button(tr("Insert into Editor"), AiTheme.sendBg(), AiTheme.sendFg(), line);
-    insertButton.addActionListener(e -> {
-      if (this.actions != null) {
-        this.actions.insert(code);
-      }
-    });
-    insertButton.setVisible(actions != null && insertable(lang));
-    buttons.add(insertButton);
+    applyButton = AiWidgets.button(tr("Apply"), AiTheme.sendBg(), AiTheme.sendFg(), line);
+    applyButton.setToolTipText(tr("Replaces all the code of a tab with this code (Ctrl+Z undoes it)"));
+    applyButton.addActionListener(e -> this.actions.apply(code, applyButton));
+    applyButton.setVisible(sketchCode);
+    buttons.add(applyButton);
     header.add(buttons, BorderLayout.EAST);
 
     add(header);
@@ -154,16 +160,16 @@ final class CodeBlock extends JPanel implements ChatView.Sized {
       area.setText(code);
     }
     this.closed = closed;
+    diffButton.setEnabled(closed);
     copyButton.setEnabled(closed);
-    insertButton.setEnabled(closed);
+    applyButton.setEnabled(closed);
   }
 
   void setFonts(Font codeFont, Font small) {
     area.setFont(codeFont);
     langLabel.setFont(small);
-    copyButton.setFont(small);
-    insertButton.setFont(small);
-    for (JButton b : new JButton[]{copyButton, insertButton}) {
+    for (JButton b : new JButton[]{diffButton, copyButton, applyButton}) {
+      b.setFont(small);
       b.setBorder(BorderFactory.createEmptyBorder(Theme.scale(1), Theme.scale(8), Theme.scale(1), Theme.scale(8)));
     }
     revalidate();

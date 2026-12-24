@@ -677,9 +677,9 @@ public class HermesBundle {
   }
 
   /**
-   * Asks the provider which chat models the key can use and returns the first
-   * ten, newest first (release dates from models.dev; a custom endpoint keeps
-   * the server's order). Nothing is listed without a key or when the provider
+   * Asks the provider which chat models the key can use and returns all of
+   * them, newest first (release dates from models.dev; a custom endpoint keeps
+   * the server's order; OpenRouter without the models that cannot use tools). Nothing is listed without a key or when the provider
    * cannot be reached: a built-in list could offer models the key cannot use.
    */
   public ModelList listModels(String provider, String apiKey, String baseUrl) throws IOException, InterruptedException {
@@ -741,8 +741,8 @@ public class HermesBundle {
     "base = os.environ.get('IDE_AI_BASE_URL', '').rstrip('/')",
     "ENDPOINTS = {",
     "    'openai-api': 'https://api.openai.com/v1/models',",
-    "    'anthropic': 'https://api.anthropic.com/v1/models?limit=100',",
-    "    'gemini': 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',",
+    "    'anthropic': 'https://api.anthropic.com/v1/models?limit=1000',",
+    "    'gemini': 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',",
     "    'openrouter': 'https://openrouter.ai/api/v1/models',",
     "    'deepseek': 'https://api.deepseek.com/models',",
     "}",
@@ -780,6 +780,9 @@ public class HermesBundle {
     "        if mid.startswith('models/'):",
     "            mid = mid[len('models/'):]",
     "        if provider == 'gemini' and 'generateContent' not in m.get('supportedGenerationMethods', ['generateContent']):",
+    "            continue",
+    "        # without tools the AI could not read or change files (a model that does not say is kept)",
+    "        if provider == 'openrouter' and 'tools' not in (m.get('supported_parameters') or ['tools']):",
     "            continue",
     "        if not mid or mid in seen or (provider != 'custom' and NOT_CHAT.search(mid)):",
     "            continue",
@@ -836,10 +839,7 @@ public class HermesBundle {
     "                 and 'latest' not in m and 'omni' not in m]",
     "        full = [m for m in flash if 'lite' not in m]",
     "        recommended = (full or flash or [recommended])[0]",
-    "top = models[:10]",
-    "if recommended and recommended not in top:",
-    "    top = [recommended] + top[:9]",
-    "print(json.dumps({'live': bool(live), 'models': top, 'recommended': recommended, 'error': error}))",
+    "print(json.dumps({'live': bool(live), 'models': models, 'recommended': recommended, 'error': error}))",
     "");
 
   /** The stored value of a key in HERMES_HOME\.env (never shown to the user). */

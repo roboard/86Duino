@@ -122,9 +122,9 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private Component errorsNotice;
   /**
    * The model in use, in the title bar after "AI Assistant". As wide as the
-   * longest model name in the list, so the list that drops down shows every
-   * name whole; with too little room before New Chat the title bar's layout
-   * makes it narrower and the name is cut ("..."). Empty when the model list
+   * longest model name in the list, up to a limit (the list that drops down
+   * shows every name whole); with too little room before New Chat the title
+   * bar's layout makes it narrower and the name is cut ("..."). Empty when the model list
    * could not be fetched.
    */
   private final JComboBox<String> modelCombo = new JComboBox<String>() {
@@ -135,7 +135,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       // box needs that much more width too
       int height = sendButton.getPreferredSize().height;
       d.width += Math.max(0, height - d.height);
-      d.width = Math.max(Theme.scale(MODEL_MIN_WIDTH), d.width);
+      d.width = Math.max(Theme.scale(MODEL_MIN_WIDTH), Math.min(Theme.scale(MODEL_MAX_WIDTH), d.width));
       d.height = height;
       return d;
     }
@@ -147,6 +147,8 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   };
   /** Even a very short name gets a box this wide, so it is easy to click. */
   private static final int MODEL_MIN_WIDTH = 50;
+  /** All models of a provider are listed: one very long name does not fill the title bar. */
+  private static final int MODEL_MAX_WIDTH = 220;
   /** True while the panel fills the model box (not a choice of the user). */
   private boolean fillingModels;
   /** The model list the model box shows, see {@link #modelLists}. */
@@ -390,6 +392,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     AiWidgets.styleCombo(modelCombo, AiTheme.modelBg(), AiTheme.modelFg(),
                          AiTheme.mix(AiTheme.modelBg(), AiTheme.modelFg(), 0.3));
     modelCombo.setFont(rowFont);
+    modelCombo.setMaximumRowCount(ModelBox.ROWS);
     modelCombo.setMinimumSize(Theme.scale(new Dimension(60, 0)));
     modelCombo.addActionListener(e -> modelChosen());
     modelCombo.setEnabled(false);

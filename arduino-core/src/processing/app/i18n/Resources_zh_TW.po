@@ -3599,3 +3599,23 @@ msgstr "{0} 分 {1} 秒"
 #: cc/arduino/ai
 msgid "{0} s"
 msgstr "{0} 秒"
+
+#: cc/arduino/ai
+msgid "{1} models your API key can use at {0}, in the server's order. Type to filter them."
+msgstr "你的 API Key 在 {0} 可使用的模型共 {1} 個（依伺服器順序），可輸入文字篩選。"
+
+#: cc/arduino/ai
+msgid "{1} models your API key can use at {0}, newest first. Type to filter them."
+msgstr "你的 API Key 在 {0} 可使用的模型共 {1} 個（新的在前），可輸入文字篩選。"
+
+#: cc/arduino/ai
+msgid "{1} of {2} models match \"{0}\". Choose one from the list."
+msgstr "共 {2} 個模型，有 {1} 個符合「{0}」，請從清單選擇。"
+
+#: cc/arduino/ai
+msgid "No model in the list matches \"{0}\"."
+msgstr "清單中沒有符合「{0}」的模型。"
+
+#: cc/arduino/ai
+msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
+msgstr "模型「{0}」不在清單中。\n請從清單選擇模型，或先按「測試連線」確認這個名稱可以使用。"

@@ -11,7 +11,6 @@ package cc.arduino.ai;
 
 import static processing.app.I18n.tr;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,6 +58,12 @@ public class DiffView extends JTextPane {
 
   public DiffView(String oldText, String newText) {
     setEditable(false);
+    // the theme's colors (ai.diff.*): readable in the dark themes too
+    setBackground(AiTheme.diffBg());
+    setForeground(AiTheme.diffFg());
+    setCaretColor(AiTheme.diffFg());
+    setSelectionColor(AiTheme.mix(AiTheme.diffBg(), AiTheme.diffGapFg(), 0.45));
+    setSelectedTextColor(AiTheme.readableOn(getSelectionColor()));
     Font f = PreferencesData.getFont("editor.font");
     setFont(new Font(Font.MONOSPACED, Font.PLAIN, f != null ? f.getSize() : 12));
     // Hermes sends "patch" edits as the patch text itself, not the new file.
@@ -203,15 +208,15 @@ public class DiffView extends JTextPane {
   private void renderPatch(String patch) {
     StyledDocument doc = getStyledDocument();
     SimpleAttributeSet same = new SimpleAttributeSet();
-    StyleConstants.setForeground(same, new Color(0x55, 0x55, 0x55));
+    StyleConstants.setForeground(same, AiTheme.diffFg());
     SimpleAttributeSet del = new SimpleAttributeSet();
-    StyleConstants.setBackground(del, new Color(0xFF, 0xE0, 0xE0));
-    StyleConstants.setForeground(del, new Color(0x9A, 0x10, 0x10));
+    StyleConstants.setBackground(del, AiTheme.diffDelBg());
+    StyleConstants.setForeground(del, AiTheme.diffDelFg());
     SimpleAttributeSet add = new SimpleAttributeSet();
-    StyleConstants.setBackground(add, new Color(0xDC, 0xF5, 0xDC));
-    StyleConstants.setForeground(add, new Color(0x10, 0x6A, 0x10));
+    StyleConstants.setBackground(add, AiTheme.diffAddBg());
+    StyleConstants.setForeground(add, AiTheme.diffAddFg());
     SimpleAttributeSet meta = new SimpleAttributeSet();
-    StyleConstants.setForeground(meta, new Color(0x80, 0x80, 0xC0));
+    StyleConstants.setForeground(meta, AiTheme.diffGapFg());
     try {
       for (String l : split(patch)) {
         SimpleAttributeSet style = l.startsWith("***") || l.startsWith("@@") ? meta
@@ -312,15 +317,15 @@ public class DiffView extends JTextPane {
   private void render(List<Line> lines) {
     StyledDocument doc = getStyledDocument();
     SimpleAttributeSet same = new SimpleAttributeSet();
-    StyleConstants.setForeground(same, new Color(0x55, 0x55, 0x55));
+    StyleConstants.setForeground(same, AiTheme.diffFg());
     SimpleAttributeSet del = new SimpleAttributeSet();
-    StyleConstants.setBackground(del, new Color(0xFF, 0xE0, 0xE0));
-    StyleConstants.setForeground(del, new Color(0x9A, 0x10, 0x10));
+    StyleConstants.setBackground(del, AiTheme.diffDelBg());
+    StyleConstants.setForeground(del, AiTheme.diffDelFg());
     SimpleAttributeSet add = new SimpleAttributeSet();
-    StyleConstants.setBackground(add, new Color(0xDC, 0xF5, 0xDC));
-    StyleConstants.setForeground(add, new Color(0x10, 0x6A, 0x10));
+    StyleConstants.setBackground(add, AiTheme.diffAddBg());
+    StyleConstants.setForeground(add, AiTheme.diffAddFg());
     SimpleAttributeSet gap = new SimpleAttributeSet();
-    StyleConstants.setForeground(gap, new Color(0x80, 0x80, 0xC0));
+    StyleConstants.setForeground(gap, AiTheme.diffGapFg());
     StyleConstants.setItalic(gap, true);
 
     // Mark which unchanged lines are close enough to a change to be shown.

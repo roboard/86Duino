@@ -37,7 +37,7 @@ import processing.app.Theme;
 /**
  * A block of the AI's answer, written in Markdown and shown formatted: text
  * with bold, italic, `code` and links; headings; lists; quotes; rules; tables;
- * code blocks with Copy and Insert into Editor. While the answer arrives the
+ * code blocks with Diff, Copy and Apply. While the answer arrives the
  * Markdown is read again each time, and only the blocks that changed (usually
  * the last one) are made again.
  */

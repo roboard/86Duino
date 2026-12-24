@@ -28,7 +28,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 import javax.swing.BorderFactory;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -108,10 +107,12 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   private final boolean installed = HermesBundle.getDefault().isInstalled();
 
   private final JComboBox<AiSettings.Provider> providerCombo = new JComboBox<>(AiSettings.PROVIDERS.toArray(new AiSettings.Provider[0]));
-  private final JComboBox<String> modelCombo = new JComboBox<>();
+  private final ModelBox modelCombo = new ModelBox();
   // Status lines wrap (text areas, not labels): one long line would make the whole page
   // wider than the dialog, and GridBagLayout then shrinks every field to its minimum size.
   private final JTextArea modelStatus = wrappingText();
+  /** What modelStatus says about the list while nothing is searched in it, or null without a list. */
+  private String modelListText;
   private final JLabel baseUrlLabel = new JLabel(tr("Base URL:"));
   private final JTextField baseUrlField = new JTextField(30);
   private final JPasswordField apiKeyField = new JPasswordField(30);
@@ -152,6 +153,8 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   private String storedKeyEnv;
   /** Key + provider + base URL that passed "Test Connection". */
   private String verified;
+  /** The model that passed "Test Connection": it may be saved though the list misses it. */
+  private String verifiedModel;
   /** Increased for every model list request, so only the newest one is shown. */
   private int modelRequest;
 
@@ -159,7 +162,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     super(new GridBagLayout());
     setBorder(BorderFactory.createEmptyBorder(Theme.scale(8), Theme.scale(8), Theme.scale(8), Theme.scale(8)));
     echoChar = apiKeyField.getEchoChar();
-    modelCombo.setEditable(true);
+    modelCombo.onTextChanged(this::showModelMatches);
 
     int row = 0;
     if (!installed) {
@@ -394,7 +397,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     providerCombo.setSelectedItem(loaded.getProvider());
     providerChanged();
     // the saved model stays shown; the list comes from the saved key (it passed a test before)
-    modelCombo.setSelectedItem(loaded.model);
+    modelCombo.choose(loaded.model);
     skillDirs.clear();
     for (String d : loaded.allSkillDirs()) {
       skillDirs.addElement(d);
@@ -424,8 +427,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
     // No built-in list: the box stays empty until this provider's key lists its models.
     modelRequest++; // a list still loading for the previous provider is dropped
-    modelCombo.setModel(new DefaultComboBoxModel<>());
-    modelCombo.setSelectedItem("");
+    clearModels("");
     baseUrlLabel.setVisible(p.needsBaseUrl);
     baseUrlField.setVisible(p.needsBaseUrl);
     if (p.needsBaseUrl && baseUrlField.getText().trim().isEmpty()) {
@@ -440,6 +442,14 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     revalidate();
     // the Base URL row may have appeared: grow the dialog instead of scrolling
     SwingUtilities.invokeLater(() -> SwingUtilities.invokeLater(this::growDialogToFit));
+  }
+
+  /** No list any more, only this model (or none). */
+  private void clearModels(String model) {
+    modelListText = null;
+    verifiedModel = null;
+    modelCombo.setModels(java.util.Collections.emptyList());
+    modelCombo.choose(model);
   }
 
   /** Increased for every change of the Base URL or the API key field. */
@@ -457,8 +467,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     }
     connectionEdits++;
     modelRequest++; // a list still loading for the old URL or key is dropped
-    modelCombo.setModel(new DefaultComboBoxModel<>());
-    modelCombo.setSelectedItem("");
+    clearModels("");
     modelStatus.setForeground(Color.GRAY);
     modelStatus.setText(tr("After Test Connection succeeds, the models this API key can use are listed here."));
   }
@@ -575,7 +584,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   // ------------------------------------------------------------------ model list
 
   /**
-   * Loads the models this key can use (first ten, newest first) in the
+   * Loads the models this key can use (all, newest first) in the
    * background. Only lists from the provider are shown, never a built-in one.
    * With pickNewest the newest regular model is selected unless the current
    * one is listed. Called when the page opens and when the provider changes
@@ -622,6 +631,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   /** Puts a loaded list into the model box; returns false when it had no models. */
   private boolean applyModelList(AiSettings.Provider p, HermesBundle.ModelList list, boolean pickNewest) {
     modelStatus.setForeground(Color.GRAY);
+    modelListText = null;
     if (list == null) {
       modelStatus.setText(tr("Could not get the model list."));
       return false;
@@ -631,25 +641,39 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
                           : I18n.format(tr("Could not get the model list: {0}"), shorten(list.error, 150)));
       return false;
     }
-    Object current = modelCombo.getEditor().getItem();
-    String currentModel = current == null ? "" : current.toString().trim();
-    modelCombo.setModel(new DefaultComboBoxModel<>(list.models.toArray(new String[0])));
+    String currentModel = selectedModel();
+    modelCombo.setModels(list.models);
     if (list.models.contains(currentModel) || (!pickNewest && !currentModel.isEmpty())) {
       // keep the user's model, typed by hand too (the box stays editable)
-      modelCombo.setSelectedItem(currentModel);
+      modelCombo.choose(currentModel);
     } else {
-      modelCombo.setSelectedItem(list.recommended.isEmpty() ? list.models.get(0) : list.recommended);
+      modelCombo.choose(list.recommended.isEmpty() ? list.models.get(0) : list.recommended);
     }
-    modelStatus.setText(p.needsBaseUrl
-        ? I18n.format(tr("Models your API key can use at {0} (first {1}, in the server's order)."), p.label, list.models.size())
-        : I18n.format(tr("Models your API key can use at {0} (first {1}, newest first)."), p.label, list.models.size()));
+    modelListText = p.needsBaseUrl
+        ? I18n.format(tr("{1} models your API key can use at {0}, in the server's order. Type to filter them."), p.label, list.models.size())
+        : I18n.format(tr("{1} models your API key can use at {0}, newest first. Type to filter them."), p.label, list.models.size());
+    showModelMatches();
     return true;
+  }
+
+  /** Under the model box: how many models match what is typed, or what the list is. */
+  private void showModelMatches() {
+    if (modelListText == null) {
+      return; // no list: the line says why
+    }
+    String model = selectedModel();
+    int found = modelCombo.matches(model).size();
+    String text = model.isEmpty() || modelCombo.models().contains(model) ? modelListText
+        : found == 0 ? I18n.format(tr("No model in the list matches \"{0}\"."), model)
+        : I18n.format(tr("{1} of {2} models match \"{0}\". Choose one from the list."), model, found, modelCombo.models().size());
+    if (!text.equals(modelStatus.getText())) {
+      modelStatus.setText(text);
+    }
   }
 
   /** The model chosen in the box. */
   private String selectedModel() {
-    Object m = modelCombo.getEditor().getItem();
-    return m == null ? "" : m.toString().trim();
+    return modelCombo.model();
   }
 
   // ------------------------------------------------------------------ actions
@@ -794,8 +818,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
   private AiSettings collect() {
     AiSettings s = new AiSettings();
     s.provider = selectedProvider().id;
-    Object model = modelCombo.getEditor().getItem();
-    s.model = model == null ? "" : model.toString().trim();
+    s.model = selectedModel();
     s.baseUrl = baseUrlField.getText().trim();
     // the IDE's own skill folder is kept as on/off, not as a path
     File builtin = AiSettings.builtinSkillsDir();
@@ -828,6 +851,14 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
     // A key the user typed must pass Test Connection before it is saved; say so.
     if (!key.isEmpty() && !verificationKey(key).equals(verified)) {
       return tr("The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK.");
+    }
+    // Text typed only to filter the list is not a model. A name the list misses
+    // (an alias) is fine after Test Connection, and so is the saved one.
+    String model = selectedModel();
+    boolean saved = model.equals(loaded.model.trim()) && selectedProvider() == loaded.getProvider();
+    if (!model.isEmpty() && !saved && !model.equals(verifiedModel)
+        && !modelCombo.models().isEmpty() && !modelCombo.models().contains(model)) {
+      return I18n.format(tr("The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."), model);
     }
     File home = new File(homeField.getText().trim());
     if (!home.isAbsolute() || (!home.isDirectory() && !home.mkdirs())) {
@@ -902,9 +933,7 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
       verified = null;
       // the listed models came from the removed key
       modelRequest++;
-      String model = selectedModel();
-      modelCombo.setModel(new DefaultComboBoxModel<>());
-      modelCombo.setSelectedItem(model);
+      clearModels(selectedModel());
       loadModelsWithSavedKey(false);
       updateKeyStatus();
       refreshAllEditors();
@@ -1074,6 +1103,9 @@ public class AiPreferencesPanel extends JPanel implements javax.swing.Scrollable
           showTestResult(true, message + "\n" + tr("Press OK to save this API key."));
         } else {
           showTestResult(success, message);
+        }
+        if (success && edits == connectionEdits) {
+          verifiedModel = s.model;
         }
         if (success && !needModel && edits == connectionEdits) {
           loadModels(false); // the models this key can use (already loaded when needModel)
