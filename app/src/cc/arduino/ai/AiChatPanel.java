@@ -25,6 +25,7 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -50,6 +51,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -180,7 +182,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private final JTextArea setupText = new JTextArea();
   private final JPanel cards = new JPanel(new CardLayout());
 
-  // Font size of the conversation and the message box (Ctrl + mouse wheel),
+  // Font size of the conversation and the message box (Ctrl + mouse wheel, Ctrl and + or -),
   // shared by all windows. The model box and the buttons keep theirs.
   private static final int FONT_MIN = 8;
   private static final int FONT_MAX = 40;
@@ -233,6 +235,27 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private String resumeSessionId;
   /** Set (by the turn thread) while Hermes replays a continued session: that replay is not shown. */
   private volatile boolean replaying;
+
+  /** "Thinking..." and "Answering..." without anything new for this long: waiting for the model again. */
+  private static final int QUIET_MS = 5000;
+  /** What the model does in this turn (no tool running), for the status line, and since when. */
+  private String phase = "";
+  private long phaseSince;
+  /** The tools running now, by toolCallId: the status line shows the newest one. */
+  private final Map<String, RunningTool> runningTools = new LinkedHashMap<>();
+  /** The permission dialog is open: the status line says so whatever arrives meanwhile. */
+  private boolean askingPermission;
+  /** Hermes does not tell when the model writes a tool call (a whole file, say): only silence shows it. */
+  private final Timer quietTimer = new Timer(QUIET_MS, e -> modelDoes(tr("Waiting for the model...")));
+
+  private static final class RunningTool {
+    final String line;
+    final long since = System.nanoTime();
+
+    RunningTool(String line) {
+      this.line = line;
+    }
+  }
   /**
    * The kept conversation shown (the name of a chat_backup_*.json in
    * data\.ai), or null: the current conversation (chat.json). Kept as a name,
@@ -440,6 +463,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     inputPanel.add(inputScroll, BorderLayout.CENTER);
     inputPanel.add(inputRow, BorderLayout.SOUTH);
 
+    installFontSizeKeys();
     applyFontSize(); // the size chosen last time, before the message box is measured
 
     // The border between the conversation and the message box can be dragged:
@@ -555,7 +579,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
 
   // ------------------------------------------------------------------ font size
 
-  /** The conversation's font size: the one chosen with Ctrl + mouse wheel, or the default. */
+  /** The conversation's font size: the one chosen with Ctrl + mouse wheel or Ctrl and + or -, or the default. */
   private int fontSize() {
     int size = PreferencesData.getInteger(AiSettings.PREF_FONT_SIZE, defaultFont.getSize());
     return Math.max(FONT_MIN, Math.min(FONT_MAX, size));
@@ -589,7 +613,50 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       return;
     }
     pendingWheel -= steps;
-    int size = Math.max(FONT_MIN, Math.min(FONT_MAX, fontSize() - steps));
+    changeFontSize(-steps);
+  }
+
+  /**
+   * Ctrl and + (also = on the same key) or -, with the number pad's too, while
+   * the keyboard is in the AI panel. Bound to the panel, so the editor's menu
+   * items with these keys do not get them there and the sketch keeps its size.
+   */
+  private void installFontSizeKeys() {
+    bindFontSize(1, Keys.ctrl(KeyEvent.VK_PLUS), Keys.ctrlShift(KeyEvent.VK_PLUS), Keys.ctrl(KeyEvent.VK_EQUALS),
+                 Keys.ctrlShift(KeyEvent.VK_EQUALS), Keys.ctrl(KeyEvent.VK_ADD));
+    bindFontSize(-1, Keys.ctrl(KeyEvent.VK_MINUS), Keys.ctrl(KeyEvent.VK_SUBTRACT));
+    // A click beside the texts takes the keyboard from the editor, so the keys
+    // work here too; in the AI panel already, it stays where it is.
+    java.awt.event.MouseAdapter click = new java.awt.event.MouseAdapter() {
+      @Override
+      public void mousePressed(java.awt.event.MouseEvent e) {
+        Component owner = java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+        if (owner == null || !SwingUtilities.isDescendingFrom(owner, AiChatPanel.this)) {
+          input.requestFocusInWindow();
+        }
+      }
+    };
+    chatView.addMouseListener(click);
+    transcriptScroll.addMouseListener(click); // below a short conversation
+  }
+
+  private void bindFontSize(int change, javax.swing.KeyStroke... keys) {
+    javax.swing.Action action = new javax.swing.AbstractAction() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent e) {
+        if (chatReady) { // not on the setup page, where it would not be seen
+          changeFontSize(change);
+        }
+      }
+    };
+    for (javax.swing.KeyStroke key : keys) {
+      Keys.bind(this, action, key, WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    }
+  }
+
+  /** So many points bigger (or smaller, below 0), in every window. */
+  private void changeFontSize(int change) {
+    int size = Math.max(FONT_MIN, Math.min(FONT_MAX, fontSize() + change));
     if (size != fontSize()) {
       PreferencesData.setInteger(AiSettings.PREF_FONT_SIZE, size);
       for (AiChatPanel panel : new ArrayList<>(PANELS)) {
@@ -602,8 +669,13 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
   private void applyFontSize() {
     int size = fontSize();
     Font font = defaultFont.deriveFont((float) size);
+    Component owner = java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+    boolean inChat = owner != null && SwingUtilities.isDescendingFrom(owner, chatView);
     // the conversation's labels and tool lines are one point smaller
     chatView.setFonts(font);
+    if (inChat && !SwingUtilities.isDescendingFrom(owner, chatView)) {
+      input.requestFocusInWindow(); // the text with the keyboard was made anew: the next key still comes here
+    }
     input.setFont(font);
     if (chat == null) {
       return; // being made: the message box is measured next
@@ -1050,7 +1122,8 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     checkingServer = true;
     sendButton.setEnabled(false);
     statusLabel.setText(local ? tr("Checking the local AI server...")
-                        : custom ? tr("Checking the AI server...") : I18n.format(tr("Checking the connection to {0}..."), service));
+                        : custom ? tr("Checking the AI server...") : I18n.format(tr("Checking the connection to {0}..."), service),
+                        System.nanoTime());
     String apiKey = bundle.readEnvValue(settings.getProvider().apiKeyEnv);
     Thread t = new Thread(() -> {
       boolean ok = local ? !localServerModelList(address, apiKey).isEmpty() : ServerCheck.reachable(address);
@@ -1290,9 +1363,67 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     input.requestFocusInWindow();
   }
 
+  /** The model waits, thinks or answers (no tool is running): shown in the status line, counted from the change. */
+  private void modelDoes(String what) {
+    if (!what.equals(phase) || !runningTools.isEmpty()) {
+      runningTools.clear();
+      phase = what;
+      phaseSince = System.nanoTime();
+    }
+    showActivity();
+  }
+
+  /** The model sent something: it waits again when nothing more comes. */
+  private void modelSends(String what) {
+    if (!busy) {
+      return;
+    }
+    modelDoes(what);
+    quietTimer.restart();
+  }
+
+  private void toolStarted(String id, String line) {
+    quietTimer.stop();
+    runningTools.remove(id); // the newest one is the last
+    runningTools.put(id, new RunningTool(line));
+    showActivity();
+  }
+
+  private void toolEnded(String id) {
+    if (runningTools.remove(id) == null) {
+      return;
+    }
+    if (runningTools.isEmpty()) {
+      phase = ""; // counts anew
+      modelDoes(tr("Waiting for the model..."));
+    } else {
+      showActivity();
+    }
+  }
+
+  private void showActivity() {
+    if (!busy || stopRequested || askingPermission) {
+      return; // nothing runs, or "Stopping..." or "Waiting for your confirmation..." stays
+    }
+    RunningTool tool = null;
+    for (RunningTool t : runningTools.values()) {
+      tool = t;
+    }
+    if (tool != null) {
+      statusLabel.setText(tool.line, tool.since);
+    } else {
+      statusLabel.setText(phase, phaseSince);
+    }
+  }
+
   /** While the AI answers, Send becomes Stop; it is Send again once the turn has ended. */
   private void setBusy(boolean b, String status) {
     busy = b;
+    quietTimer.setRepeats(false);
+    quietTimer.stop();
+    runningTools.clear();
+    phase = status == null ? "" : status;
+    phaseSince = System.nanoTime();
     stopRequested = false;
     sendButton.setText(b ? tr("Stop") : tr("Send"));
     sendButton.setIcon(b ? stopIcon : playIcon);
@@ -1300,7 +1431,11 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     modelCombo.setEnabled(!b && modelCombo.getItemCount() > 0);
     // New Chat and the \u25bc wait for the answer too
     updateHeaderButtons();
-    statusLabel.setText(status == null ? " " : status);
+    if (status == null) {
+      statusLabel.setText(" ");
+    } else {
+      statusLabel.setText(status, phaseSince);
+    }
   }
 
   private void send() {
@@ -1353,7 +1488,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     editToolCalls.clear();
     toolCallTitles.clear();
     answeredThisTurn.clear();
-    setBusy(true, restart ? tr("Starting the AI...") : tr("Thinking..."));
+    setBusy(true, restart ? tr("Starting the AI...") : tr("Waiting for the model..."));
 
     AcpClient currentClient = restart ? null : client;
     String currentSession = newSession ? null : sessionId;
@@ -1512,7 +1647,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       // the model chosen since (in any window), or one the session was not made with
       String model = settings.model.trim();
       if (!sameModel(sessionModel, model)) {
-        onEdt(() -> statusLabel.setText(tr("Switching the model...")));
+        onEdt(() -> modelDoes(tr("Switching the model...")));
         // "provider:model" when the name itself has a colon (Ollama's "qwen:7b" would read as a provider)
         String modelId = model.contains(":") ? settings.getProvider().id + ":" + model : model;
         try {
@@ -1539,7 +1674,7 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
         onEdt(() -> this.sessionModel = model);
       }
       checkStop();
-      onEdt(() -> statusLabel.setText(tr("Thinking...")));
+      onEdt(() -> modelDoes(tr("Waiting for the model...")));
       turnClient = c;
       turnSession = sid;
       CompletableFuture<JsonNode> answer = c.prompt(sid, blocks);
@@ -1637,13 +1772,16 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     if (!busy) {
       return;
     }
+    boolean again = stopRequested;
     stopRequested = true;
     AcpClient c = turnClient;
     String sid = turnSession;
     if (c != null && sid != null) {
       c.cancel(sid);
     }
-    statusLabel.setText(tr("Stopping..."));
+    if (!again) {
+      statusLabel.setText(tr("Stopping..."), System.nanoTime());
+    }
   }
 
   /**
@@ -1861,10 +1999,12 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
       }
     });
     list.setSelectedIndex(shown);
-    list.ensureIndexIsVisible(shown);
     Dimension size = menu.getPreferredSize();
     // under the \u25bc, its right edge at the button's
     menu.show(historyButton, historyButton.getWidth() - size.width, historyButton.getHeight());
+    // the one shown about in the middle, with those around it; only now the list has its size
+    int first = Math.max(0, Math.min(shown - HISTORY_ROWS / 2, labels.size() - HISTORY_ROWS));
+    scroll.getViewport().setViewPosition(list.indexToLocation(first));
     list.requestFocusInWindow();
   }
 
@@ -1989,16 +2129,17 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
         JsonNode content = update.path("content");
         if ("text".equals(content.path("type").asText())) {
           String text = content.path("text").asText("");
-          onEdt(() -> appendAssistant(text));
+          onEdt(() -> {
+            appendAssistant(text);
+            if (!text.trim().isEmpty()) {
+              modelSends(tr("Answering..."));
+            }
+          });
         }
         break;
       }
       case "agent_thought_chunk":
-        onEdt(() -> {
-          if (busy) {
-            statusLabel.setText(tr("Thinking..."));
-          }
-        });
+        onEdt(() -> modelSends(tr("Thinking...")));
         break;
       case "tool_call": {
         String id = update.path("toolCallId").asText("");
@@ -2016,13 +2157,16 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
         toolCallTitles.put(id, line);
         onEdt(() -> {
           appendTool("• " + line);
-          statusLabel.setText(line);
+          toolStarted(id, line);
         });
         break;
       }
       case "tool_call_update": {
         String id = update.path("toolCallId").asText("");
         String status = update.path("status").asText("");
+        if ("completed".equals(status) || "failed".equals(status)) {
+          onEdt(() -> toolEnded(id));
+        }
         if ("completed".equals(status) && editToolCalls.containsKey(id)) {
           // The AI changed a file: show it in the editor right away.
           onEdt(this::reloadSketchFromDisk);
@@ -2071,16 +2215,29 @@ public class AiChatPanel extends JPanel implements AcpClient.Listener {
     AtomicReference<String> answer = new AtomicReference<>();
     try {
       SwingUtilities.invokeAndWait(() -> {
-        statusLabel.setText(tr("Waiting for your confirmation..."));
-        if (!editor.isActive()) {
-          editor.toFront();
+        String a;
+        askingPermission = true;
+        try {
+          // no time: this waits for the user, not for the AI
+          statusLabel.setText(tr("Waiting for your confirmation..."));
+          if (!editor.isActive()) {
+            editor.toFront();
+          }
+          a = AiPermissionDialog.ask(editor, params, editor.getSketch().getFolder());
+        } finally {
+          askingPermission = false;
         }
-        String a = AiPermissionDialog.ask(editor, params, editor.getSketch().getFolder());
         answer.set(a);
         String what = AiPermissionDialog.summary(params);
         boolean allowed = a != null && a.startsWith("allow");
         appendTool("  " + (allowed ? "✓ " + tr("Allowed: ") : "✗ " + tr("Denied: ")) + what);
-        statusLabel.setText(tr("Thinking..."));
+        if (runningTools.isEmpty()) {
+          phase = ""; // counts anew: the time the user took is not the AI's
+          modelDoes(tr("Waiting for the model..."));
+        } else {
+          runningTools.replaceAll((id, t) -> new RunningTool(t.line));
+          showActivity();
+        }
       });
     } catch (Exception e) {
       return null;

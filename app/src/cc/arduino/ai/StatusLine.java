@@ -26,21 +26,34 @@ import java.util.function.IntSupplier;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.Timer;
 import javax.swing.ToolTipManager;
 
+import processing.app.I18n;
 import processing.app.Theme;
+
+import static processing.app.I18n.tr;
 
 /**
  * The status line under the title bar ("Thinking...", "Reading xxx"): as tall
  * as the editor's row of tabs beside it, the text centered, on two lines when
- * it is long; longer text ends in "…" and shows whole as a tooltip.
+ * it is long; longer text ends in "…" and shows whole as a tooltip. While
+ * something runs, how long it has taken so far is counted behind the text.
  */
 final class StatusLine extends JComponent {
 
   private static final int MAX_LINES = 2;
   private static final String ELLIPSIS = "…";
+  /** The time is shown from this many seconds on: short steps would only make it flicker. */
+  private static final int COUNT_FROM = 3;
 
   private String text = "";
+  /** What the text says began at this System.nanoTime(), or null: no time is shown. */
+  private Long since;
+  /** The time as it was last drawn, with its brackets ("" for none). */
+  private String count = "";
+  /** Looks at the clock while there is a time to count. */
+  private final Timer clock = new Timer(200, e -> tick());
   /** How tall the editor's row of tabs is (0: not known). */
   private IntSupplier rowHeight = () -> 0;
   /** The text did not fit when it was last drawn: the tooltip shows all of it. */
@@ -58,12 +71,60 @@ final class StatusLine extends JComponent {
     revalidate();
   }
 
+  /** A text without a time. */
   void setText(String text) {
+    show(text, null);
+  }
+
+  /** A text for something that runs since this System.nanoTime(): the time is counted behind it. */
+  void setText(String text, long since) {
+    show(text, since);
+  }
+
+  private void show(String text, Long since) {
     text = text == null ? "" : text.trim();
     if (!text.equals(this.text)) {
       this.text = text;
       repaint();
     }
+    this.since = since;
+    tick();
+    runClock();
+  }
+
+  private void tick() {
+    String now = countText();
+    if (!now.equals(count)) {
+      count = now;
+      repaint();
+    }
+  }
+
+  private String countText() {
+    long s = since == null ? 0 : (System.nanoTime() - since) / 1000000000L;
+    return s < COUNT_FROM ? "" : I18n.format(tr("{0} ({1})"), "", MessageFooter.duration(s, "%02d"));
+  }
+
+  /** The clock only runs in a window: a closed one must not be kept alive by it. */
+  private void runClock() {
+    if (since != null && isDisplayable()) {
+      clock.start();
+    } else {
+      clock.stop();
+    }
+  }
+
+  @Override
+  public void addNotify() {
+    super.addNotify();
+    tick();
+    runClock();
+  }
+
+  @Override
+  public void removeNotify() {
+    super.removeNotify();
+    runClock();
   }
 
   String getText() {
@@ -106,7 +167,16 @@ final class StatusLine extends JComponent {
     cut = lines.size() > max;
     if (cut) {
       lines = new ArrayList<>(lines.subList(0, max));
-      lines.set(max - 1, ellipsize(lines.get(max - 1), fm, width));
+    }
+    // the time goes behind the last line, or on a line of its own; the text gives way to it
+    int last = lines.size() - 1;
+    if (!cut && fm.stringWidth(lines.get(last) + count) <= width) {
+      lines.set(last, lines.get(last) + count);
+    } else if (!cut && lines.size() < max) {
+      lines.add(count.trim());
+    } else {
+      cut = true;
+      lines.set(last, ellipsize(lines.get(last), fm, width - fm.stringWidth(count)) + count);
     }
     int y = in.top + (room - lines.size() * step) / 2 + fm.getAscent();
     for (String line : lines) {

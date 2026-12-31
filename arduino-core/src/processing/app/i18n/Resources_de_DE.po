@@ -2816,3 +2816,1134 @@ msgstr "{0}: Unbekanntes Paket"
 #, java-format
 msgid "{0}Install this package{1} to use your {2} board"
 msgstr "{0}Installieren Sie dieses Paket{1}, um Ihr Board {2} verwenden zu können"
+
+#: cc/arduino/ai
+#, java-format
+msgid "(inside {0})"
+msgstr "(innerhalb von {0})"
+
+#: cc/arduino/ai
+msgid "(no changes)"
+msgstr "(keine Änderungen)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... ({0} more lines not pasted)"
+msgstr "... ({0} weitere Zeilen nicht eingefügt)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... {0} unchanged lines ..."
+msgstr "... {0} unveränderte Zeilen ..."
+
+#: cc/arduino/ai
+msgid "A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK."
+msgstr "Ein lokaler KI-Server (z. B. llama.cpp) benötigt keinen API-Schlüssel: Lassen Sie das Feld leer. Falls Ihr Server einen benötigt, geben Sie ihn ein. Klicken Sie auf \"Verbindung testen\" und dann auf \"OK\"."
+
+#: cc/arduino/ai
+msgid "A skill folder in the list is inside another one, so the AI finds its skills twice:"
+msgstr "Ein Skill-Ordner in der Liste liegt innerhalb eines anderen, sodass die KI dessen Skills doppelt findet:"
+
+#: cc/arduino/ai
+#, java-format
+msgid "A skill folder path cannot contain the character {0}. Please rename the folder or choose another one."
+msgstr "Der Pfad eines Skill-Ordners darf das Zeichen {0} nicht enthalten. Bitte benennen Sie den Ordner um oder wählen Sie einen anderen."
+
+#: ChatView.java
+msgid "AI"
+msgstr "KI"
+
+#: AiChatPanel.java
+msgid "AI Assistant"
+msgstr "KI-Assistent"
+
+#: cc/arduino/ai
+msgid "AI needs your permission"
+msgstr "Die KI benötigt Ihre Erlaubnis"
+
+#: cc/arduino/ai
+msgid "AI settings changed. The next message starts a new conversation."
+msgstr "Die KI-Einstellungen wurden geändert. Mit der nächsten Nachricht beginnt eine neue Unterhaltung."
+
+#: cc/arduino/ai
+msgid "AI wants to change a file"
+msgstr "Die KI möchte eine Datei ändern"
+
+#: cc/arduino/ai
+msgid "AI wants to run a command"
+msgstr "Die KI möchte einen Befehl ausführen"
+
+#: cc/arduino/ai
+msgid "AI workspace:"
+msgstr "KI-Arbeitsordner:"
+
+#: cc/arduino/ai
+msgid "API key:"
+msgstr "API-Schlüssel:"
+
+#: cc/arduino/ai
+msgid "Add this folder anyway?"
+msgstr "Diesen Ordner trotzdem hinzufügen?"
+
+#: cc/arduino/ai
+msgid "Add..."
+msgstr "Hinzufügen..."
+
+#: cc/arduino/ai
+msgid "Address of an OpenAI-compatible server, for example http://localhost:11434/v1"
+msgstr "Adresse eines OpenAI-kompatiblen Servers, zum Beispiel http://localhost:11434/v1"
+
+#: cc/arduino/ai
+msgid "After Test Connection succeeds, the models this API key can use are listed here."
+msgstr "Nach einem erfolgreichen Verbindungstest werden hier die Modelle aufgelistet, die Sie mit diesem API-Schlüssel verwenden können."
+
+#: cc/arduino/ai
+msgid "Allow"
+msgstr "Zulassen"
+
+#: cc/arduino/ai
+msgid "Allow for this conversation"
+msgstr "Für diese Unterhaltung zulassen"
+
+#: cc/arduino/ai
+msgid "Allow once"
+msgstr "Einmal zulassen"
+
+#: cc/arduino/ai
+msgid "Allow the AI to run terminal commands (always asks first)"
+msgstr "Der KI erlauben, Terminalbefehle auszuführen (fragt immer vorher nach)"
+
+#: cc/arduino/ai
+msgid "Allowed: "
+msgstr "Zugelassen: "
+
+#: cc/arduino/ai
+msgid "Always allow"
+msgstr "Immer zulassen"
+
+#: cc/arduino/ai
+msgid "Always deny"
+msgstr "Immer ablehnen"
+
+#: cc/arduino/ai
+msgid "An API key is saved. Leave the field empty to keep it."
+msgstr "Ein API-Schlüssel ist gespeichert. Lassen Sie das Feld leer, um ihn beizubehalten."
+
+#: cc/arduino/ai
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Apply to {0}"
+msgstr "Auf {0} anwenden"
+
+#: cc/arduino/ai
+msgid "Ask a question..."
+msgstr "Stellen Sie eine Frage..."
+
+#: cc/arduino/ai
+msgid "Ask before the AI changes a file (shows the changes first)"
+msgstr "Nachfragen, bevor die KI eine Datei ändert (zeigt die Änderungen vorher an)"
+
+#: cc/arduino/ai
+msgid "Attach the compile error messages"
+msgstr "Kompilierfehlermeldungen anhängen"
+
+#: cc/arduino/ai
+msgid "Base URL:"
+msgstr "Basis-URL:"
+
+#: cc/arduino/ai
+msgid "Checking the AI server..."
+msgstr "KI-Server wird überprüft..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Checking the connection to {0}..."
+msgstr "Verbindung zu {0} wird überprüft..."
+
+#: cc/arduino/ai
+msgid "Checking the local AI server..."
+msgstr "Lokaler KI-Server wird überprüft..."
+
+#: cc/arduino/ai
+msgid "Choose another model below."
+msgstr "Wählen Sie unten ein anderes Modell."
+
+#: cc/arduino/ai
+msgid "Choosing an AI model..."
+msgstr "KI-Modell wird ausgewählt..."
+
+#: cc/arduino/ai
+msgid "Code"
+msgstr "Code"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected ({0} s)"
+msgstr "Verbunden ({0} s)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected to the local AI server {0}."
+msgstr "Mit dem lokalen KI-Server {0} verbunden."
+
+#: cc/arduino/ai
+msgid "Conversation history"
+msgstr "Unterhaltungsverlauf"
+
+#: cc/arduino/ai
+msgid "Copied"
+msgstr "Kopiert"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."
+msgstr "Es konnte keine Verbindung zum KI-Server {0} hergestellt werden, daher wurde die Nachricht nicht gesendet. Bitte prüfen Sie die Netzwerkverbindung und ob der Server läuft, und klicken Sie dann erneut auf \"Senden\"."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs."
+msgstr "Es konnte keine Verbindung zum lokalen KI-Server {0} hergestellt werden. Bitte starten Sie den Server. Der KI-Assistent sucht alle 3 Sekunden danach und verbindet sich automatisch, sobald er läuft."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
+msgstr "Es konnte keine Verbindung zu {0} hergestellt werden ({1}), daher wurde die Nachricht nicht gesendet. Bitte prüfen Sie die Netzwerkverbindung und klicken Sie dann erneut auf \"Senden\"."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not delete {0}."
+msgstr "{0} konnte nicht gelöscht werden."
+
+#: cc/arduino/ai
+msgid "Could not find any models on the network."
+msgstr "Im Netzwerk wurden keine Modelle gefunden."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list from the server: {0}\nYou can also type the model name in the Model box."
+msgstr "Die Modellliste konnte nicht vom Server abgerufen werden: {0}\nSie können den Modellnamen auch in das Feld \"Modell\" eingeben."
+
+#: cc/arduino/ai
+msgid "Could not get the model list."
+msgstr "Die Modellliste konnte nicht abgerufen werden."
+
+#: cc/arduino/ai
+msgid "Could not get the model list. Please check the network connection."
+msgstr "Die Modellliste konnte nicht abgerufen werden. Bitte prüfen Sie die Netzwerkverbindung."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list: {0}"
+msgstr "Die Modellliste konnte nicht abgerufen werden: {0}"
+
+#: cc/arduino/ai
+msgid "Could not reload the sketch: "
+msgstr "Der Sketch konnte nicht neu geladen werden: "
+
+#: cc/arduino/ai
+msgid "Could not remove the API key:"
+msgstr "Der API-Schlüssel konnte nicht entfernt werden:"
+
+#: cc/arduino/ai
+msgid "Could not save the AI settings:"
+msgstr "Die KI-Einstellungen konnten nicht gespeichert werden:"
+
+#: cc/arduino/ai
+msgid "Could not save the sketch: "
+msgstr "Der Sketch konnte nicht gespeichert werden: "
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not switch to the model {0}: {1}"
+msgstr "Der Wechsel zum Modell {0} ist fehlgeschlagen: {1}"
+
+#: cc/arduino/ai
+msgid "Current conversation"
+msgstr "Aktuelle Unterhaltung"
+
+#: cc/arduino/ai
+msgid "Delete "
+msgstr "Löschen: "
+
+#: cc/arduino/ai
+msgid "Delete Conversation"
+msgstr "Unterhaltung löschen"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Delete the conversation \"{0}\"?\nIt cannot be undone."
+msgstr "Unterhaltung \"{0}\" löschen?\nDies kann nicht rückgängig gemacht werden."
+
+#: cc/arduino/ai
+msgid "Denied: "
+msgstr "Abgelehnt: "
+
+#: cc/arduino/ai
+msgid "Deny"
+msgstr "Ablehnen"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Details are in the log file: {0}"
+msgstr "Einzelheiten stehen in der Protokolldatei: {0}"
+
+#: cc/arduino/ai
+msgid "Diff"
+msgstr "Vergleichen"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Differences from {0}"
+msgstr "Unterschiede zu {0}"
+
+#: cc/arduino/ai
+msgid "Edit "
+msgstr "Bearbeiten: "
+
+#: cc/arduino/ai
+msgid "Enter: send, Shift+Enter: new line"
+msgstr "Enter: senden, Umschalt+Enter: neue Zeile"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Error: {0}"
+msgstr "Fehler: {0}"
+
+#: cc/arduino/ai
+msgid "Failed: "
+msgstr "Fehlgeschlagen: "
+
+#: cc/arduino/ai
+msgid "File: "
+msgstr "Datei: "
+
+#: cc/arduino/ai
+msgid "Hide the AI Assistant"
+msgstr "KI-Assistenten ausblenden"
+
+#: cc/arduino/ai
+#, java-format
+msgid "History: {0}"
+msgstr "Verlauf: {0}"
+
+#: cc/arduino/ai
+msgid "Keep a history of conversations"
+msgstr "Unterhaltungsverlauf speichern"
+
+#: cc/arduino/ai
+msgid "Loading the model list..."
+msgstr "Modellliste wird geladen..."
+
+#: cc/arduino/ai
+msgid "Model:"
+msgstr "Modell:"
+
+#: cc/arduino/ai
+msgid "New Chat"
+msgstr "Neuer Chat"
+
+#: cc/arduino/ai
+msgid "New Chat keeps the conversation, to be opened again from the ▼ beside New Chat"
+msgstr "\"Neuer Chat\" bewahrt die Unterhaltung auf; sie lässt sich über ▼ neben \"Neuer Chat\" wieder öffnen"
+
+#: cc/arduino/ai
+msgid "New file: "
+msgstr "Neue Datei: "
+
+#: cc/arduino/ai
+msgid "No AI model is selected. Choose one in Preferences &gt; AI."
+msgstr "Es ist kein KI-Modell ausgewählt. Wählen Sie eines unter \"Voreinstellungen &gt; KI\" aus."
+
+#: cc/arduino/ai
+msgid "No API key saved yet. Enter one, press Test Connection, then OK."
+msgstr "Es ist noch kein API-Schlüssel gespeichert. Geben Sie einen ein, klicken Sie auf \"Verbindung testen\" und dann auf \"OK\"."
+
+#: cc/arduino/ai
+#, java-format
+msgid "No differences: {0} already has this code."
+msgstr "Keine Unterschiede: {0} enthält diesen Code bereits."
+
+#: cc/arduino/ai
+#, java-format
+msgid "No model in the list matches \"{0}\"."
+msgstr "Kein Modell in der Liste passt zu \"{0}\"."
+
+#: cc/arduino/ai
+msgid "Only allow commands you understand. Commands run on this computer."
+msgstr "Lassen Sie nur Befehle zu, die Sie verstehen. Befehle werden auf diesem Computer ausgeführt."
+
+#: cc/arduino/ai
+msgid "Open AI Settings..."
+msgstr "KI-Einstellungen öffnen..."
+
+#: cc/arduino/ai
+msgid "Please enter an API key first."
+msgstr "Bitte geben Sie zuerst einen API-Schlüssel ein."
+
+#: cc/arduino/ai
+msgid "Please enter the Base URL of the AI server."
+msgstr "Bitte geben Sie die Basis-URL des KI-Servers ein."
+
+#: cc/arduino/ai
+msgid "Please help me fix the compile errors."
+msgstr "Bitte hilf mir, die Kompilierfehler zu beheben."
+
+#: cc/arduino/ai
+msgid "Please move or delete the extra copies (or change the name in their SKILL.md), or remove one of the folders from the skill folder list."
+msgstr "Bitte verschieben oder löschen Sie die überzähligen Kopien (oder ändern Sie den Namen in deren SKILL.md), oder entfernen Sie einen der Ordner aus der Liste der Skill-Ordner."
+
+#: cc/arduino/ai
+msgid "Please remove one of them from the list."
+msgstr "Bitte entfernen Sie einen davon aus der Liste."
+
+#: cc/arduino/ai
+msgid "Press OK to save this API key."
+msgstr "Klicken Sie auf \"OK\", um diesen API-Schlüssel zu speichern."
+
+#: cc/arduino/ai
+msgid "Press Test Connection to check this API key before saving it."
+msgstr "Klicken Sie auf \"Verbindung testen\", um diesen API-Schlüssel vor dem Speichern zu prüfen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Previous conversation: {0}"
+msgstr "Frühere Unterhaltung: {0}"
+
+#: cc/arduino/ai
+msgid "Provider:"
+msgstr "Anbieter:"
+
+#: cc/arduino/ai
+msgid "Puts the error messages of the console below the editor (stderr) into the message box"
+msgstr "Fügt die Fehlermeldungen der Konsole unter dem Editor (stderr) in das Nachrichtenfeld ein"
+
+#: cc/arduino/ai
+msgid "Read "
+msgstr "Lesen: "
+
+#: cc/arduino/ai
+msgid "Red: lines of the tab that the code removes. Green: lines that the code adds."
+msgstr "Rot: Zeilen des Tabs, die der Code entfernt. Grün: Zeilen, die der Code hinzufügt."
+
+#: cc/arduino/ai
+msgid "Remove API Key"
+msgstr "API-Schlüssel entfernen"
+
+#: cc/arduino/ai
+msgid "Remove the saved API key now?\nThe AI Assistant cannot be used until an API key is saved again."
+msgstr "Den gespeicherten API-Schlüssel jetzt entfernen?\nDer KI-Assistent kann erst wieder verwendet werden, wenn ein API-Schlüssel gespeichert ist."
+
+#: cc/arduino/ai
+msgid "Removing the API key..."
+msgstr "API-Schlüssel wird entfernt..."
+
+#: cc/arduino/ai
+msgid "Replaces all the code of a tab with this code (Ctrl+Z undoes it)"
+msgstr "Ersetzt den gesamten Code eines Tabs durch diesen Code (Strg+Z macht es rückgängig)"
+
+#: cc/arduino/ai
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#: cc/arduino/ai
+msgid "Run: "
+msgstr "Ausführen: "
+
+#: cc/arduino/ai
+msgid "Saving the AI settings..."
+msgstr "KI-Einstellungen werden gespeichert..."
+
+#: cc/arduino/ai
+msgid "Search: "
+msgstr "Suchen: "
+
+#: cc/arduino/ai
+msgid "Select a skill folder"
+msgstr "Skill-Ordner auswählen"
+
+#: cc/arduino/ai
+msgid "Select the AI workspace"
+msgstr "KI-Arbeitsordner auswählen"
+
+#: cc/arduino/ai
+msgid "Select..."
+msgstr "Auswählen..."
+
+#: cc/arduino/ai
+msgid "Show"
+msgstr "Anzeigen"
+
+#: cc/arduino/ai
+msgid "Shows how this code differs from a tab of the sketch"
+msgstr "Zeigt, wie sich dieser Code von einem Tab des Sketches unterscheidet"
+
+#: cc/arduino/ai
+msgid "Skill folder problem"
+msgstr "Problem mit einem Skill-Ordner"
+
+#: cc/arduino/ai
+msgid "Skill folders:"
+msgstr "Skill-Ordner:"
+
+#: cc/arduino/ai
+msgid "Start a new conversation"
+msgstr "Eine neue Unterhaltung beginnen"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation clears the current conversation, and the AI will not remember it.\nContinue?"
+msgstr "Wenn Sie eine neue Unterhaltung beginnen, wird die aktuelle gelöscht und die KI erinnert sich nicht mehr daran.\nFortfahren?"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation deletes the conversation saved in this sketch, and the AI will not remember it.\nContinue?"
+msgstr "Wenn Sie eine neue Unterhaltung beginnen, wird die in diesem Sketch gespeicherte Unterhaltung gelöscht und die KI erinnert sich nicht mehr daran.\nFortfahren?"
+
+#: cc/arduino/ai
+msgid "Starting the AI..."
+msgstr "KI wird gestartet..."
+
+#: cc/arduino/ai
+msgid "Stop"
+msgstr "Stopp"
+
+#: cc/arduino/ai
+msgid "Stopped."
+msgstr "Gestoppt."
+
+#: cc/arduino/ai
+msgid "Stopping..."
+msgstr "Wird gestoppt..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Switched to the model {0}."
+msgstr "Zum Modell {0} gewechselt."
+
+#: cc/arduino/ai
+msgid "Switching the model..."
+msgstr "Modell wird gewechselt..."
+
+#: cc/arduino/ai
+msgid "Test Connection"
+msgstr "Verbindung testen"
+
+#: cc/arduino/ai
+msgid "Testing... (this can take up to a minute)"
+msgstr "Verbindung wird getestet... (dies kann bis zu einer Minute dauern)"
+
+#: cc/arduino/ai
+msgid "The AI Assistant did not find an API key for the AI model. Please set it in Preferences &gt; AI."
+msgstr "Der KI-Assistent hat keinen API-Schlüssel für das KI-Modell gefunden. Bitte geben Sie ihn unter \"Voreinstellungen &gt; KI\" ein."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."
+msgstr "Der KI-Assistent wurde für den lokalen KI-Server {0} eingerichtet. Dies kann unter \"Voreinstellungen &gt; KI\" geändert werden."
+
+#: cc/arduino/ai
+msgid "The AI can read (read-only):"
+msgstr "Die KI kann lesen (schreibgeschützt):"
+
+#: cc/arduino/ai
+msgid "The AI changed files that you also edited.\nLoad the AI's version? Your unsaved typing will be lost."
+msgstr "Die KI hat Dateien geändert, die Sie ebenfalls bearbeitet haben.\nVersion der KI laden? Ihre nicht gespeicherten Eingaben gehen dabei verloren."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in: {0}"
+msgstr "Die KI-Komponente (Hermes Agent) wurde nicht gefunden in: {0}"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in:<br>{0}"
+msgstr "Die KI-Komponente (Hermes Agent) wurde nicht gefunden in:<br>{0}"
+
+#: cc/arduino/ai
+msgid "The AI could not continue the previous conversation (it is not in this AI workspace), so the AI does not remember the conversation above. A new conversation was started."
+msgstr "Die KI konnte die frühere Unterhaltung nicht fortsetzen (sie befindet sich nicht in diesem KI-Arbeitsordner) und erinnert sich daher nicht an die obige Unterhaltung. Eine neue Unterhaltung wurde begonnen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI process ended (code {0}). It starts again with the next message."
+msgstr "Der KI-Prozess wurde beendet (Code {0}). Er startet mit der nächsten Nachricht neu."
+
+#: cc/arduino/ai
+msgid "The AI request failed: "
+msgstr "Die KI-Anfrage ist fehlgeschlagen: "
+
+#: cc/arduino/ai
+msgid "The AI settings changed since then, so the AI does not remember the conversation above. The next message starts a new conversation."
+msgstr "Die KI-Einstellungen wurden seitdem geändert, daher erinnert sich die KI nicht an die obige Unterhaltung. Mit der nächsten Nachricht beginnt eine neue Unterhaltung."
+
+#: cc/arduino/ai
+msgid "The AI stopped because it reached its limit."
+msgstr "Die KI hat angehalten, weil sie ihr Limit erreicht hat."
+
+#: cc/arduino/ai
+msgid "The AI workspace cannot be used. Please choose another folder."
+msgstr "Der KI-Arbeitsordner kann nicht verwendet werden. Bitte wählen Sie einen anderen Ordner."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The current conversation was kept as \"{0}\". It can be opened again from the ▼ beside New Chat."
+msgstr "Die bisherige Unterhaltung wurde als \"{0}\" aufbewahrt. Sie lässt sich über ▼ neben \"Neuer Chat\" wieder öffnen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The first model of the server \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "Das erste Modell des Servers, \"{0}\", wurde automatisch ausgewählt; im Feld \"Modell\" können Sie ein anderes wählen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again."
+msgstr "Der lokale KI-Server {0} antwortet nicht, daher wurde die Nachricht nicht gesendet. Bitte starten Sie den Server. Der KI-Assistent sucht alle 3 Sekunden danach und meldet, sobald die Verbindung steht; klicken Sie dann erneut auf \"Senden\"."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
+msgstr "Das Modell \"{0}\" ist nicht in der Liste.\nWählen Sie ein Modell aus der Liste oder klicken Sie auf \"Verbindung testen\", um diesen Namen zuerst zu prüfen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "Das Modell \"{0}\" unterstützt möglicherweise nicht die Tool-Aufrufe (Function Calling), die der KI-Assistent benötigt. Wählen Sie im Feld \"Modell\" ein anderes Modell und versuchen Sie es erneut."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically and may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "Das Modell \"{0}\" wurde automatisch ausgewählt und unterstützt möglicherweise nicht die Tool-Aufrufe (Function Calling), die der KI-Assistent benötigt. Wählen Sie im Feld \"Modell\" ein anderes Modell und versuchen Sie es erneut."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically. Choose another model in the Model box and try again."
+msgstr "Das Modell \"{0}\" wurde automatisch ausgewählt. Wählen Sie im Feld \"Modell\" ein anderes Modell und versuchen Sie es erneut."
+
+#: cc/arduino/ai
+msgid "The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK."
+msgstr "Der neue API-Schlüssel hat den Verbindungstest noch nicht bestanden.\nKlicken Sie zuerst auf \"Verbindung testen\"; er wird gespeichert, wenn der Test erfolgreich war und Sie auf \"OK\" klicken."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest flash model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "Das neueste Flash-Modell \"{0}\" wurde automatisch ausgewählt; im Feld \"Modell\" können Sie ein anderes wählen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "Das neueste Modell \"{0}\" wurde automatisch ausgewählt; im Feld \"Modell\" können Sie ein anderes wählen."
+
+#: cc/arduino/ai
+msgid "The previous conversation was kept. It can be opened again from the ▼ beside New Chat."
+msgstr "Die frühere Unterhaltung wurde aufbewahrt. Sie lässt sich über ▼ neben \"Neuer Chat\" wieder öffnen."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."
+msgstr "Der gespeicherte API-Schlüssel gehört zu {0} und wird nicht an diesen Server gesendet. Geben Sie nur dann einen API-Schlüssel ein, wenn Ihr Server einen benötigt (er ersetzt den gespeicherten)."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0}. Enter a {1} API key (it replaces the saved one)."
+msgstr "Der gespeicherte API-Schlüssel gehört zu {0}. Geben Sie einen API-Schlüssel für {1} ein (er ersetzt den gespeicherten)."
+
+#: cc/arduino/ai
+msgid "The server did not list any models."
+msgstr "Der Server hat keine Modelle aufgelistet."
+
+#: cc/arduino/ai
+msgid "The sketch folder changed, so a new conversation was started."
+msgstr "Der Sketch-Ordner hat sich geändert, daher wurde eine neue Unterhaltung begonnen."
+
+#: cc/arduino/ai
+msgid "There are no compile error messages in the console below the editor."
+msgstr "In der Konsole unter dem Editor stehen keine Kompilierfehlermeldungen."
+
+#: cc/arduino/ai
+msgid "These skills have the same name in more than one place. The AI cannot tell them apart, so it cannot use any copy of them:"
+msgstr "Diese Skills sind unter demselben Namen an mehreren Orten vorhanden. Die KI kann sie nicht unterscheiden und daher keine der Kopien verwenden:"
+
+#: cc/arduino/ai
+msgid "Thinking..."
+msgstr "Denkt nach..."
+
+#: cc/arduino/ai
+msgid "This sketch is read-only (for example a built-in example), so the AI cannot change it.\nSave a copy of the sketch first?"
+msgstr "Dieser Sketch ist schreibgeschützt (zum Beispiel ein mitgeliefertes Beispiel), daher kann die KI ihn nicht ändern.\nZuerst eine Kopie des Sketches speichern?"
+
+#: cc/arduino/ai
+msgid "Waiting for your confirmation..."
+msgstr "Warten auf Ihre Bestätigung..."
+
+#: cc/arduino/ai
+msgid "Warning: this file is outside the current sketch folder."
+msgstr "Warnung: Diese Datei liegt außerhalb des aktuellen Sketch-Ordners."
+
+#: cc/arduino/ai
+msgid "Where the AI keeps its API key, settings and conversations"
+msgstr "Hier speichert die KI ihren API-Schlüssel, ihre Einstellungen und Unterhaltungen"
+
+#: cc/arduino/ai
+msgid "You"
+msgstr "Sie"
+
+#: cc/arduino/ai
+msgid "failed"
+msgstr "fehlgeschlagen"
+
+#: cc/arduino/ai
+msgid "no answer"
+msgstr "keine Antwort"
+
+#: cc/arduino/ai
+#, java-format
+msgid "the endpoint answered \"{0}\""
+msgstr "der Endpunkt antwortete \"{0}\""
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (folder not found)"
+msgstr "{0} (Ordner nicht gefunden)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (took {1})"
+msgstr "{0} (Dauer: {1})"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} earlier messages are not shown."
+msgstr "{0} frühere Nachrichten werden nicht angezeigt."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} h {1} min {2} s"
+msgstr "{0} Std. {1} Min. {2} Sek."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} min {1} s"
+msgstr "{0} Min. {1} Sek."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} s"
+msgstr "{0} Sek."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, in the server's order. Type to filter them."
+msgstr "{1} Modelle, die Sie mit Ihrem API-Schlüssel bei {0} verwenden können, in der Reihenfolge des Servers. Tippen Sie, um sie zu filtern."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, newest first. Type to filter them."
+msgstr "{1} Modelle, die Sie mit Ihrem API-Schlüssel bei {0} verwenden können, neueste zuerst. Tippen Sie, um sie zu filtern."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} of {2} models match \"{0}\". Choose one from the list."
+msgstr "{1} von {2} Modellen passen zu \"{0}\". Wählen Sie eines aus der Liste."
+
+#: Base.java
+msgid "Files in the sketch folder were added, removed, or modified.\nReload the sketch? Unsaved changes will be lost."
+msgstr "Dateien im Sketch-Ordner wurden hinzugefügt, entfernt oder geändert.\nSketch neu laden? Nicht gespeicherte Änderungen gehen verloren."
+
+#: Base.java
+msgid "No programmers available for this board"
+msgstr "Für dieses Board sind keine Programmer verfügbar"
+
+#: Base.java
+msgid "Reload sketch?"
+msgstr "Sketch neu laden?"
+
+#: Compiler.java
+msgid "\nThe 'Keyboard' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\nDie Klasse 'Keyboard' wird nur auf dem Arduino Leonardo unterstützt.\n\n"
+
+#: Compiler.java
+msgid "\nThe 'Mouse' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\nDie Klasse 'Mouse' wird nur auf dem Arduino Leonardo unterstützt.\n\n"
+
+#: Compiler.java
+msgid "Not enough memory; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing your footprint."
+msgstr "Nicht genug Arbeitsspeicher; unter https://support.arduino.cc/hc/en-us/articles/360013825179 finden Sie Hinweise, um den Speicherbedarf zu verringern."
+
+#: Compiler.java
+msgid "Sketch too big; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing it."
+msgstr "Der Sketch ist zu groß; unter https://support.arduino.cc/hc/en-us/articles/360013825179 finden Sie Hinweise, um die Größe zu verringern."
+
+#: ContributedLibraryTableCellJPanel.java
+msgid "More info"
+msgstr "Weitere Informationen"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "More Info"
+msgstr "Weitere Informationen"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "Online Help"
+msgstr "Online-Hilfe"
+
+#: ContributionsIndexer.java
+#, java-format
+msgid "Malformed Additional Board Manager URL '{0}': {1}"
+msgstr "Fehlerhafte zusätzliche Boardverwalter-URL '{0}': {1}"
+
+#: ContributionsSelfCheck.java
+msgid "Boards"
+msgstr "Boards"
+
+#: ContributionsSelfCheck.java
+msgid "Libraries"
+msgstr "Bibliotheken"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "Could not start discovery '{0}': {1}"
+msgstr "Die Erkennung '{0}' konnte nicht gestartet werden: {1}"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "No recipes defined for discovery '{0}'"
+msgstr "Für die Erkennung '{0}' sind keine Rezepte definiert"
+
+#: Editor.java
+msgid "86Duino can only open its own sketches\nand other files ending in .ino or .pde"
+msgstr "86Duino kann nur eigene Sketche\nund andere Dateien mit der Endung .ino oder .pde öffnen"
+
+#: Editor.java
+msgid "About 86Duino"
+msgstr "Über 86Duino"
+
+#: Editor.java
+msgid "Appearance..."
+msgstr "Darstellung..."
+
+#: Editor.java
+msgid "Arduino Bootloader"
+msgstr "Arduino-Bootloader"
+
+#: Editor.java
+msgid "Done Reset."
+msgstr "Zurücksetzen abgeschlossen."
+
+#: Editor.java
+msgid "Hardware Reference"
+msgstr "Hardware-Referenz"
+
+#: Editor.java
+msgid "Language Reference"
+msgstr "Sprachreferenz"
+
+#: Editor.java
+msgid "Launch Bootloader Menu"
+msgstr "Launch Bootloader Menu"
+
+#: Editor.java
+msgid "Libraries Reference"
+msgstr "Bibliotheksreferenz"
+
+#: Editor.java
+msgid "Reset Settings"
+msgstr "Einstellungen zurücksetzen"
+
+#: Editor.java
+msgid "Save Current Settings"
+msgstr "Aktuelle Einstellungen speichern"
+
+#: Editor.java
+msgid "Visit 86duino.com"
+msgstr "86duino.com besuchen"
+
+#: Editor.java
+msgid "Visit qec.tw"
+msgstr "qec.tw besuchen"
+
+#: Editor.java
+#, java-format
+msgid "{0} - {1} | 86Duino {2}"
+msgstr "{0} - {1} | 86Duino {2}"
+
+#: Editor.java
+#, java-format
+msgid "{0} | 86Duino {1}"
+msgstr "{0} | 86Duino {1}"
+
+#: EditorToolbar.java
+msgid "86EVA Configurator"
+msgstr "86EVA Configurator"
+
+#: EditorToolbar.java
+msgid "86HMI Editor"
+msgstr "86HMI Editor"
+
+#: EditorToolbar.java
+msgid "86LDmicro"
+msgstr "86LDmicro"
+
+#: EditorToolbar.java
+msgid "ArduBlock"
+msgstr "ArduBlock"
+
+#: InstallerJDialog.java
+msgid "Search Filter"
+msgstr "Suchfilter"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Fail to verify the signature of {0} the cached files have been removed"
+msgstr "Die Signatur von {0} konnte nicht überprüft werden, die zwischengespeicherten Dateien wurden entfernt"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Library {0} is already installed in: {1}"
+msgstr "Die Bibliothek {0} ist bereits installiert in: {1}"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "The domain is not selected to verify the signature. library index: {0}"
+msgstr "Die Domain ist nicht für die Signaturprüfung ausgewählt. Bibliotheksindex: {0}"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Dependencies for library {0}:{1}"
+msgstr "Abhängigkeiten der Bibliothek {0}:{1}"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Install '{0}' only"
+msgstr "Nur '{0}' installieren"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install all"
+msgstr "Alle installieren"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "The library {0} needs some other library<br />dependencies currently not installed:"
+msgstr "Die Bibliothek {0} benötigt weitere Bibliotheken,<br />die derzeit nicht installiert sind:"
+
+#: MultiLibraryInstallDialog.java
+msgid "Would you like to install also all the missing dependencies?"
+msgstr "Möchten Sie auch alle fehlenden Abhängigkeiten installieren?"
+
+#: PdePreprocessor.java
+msgid "Missing the */ from the end of a /* comment */"
+msgstr "Am Ende eines /* Kommentars */ fehlt das */"
+
+#: Preferences.java
+msgid "Use accessibility features"
+msgstr "Barrierefreiheitsfunktionen verwenden"
+
+#: Preferences.java
+msgid "Watch sketch folder and reload when files are added or removed"
+msgstr "Sketch-Ordner überwachen und neu laden, wenn Dateien hinzugefügt oder entfernt werden"
+
+#: SketchController.java
+msgid "Build folder disappeared or could not be written"
+msgstr "Der Build-Ordner ist verschwunden oder konnte nicht beschrieben werden"
+
+#: SketchController.java
+msgid "I don't know why this line is wrong."
+msgstr "Ich weiß nicht, warum diese Zeile falsch ist."
+
+#: SketchController.java
+#, java-format
+msgid "Problem moving {0} to the build folder"
+msgstr "Problem beim Verschieben von {0} in den Build-Ordner"
+
+#: SketchController.java
+#, java-format
+msgid "Uncaught exception type: {0}"
+msgstr "Nicht abgefangener Ausnahmetyp: {0}"
+
+#: Uploader.java
+msgid "Problem uploading to board.  See https://support.arduino.cc/hc/en-us/sections/360003198300 for suggestions."
+msgstr "Problem beim Hochladen auf das Board. Hinweise finden Sie unter https://support.arduino.cc/hc/en-us/sections/360003198300."
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M01"
+msgstr "Ressourcen auf QEC M01 hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M01"
+msgstr "Ressourcen von QEC M01 herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M01"
+msgstr "QEC M01 zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M02"
+msgstr "Ressourcen auf QEC M02 hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M02"
+msgstr "Ressourcen von QEC M02 herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M02"
+msgstr "QEC M02 zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M043T"
+msgstr "Ressourcen auf QEC M043T hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M043T"
+msgstr "Ressourcen von QEC M043T herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M043T"
+msgstr "QEC M043T zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M070T"
+msgstr "Ressourcen auf QEC M070T hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M070T"
+msgstr "Ressourcen von QEC M070T herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M070T"
+msgstr "QEC M070T zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M090T"
+msgstr "Ressourcen auf QEC M090T hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M090T"
+msgstr "Ressourcen von QEC M090T herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M090T"
+msgstr "QEC M090T zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M150T"
+msgstr "Ressourcen auf QEC M150T hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M150T"
+msgstr "Ressourcen von QEC M150T herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M150T"
+msgstr "QEC M150T zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM090"
+msgstr "Ressourcen auf QEC PPCM090 hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM090"
+msgstr "Ressourcen von QEC PPCM090 herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM090"
+msgstr "QEC PPCM090 zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM104"
+msgstr "Ressourcen auf QEC PPCM104 hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM104"
+msgstr "Ressourcen von QEC PPCM104 herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM104"
+msgstr "QEC PPCM104 zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM150"
+msgstr "Ressourcen auf QEC PPCM150 hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM150"
+msgstr "Ressourcen von QEC PPCM150 herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM150"
+msgstr "QEC PPCM150 zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to HMI 043T"
+msgstr "Ressourcen auf HMI 043T hochladen"
+
+#: processing/app/Editor.java
+msgid "Download Resources from HMI 043T"
+msgstr "Ressourcen von HMI 043T herunterladen"
+
+#: processing/app/Editor.java
+msgid "Reset the HMI 043T"
+msgstr "HMI 043T zurücksetzen"
+
+#: processing/app/Editor.java
+msgid "QEC M01 Firmware"
+msgstr "QEC M01-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC M02 Firmware"
+msgstr "QEC M02-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC M043T Firmware"
+msgstr "QEC M043T-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC M070T Firmware"
+msgstr "QEC M070T-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC M090T Firmware"
+msgstr "QEC M090T-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC M150T Firmware"
+msgstr "QEC M150T-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM090 Firmware"
+msgstr "QEC PPCM090-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM104 Firmware"
+msgstr "QEC PPCM104-Firmware"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM150 Firmware"
+msgstr "QEC PPCM150-Firmware"
+
+#: processing/app/Editor.java
+msgid "HMI 043T Firmware"
+msgstr "HMI 043T-Firmware"
+
+#: processing/app/Editor.java
+msgid "86Duino ZERO Firmware"
+msgstr "86Duino ZERO-Firmware"
+
+#: processing/app/Editor.java
+msgid "86Duino ONE Firmware"
+msgstr "86Duino ONE-Firmware"
+
+#: processing/app/Editor.java
+msgid "86Duino EduCake Firmware"
+msgstr "86Duino EduCake-Firmware"
+
+#: cc/arduino/ai
+msgid "Waiting for the model..."
+msgstr "Warten auf das Modell..."
+
+#: cc/arduino/ai
+msgid "Answering..."
+msgstr "Antwortet..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} ({1})"
+msgstr "{0} ({1})"

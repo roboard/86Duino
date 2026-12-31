@@ -119,17 +119,23 @@ final class MessageFooter extends JPanel {
     if (since == null || time.isBefore(since)) { // before: the computer's clock was changed
       return full;
     }
-    long s = Duration.between(since, time).getSeconds();
-    String took;
+    return I18n.format(tr("{0} (took {1})"), full, duration(Duration.between(since, time).getSeconds(), "%d"));
+  }
+
+  /**
+   * "1 h 2 min 3 s", "2 min 3 s" or "3 s".
+   *
+   * @param small the format of the minutes and seconds after a larger unit: "%d", or "%02d" for a running count
+   */
+  static String duration(long s, String small) {
     // as text: numbers would get thousands separators
     if (s >= 3600) {
-      took = I18n.format(tr("{0} h {1} min {2} s"), "" + s / 3600, "" + s / 60 % 60, "" + s % 60);
-    } else if (s >= 60) {
-      took = I18n.format(tr("{0} min {1} s"), "" + s / 60, "" + s % 60);
-    } else {
-      took = I18n.format(tr("{0} s"), "" + s);
+      return I18n.format(tr("{0} h {1} min {2} s"), "" + s / 3600, String.format(small, s / 60 % 60), String.format(small, s % 60));
     }
-    return I18n.format(tr("{0} (took {1})"), full, took);
+    if (s >= 60) {
+      return I18n.format(tr("{0} min {1} s"), "" + s / 60, String.format(small, s % 60));
+    }
+    return I18n.format(tr("{0} s"), "" + s);
   }
 
   /**

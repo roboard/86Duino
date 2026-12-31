@@ -233,7 +233,7 @@ msgstr "项目存档已取消"
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:67
 #, java-format
 msgid "Archiving built core (caching) in: {0}"
-msgstr ""
+msgstr "正在将构建好的核心归档（缓存）到：{0}"
 
 #: tools/Archiver.java:75
 msgid ""
@@ -263,7 +263,7 @@ msgstr "Arduino IDE仅能打开它自己的项目\n或者其他以 .ino 或 .pde
 msgid ""
 "Arduino cannot run because it could not\n"
 "create a folder to store your settings."
-msgstr "Arduino无法运行，因为无法\n建立文件夹存储你的设置。"
+msgstr "Arduino无法运行，因为无法\n创建文件夹来保存你的设置。"
 
 #: Base.java:1889
 msgid ""
@@ -452,7 +452,7 @@ msgstr "CRC校验出错：文件可能已损坏。这可能是个暂时性的问
 #: ../../../processing/app/Base.java:379
 #, java-format
 msgid "Can only pass one of: {0}"
-msgstr "以下之一无法通过: {0}"
+msgstr "只能指定以下其中一项：{0}"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:254
 msgid "Can't enable external editor"
@@ -607,7 +607,7 @@ msgstr "无法打开网址\n{0}"
 msgid ""
 "Could not open the folder\n"
 "{0}"
-msgstr "无法打开文件夹"
+msgstr "无法打开文件夹\n{0}"
 
 #: Sketch.java:1769
 msgid ""
@@ -629,7 +629,7 @@ msgstr "无法读取颜色主题配置。\n请重新安装Arduino"
 msgid ""
 "Could not read default settings.\n"
 "You'll need to reinstall Arduino."
-msgstr "无法读取预设设置。\n你必须重新安装Arduino。"
+msgstr "无法读取默认设置。\n你必须重新安装Arduino。"
 
 #: Base.java:2482
 #, java-format
@@ -644,7 +644,7 @@ msgstr "无法替换{0}"
 #: ../../../../../arduino-core/src/processing/app/PreferencesData.java:141
 #, java-format
 msgid "Could not write preferences file: {0}"
-msgstr ""
+msgstr "无法写入首选项文件：{0}"
 
 #: tools/Archiver.java:74
 msgid "Couldn't archive sketch"
@@ -703,7 +703,7 @@ msgstr "默认"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:870
 msgid "Default theme"
-msgstr ""
+msgstr "默认主题"
 
 #: EditorHeader.java:314 Sketch.java:591
 msgid "Delete"
@@ -873,7 +873,7 @@ msgstr "下载 {0} 时出错"
 
 #: Base.java:1674
 msgid "Error getting the Arduino data folder."
-msgstr "取得Arduino资料文件夹时发生错误。"
+msgstr "获取 Arduino 数据文件夹时出错。"
 
 #: Serial.java:593
 #, java-format
@@ -883,7 +883,7 @@ msgstr "串行错误 {0}()"
 #: ../../../../../app/src/processing/app/Theme.java:302
 #, java-format
 msgid "Error loading theme {0}: {1}"
-msgstr ""
+msgstr "加载主题 {0} 时出错：{1}"
 
 #: ../../../processing/app/debug/TargetPlatform.java:95
 #: ../../../processing/app/debug/TargetPlatform.java:106
@@ -909,19 +909,19 @@ msgstr "打开串口 ''{0}'' 时出错。建议查阅此处的文档 http://play
 msgid ""
 "Error parsing libraries index: {0}\n"
 "Try to open the Library Manager to update the libraries index."
-msgstr ""
+msgstr "解析库索引时出错：{0}\n请尝试打开库管理器来更新库索引。"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:112
 #, java-format
 msgid "Error reading libraries index: {0}"
-msgstr ""
+msgstr "读取库索引时出错：{0}"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/packages/ContributionsIndexer.java:113
 #, java-format
 msgid ""
 "Error reading package indexes folder: {0}\n"
 "(maybe a permission problem?)"
-msgstr ""
+msgstr "读取包索引文件夹时出错：{0}\n（可能是权限问题？）"
 
 #: Preferences.java:277
 msgid "Error reading preferences"
@@ -947,7 +947,7 @@ msgstr "开始发现方法错误:"
 #: Serial.java:125
 #, java-format
 msgid "Error touching serial port ''{0}''."
-msgstr "接触串口 ''{0}'' 释出错。"
+msgstr "访问串口 ''{0}'' 时出错。"
 
 #: Editor.java:2512 Editor.java:2516 Editor.java:2520
 msgid "Error while burning bootloader."
@@ -959,7 +959,7 @@ msgstr "烧录引导程序时出错：缺少 '{0}' 配置参数"
 
 #: ../../../../../app/src/processing/app/Editor.java:2355
 msgid "Error while burning bootloader: please select a serial port."
-msgstr ""
+msgstr "烧录引导程序时出错：请选择串口。"
 
 #: ../../../../../app/src/processing/app/Editor.java:1940
 msgid "Error while compiling: missing '{0}' configuration parameter"
@@ -1060,7 +1060,7 @@ msgstr "对搜索进行过滤..."
 
 #: FindReplace.java:124 FindReplace.java:127
 msgid "Find"
-msgstr "寻找："
+msgstr "查找"
 
 #: Editor.java:1249
 msgid "Find Next"
@@ -1072,7 +1072,7 @@ msgstr "查找上一个"
 
 #: Editor.java:1086 Editor.java:2775
 msgid "Find in Reference"
-msgstr "在参考文件中寻找"
+msgstr "在参考文件中查找"
 
 #: Editor.java:1234
 msgid "Find..."
@@ -1080,7 +1080,7 @@ msgstr "查找..."
 
 #: FindReplace.java:80
 msgid "Find:"
-msgstr "寻找："
+msgstr "查找："
 
 #: ../../../processing/app/Preferences.java:147
 msgid "Finnish"
@@ -1132,7 +1132,7 @@ msgstr "德语"
 
 #: ../../../../../app//src/processing/app/Editor.java:817
 msgid "Get Board Info"
-msgstr "取得开发板信息"
+msgstr "获取开发板信息"
 
 #: Editor.java:1054
 msgid "Getting Started"
@@ -1194,7 +1194,7 @@ msgstr "匈牙利语"
 
 #: ../../../../../app/src/processing/app/Base.java:1319
 msgid "INCOMPATIBLE"
-msgstr "不相容"
+msgstr "不兼容"
 
 #: FindReplace.java:96
 msgid "Ignore Case"
@@ -1202,7 +1202,7 @@ msgstr "忽略大小写"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:184
 msgid "Ignoring library with bad name"
-msgstr ""
+msgstr "忽略名称无效的库"
 
 #: Base.java:1436
 msgid "Ignoring sketch with bad name"
@@ -1268,7 +1268,7 @@ msgstr "正在安装开发板..."
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:109
 #, java-format
 msgid "Installing library: {0}:{1}"
-msgstr ""
+msgstr "正在安装库：{0}:{1}"
 
 #: ../../../cc/arduino/contributions/packages/ContributionInstaller.java:134
 #, java-format
@@ -1297,7 +1297,7 @@ msgstr "无效引用：未找到关闭 [{0}] 字符。"
 #: ../../../../../arduino-core/src/processing/app/packages/UserLibrary.java:158
 #, java-format
 msgid "Invalid version '{0}' for library in: {1}"
-msgstr ""
+msgstr "版本 '{0}' 无效，库位于：{1}"
 
 #: ../../../../../app/src/processing/app/Base.java:316
 #: ../../../../../app/src/processing/app/Base.java:362
@@ -1340,7 +1340,7 @@ msgstr "库不可以同时使用 'src' 和 'utility' 文件夹。再次检查 {0
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:88
 #, java-format
 msgid "Library is already installed: {0}:{1}"
-msgstr ""
+msgstr "库已安装：{0}:{1}"
 
 #: ../../../../../app/src/cc/arduino/view/GoToLineNumber.java:70
 msgid "Line number:"
@@ -1369,7 +1369,7 @@ msgstr "管理库..."
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:466
 msgid "Manual proxy configuration"
-msgstr "人工代理设置"
+msgstr "手动代理设置"
 
 #: Preferences.java:107
 msgid "Marathi"
@@ -1439,7 +1439,7 @@ msgstr "网络端口"
 
 #: ../../../cc/arduino/packages/uploaders/SSHUploader.java:51
 msgid "Network upload using programmer not supported"
-msgstr "不支持使用烧录器的网络上传"
+msgstr "不支持使用编程器的网络上传"
 
 #: EditorToolbar.java:41 Editor.java:493
 msgid "New"
@@ -1606,11 +1606,11 @@ msgstr "平台 {0} (包 {1}) 未知"
 
 #: ../../../../../app/src/cc/arduino/contributions/packages/ui/ContributionManagerUI.java:195
 msgid "Please confirm boards deletion"
-msgstr "请确认开发板检测"
+msgstr "请确认删除开发板"
 
 #: ../../../../../app/src/cc/arduino/contributions/libraries/ui/LibraryManagerUI.java:257
 msgid "Please confirm library deletion"
-msgstr "请确认库检测"
+msgstr "请确认删除库"
 
 #: debug/Compiler.java:408
 msgid "Please import the SPI library from the Sketch > Import Library menu."
@@ -1618,7 +1618,7 @@ msgstr "请利用 “项目>导入库” 菜单导入 SPI 库。"
 
 #: ../../../processing/app/debug/Compiler.java:529
 msgid "Please import the Wire library from the Sketch > Import Library menu."
-msgstr "请点击“草稿> 导入库”导入Wire 库。"
+msgstr "请利用 “项目>导入库” 菜单导入 Wire 库。"
 
 #: ../../../../../app//src/processing/app/Editor.java:2799
 msgid "Please select a port to obtain board info"
@@ -1695,7 +1695,7 @@ msgstr "打开网址时出现问题"
 
 #: Base.java:227
 msgid "Problem Setting the Platform"
-msgstr "设定平台时发生问题。"
+msgstr "设置平台时出现问题。"
 
 #: ../../../cc/arduino/packages/uploaders/SSHUploader.java:136
 msgid "Problem accessing board folder /www/sd"
@@ -1708,7 +1708,7 @@ msgstr "读取 \"{0}\" 文件夹中文件时出现问题"
 
 #: Base.java:1673
 msgid "Problem getting data folder"
-msgstr "取得资料文件夹时出现问题"
+msgstr "获取数据文件夹时出现问题"
 
 #: debug/Uploader.java:209
 msgid ""
@@ -1760,7 +1760,7 @@ msgstr "删除"
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:142
 #, java-format
 msgid "Removing library: {0}:{1}"
-msgstr ""
+msgstr "正在删除库：{0}:{1}"
 
 #: ../../../../../app/src/cc/arduino/contributions/libraries/ui/LibraryManagerUI.java:266
 #: ../../../../../app/src/cc/arduino/contributions/packages/ui/ContributionManagerUI.java:203
@@ -1777,7 +1777,7 @@ msgstr "替换"
 
 #: FindReplace.java:122 FindReplace.java:129
 msgid "Replace & Find"
-msgstr "替换 & 寻找"
+msgstr "替换 & 查找"
 
 #: FindReplace.java:120 FindReplace.java:131
 msgid "Replace All"
@@ -1798,7 +1798,7 @@ msgstr "已废弃"
 
 #: ../../../../../app/src/processing/app/Editor.java:1973
 msgid "Retry the upload with another serial port?"
-msgstr ""
+msgstr "要改用其他串口重新上传吗？"
 
 #: Preferences.java:113
 msgid "Romanian"
@@ -1854,7 +1854,7 @@ msgstr "搜索项目下所有文件"
 
 #: Base.java:1909
 msgid "Select (or create new) folder for sketches..."
-msgstr "为项目选取（或新增）文件夹..."
+msgstr "为项目选择（或新建）文件夹..."
 
 #: Editor.java:1198 Editor.java:2739
 msgid "Select All"
@@ -1910,7 +1910,7 @@ msgstr "串口绘图器"
 msgid ""
 "Serial monitor is not supported on network ports such as {0} for the {1} in "
 "this release"
-msgstr ""
+msgstr "此版本的串口监视器不支持 {1} 的网络端口（例如 {0}）"
 
 #: ../../../../../app/src/processing/app/Editor.java:2516
 msgid "Serial monitor not available while plotter is open"
@@ -1926,12 +1926,12 @@ msgstr "没有找到串口 ''{0}'' 。 你确定你在 工具 > 串口 菜单选
 #: ../../../../../app/src/processing/app/Editor.java:1969
 #: ../../../../../app/src/processing/app/Editor.java:2040
 msgid "Serial port not selected."
-msgstr ""
+msgstr "尚未选择串口。"
 
 #: ../../../../../app/src/processing/app/Editor.java:1971
 #, java-format
 msgid "Serial port {0} not found."
-msgstr ""
+msgstr "找不到串口 {0}。"
 
 #: ../../../../../app/src/processing/app/Editor.java:65
 msgid "Serial ports"
@@ -1948,7 +1948,7 @@ msgstr "设置"
 
 #: Base.java:1681
 msgid "Settings issues"
-msgstr "设置议题"
+msgstr "设置问题"
 
 #: Editor.java:641
 msgid "Show Sketch Folder"
@@ -1956,7 +1956,7 @@ msgstr "显示项目文件夹"
 
 #: ../../../../../app/src/processing/app/AbstractTextMonitor.java:101
 msgid "Show timestamp"
-msgstr ""
+msgstr "显示时间戳"
 
 #: Preferences.java:387
 msgid "Show verbose output during: "
@@ -2022,7 +2022,7 @@ msgstr "没有定义项目文件夹"
 #: ../../../../../arduino-core//src/cc/arduino/contributions/packages/ContributionsIndexer.java:96
 #, java-format
 msgid "Skipping contributed index file {0}, parsing error occured:"
-msgstr ""
+msgstr "跳过第三方索引文件 {0}，解析时出错："
 
 #: ../../../../../app/src/processing/app/Preferences.java:185
 msgid "Slovak"
@@ -2037,7 +2037,7 @@ msgid ""
 "Some files are marked \"read-only\", so you'll\n"
 "need to re-save the sketch in another location,\n"
 "and try again."
-msgstr "某些文件设置为”只读“，因此你必须\n另存项目到別的位置，\n然后再试一次。"
+msgstr "某些文件设置为”只读“，因此你必须\n另存项目到别的位置，\n然后再试一次。"
 
 #: Sketch.java:721
 msgid ""
@@ -2072,7 +2072,7 @@ msgstr "瑞典语"
 
 #: Preferences.java:84
 msgid "System Default"
-msgstr "系统预设"
+msgstr "系统默认"
 
 #: ../../../../../app/src/processing/app/Preferences.java:188
 msgid "Talossan"
@@ -2135,7 +2135,7 @@ msgid ""
 "The library \"{0}\" cannot be used.\n"
 "Library folder names must start with a letter or number, followed by letters,\n"
 "numbers, dashes, dots and underscores. Maximum length is 63 characters."
-msgstr ""
+msgstr "无法使用库“{0}”。\n库文件夹的名称必须以字母或数字开头，后面只能使用字母、\n数字、连字符、点和下划线，最长 63 个字符。"
 
 #: Base.java:1054 Base.java:2674
 #, java-format
@@ -2143,11 +2143,11 @@ msgid ""
 "The library \"{0}\" cannot be used.\n"
 "Library names must contain only basic letters and numbers.\n"
 "(ASCII only and no spaces, and it cannot start with a number)"
-msgstr "无法使用库\"{0}\"。\n库的名称只能含有基本字母与数字。\n（只能是ASCII，不能有空白字符，也不能以數字開頭）"
+msgstr "无法使用库\"{0}\"。\n库的名称只能含有基本字母与数字。\n（只能是ASCII，不能有空白字符，也不能以数字开头）"
 
 #: ../../../../../app/src/processing/app/SketchController.java:170
 msgid "The main file cannot use an extension"
-msgstr ""
+msgstr "主文件不能使用扩展名"
 
 #: Sketch.java:356
 msgid "The name cannot start with a period."
@@ -2187,7 +2187,7 @@ msgid ""
 "The sketch name had to be modified.\n"
 "Sketch names must start with a letter or number, followed by letters,\n"
 "numbers, dashes, dots and underscores. Maximum length is 63 characters."
-msgstr ""
+msgstr "项目名称已被修改。\n项目名称必须以字母或数字开头，后面只能使用字母、\n数字、连字符、点和下划线，最长 63 个字符。"
 
 #: Base.java:259
 msgid ""
@@ -2196,7 +2196,7 @@ msgid ""
 "location, and create a new sketchbook folder if\n"
 "necessary. Arduino will then stop talking about\n"
 "himself in the third person."
-msgstr "项目文件夹不存在，\nArduino将使用预设的文件夹位置，\n并视需要新增文件夹。\n然后Arduino将停止以第三人称提及自己。"
+msgstr "项目文件夹不存在，\nArduino将使用默认的文件夹位置，\n并根据需要新建文件夹。\n然后Arduino将停止以第三人称提及自己。"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:514
 msgid ""
@@ -2206,7 +2206,7 @@ msgstr "指定的项目文件夹包含你的 IDE 。\n请为项目选择另外�
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:311
 msgid "Theme: "
-msgstr ""
+msgstr "主题："
 
 #: ../../../../../app/src/cc/arduino/contributions/libraries/ui/LibraryManagerUI.java:257
 msgid ""
@@ -2309,7 +2309,7 @@ msgstr "未分类"
 
 #: Editor.java:1133 Editor.java:1355
 msgid "Undo"
-msgstr "复原"
+msgstr "撤销"
 
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:85
 #, java-format
@@ -2374,7 +2374,7 @@ msgstr "使用编程器上传"
 
 #: ../../../../../app//src/processing/app/Editor.java:2814
 msgid "Upload any sketch to obtain it"
-msgstr ""
+msgstr "上传任意项目即可获取"
 
 #: Editor.java:2403 Editor.java:2439
 msgid "Upload canceled."
@@ -2614,7 +2614,7 @@ msgid ""
 "older version of Arduino, you may need to use Tools -> Fix Encoding & Reload"
 " to update the sketch to use UTF-8 encoding. If not, you may need to delete "
 "the bad characters to get rid of this warning."
-msgstr "\"{0}\" 包含无法识别字符。如果代码是由旧版本 Arduino 建立，使用 工具 -> 修正编码并重新加载 选项将项目更新为使用UTF-8编码。如果不处理的话，你只能删除那些字符才能去掉这个提示。"
+msgstr "\"{0}\" 包含无法识别字符。如果代码是由旧版本 Arduino 创建，使用 工具 -> 修正编码并重新加载 选项将项目更新为使用UTF-8编码。如果不处理的话，你只能删除那些字符才能去掉这个提示。"
 
 #: debug/Compiler.java:409
 msgid ""
@@ -2704,7 +2704,7 @@ msgstr "名称为空"
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:227
 #, java-format
 msgid "no headers files (.h) found in {0}"
-msgstr ""
+msgstr "在 {0} 中找不到头文件（.h）"
 
 #: Editor.java:932
 msgid "serialMenu is null"
@@ -2806,7 +2806,7 @@ msgstr "{0}: 选项错误，应该为 \"name=value\" 形式"
 #: ../../../../../arduino-core/src/processing/app/helpers/CommandlineParser.java:268
 #, java-format
 msgid "{0}: Invalid value for option \"{1}\" for board \"{2}\""
-msgstr ""
+msgstr "{0}：开发板“{2}”的选项“{1}”的值无效"
 
 #: ../../../processing/app/Base.java:486
 #, java-format
@@ -2827,3 +2827,1134 @@ msgstr "{0}: 未知的软件包"
 #, java-format
 msgid "{0}Install this package{1} to use your {2} board"
 msgstr "{0}安装这个库{1} 来使用 {2} 开发板"
+
+#: Editor.java
+msgid "Appearance..."
+msgstr "外观"
+
+#: Editor.java
+msgid "Reset Settings"
+msgstr "重置设置"
+
+#: Editor.java
+msgid "Save Current Settings"
+msgstr "保存当前设置"
+
+#: Editor.java
+msgid "Visit 86duino.com"
+msgstr "访问 86duino.com"
+
+#: Editor.java
+msgid "Visit qec.tw"
+msgstr "访问 qec.tw"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M01"
+msgstr "上传资源文件到 QEC M01"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M02"
+msgstr "上传资源文件到 QEC M02"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M043T"
+msgstr "上传资源文件到 QEC M043T"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M070T"
+msgstr "上传资源文件到 QEC M070T"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M090T"
+msgstr "上传资源文件到 QEC M090T"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M150T"
+msgstr "上传资源文件到 QEC M150T"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M01"
+msgstr "从 QEC M01 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M02"
+msgstr "从 QEC M02 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M043T"
+msgstr "从 QEC M043T 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M070T"
+msgstr "从 QEC M070T 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M090T"
+msgstr "从 QEC M090T 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M150T"
+msgstr "从 QEC M150T 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M01"
+msgstr "重启 QEC M01"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M02"
+msgstr "重启 QEC M02"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M043T"
+msgstr "重启 QEC M043T"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M070T"
+msgstr "重启 QEC M070T"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M090T"
+msgstr "重启 QEC M090T"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M150T"
+msgstr "重启 QEC M150T"
+
+#: Editor.java
+msgid "Launch Bootloader Menu"
+msgstr "执行 Bootloader Menu"
+
+#: processing/app/Editor.java
+msgid "QEC M01 Firmware"
+msgstr "QEC M01 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC M02 Firmware"
+msgstr "QEC M02 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC M043T Firmware"
+msgstr "QEC M043T 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC M070T Firmware"
+msgstr "QEC M070T 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC M090T Firmware"
+msgstr "QEC M090T 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC M150T Firmware"
+msgstr "QEC M150T 固件包"
+
+#: cc/arduino/ai
+#, java-format
+msgid "(inside {0})"
+msgstr "（位于 {0} 内）"
+
+#: cc/arduino/ai
+msgid "(no changes)"
+msgstr "（无更改）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... ({0} more lines not pasted)"
+msgstr "...（还有 {0} 行未粘贴）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... {0} unchanged lines ..."
+msgstr "... {0} 行未更改 ..."
+
+#: cc/arduino/ai
+msgid "A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK."
+msgstr "本地 AI 服务器（例如 llama.cpp）不需要 API 密钥，请将此栏留空。如果您的服务器需要密钥，请输入。然后点击“测试连接”，再点击“好”。"
+
+#: cc/arduino/ai
+msgid "A skill folder in the list is inside another one, so the AI finds its skills twice:"
+msgstr "列表中有一个技能文件夹位于另一个技能文件夹内，AI 会重复找到其中的技能："
+
+#: cc/arduino/ai
+#, java-format
+msgid "A skill folder path cannot contain the character {0}. Please rename the folder or choose another one."
+msgstr "技能文件夹的路径不能包含字符 {0}。请重命名该文件夹或选择其他文件夹。"
+
+#: ChatView.java
+msgid "AI"
+msgstr "AI"
+
+#: AiChatPanel.java
+msgid "AI Assistant"
+msgstr "AI 助手"
+
+#: cc/arduino/ai
+msgid "AI needs your permission"
+msgstr "AI 需要您的许可"
+
+#: cc/arduino/ai
+msgid "AI settings changed. The next message starts a new conversation."
+msgstr "AI 设置已更改，下一条消息将开始新的对话。"
+
+#: cc/arduino/ai
+msgid "AI wants to change a file"
+msgstr "AI 想要修改文件"
+
+#: cc/arduino/ai
+msgid "AI wants to run a command"
+msgstr "AI 想要运行命令"
+
+#: cc/arduino/ai
+msgid "AI workspace:"
+msgstr "AI 工作目录："
+
+#: cc/arduino/ai
+msgid "API key:"
+msgstr "API 密钥："
+
+#: cc/arduino/ai
+msgid "Add this folder anyway?"
+msgstr "仍要添加此文件夹吗？"
+
+#: cc/arduino/ai
+msgid "Add..."
+msgstr "添加..."
+
+#: cc/arduino/ai
+msgid "Address of an OpenAI-compatible server, for example http://localhost:11434/v1"
+msgstr "兼容 OpenAI 的服务器地址，例如 http://localhost:11434/v1"
+
+#: cc/arduino/ai
+msgid "After Test Connection succeeds, the models this API key can use are listed here."
+msgstr "测试连接成功后，这里会列出此 API 密钥可以使用的模型。"
+
+#: cc/arduino/ai
+msgid "Allow"
+msgstr "允许"
+
+#: cc/arduino/ai
+msgid "Allow for this conversation"
+msgstr "在本次对话中允许"
+
+#: cc/arduino/ai
+msgid "Allow once"
+msgstr "仅允许一次"
+
+#: cc/arduino/ai
+msgid "Allow the AI to run terminal commands (always asks first)"
+msgstr "允许 AI 运行终端命令（每次都会先询问）"
+
+#: cc/arduino/ai
+msgid "Allowed: "
+msgstr "已允许："
+
+#: cc/arduino/ai
+msgid "Always allow"
+msgstr "始终允许"
+
+#: cc/arduino/ai
+msgid "Always deny"
+msgstr "始终拒绝"
+
+#: cc/arduino/ai
+msgid "An API key is saved. Leave the field empty to keep it."
+msgstr "已保存 API 密钥。如需继续使用，请将此栏留空。"
+
+#: cc/arduino/ai
+msgid "Apply"
+msgstr "应用"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Apply to {0}"
+msgstr "应用到 {0}"
+
+#: cc/arduino/ai
+msgid "Ask a question..."
+msgstr "请输入问题..."
+
+#: cc/arduino/ai
+msgid "Ask before the AI changes a file (shows the changes first)"
+msgstr "AI 修改文件前先询问（会先显示更改内容）"
+
+#: cc/arduino/ai
+msgid "Attach the compile error messages"
+msgstr "附上编译错误信息"
+
+#: cc/arduino/ai
+msgid "Base URL:"
+msgstr "Base URL："
+
+#: cc/arduino/ai
+msgid "Checking the AI server..."
+msgstr "正在检查 AI 服务器..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Checking the connection to {0}..."
+msgstr "正在检查与 {0} 的连接..."
+
+#: cc/arduino/ai
+msgid "Checking the local AI server..."
+msgstr "正在检查本地 AI 服务器..."
+
+#: cc/arduino/ai
+msgid "Choose another model below."
+msgstr "请在下方选择其他模型。"
+
+#: cc/arduino/ai
+msgid "Choosing an AI model..."
+msgstr "正在选择 AI 模型..."
+
+#: cc/arduino/ai
+msgid "Code"
+msgstr "代码"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected ({0} s)"
+msgstr "已连接（{0} 秒）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected to the local AI server {0}."
+msgstr "已连接到本地 AI 服务器 {0}。"
+
+#: cc/arduino/ai
+msgid "Conversation history"
+msgstr "历史对话"
+
+#: cc/arduino/ai
+msgid "Copied"
+msgstr "已复制"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."
+msgstr "无法连接到 AI 服务器 {0}，消息未发送。请检查网络连接并确认服务器正在运行，然后重新点击“发送”。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs."
+msgstr "无法连接到本地 AI 服务器 {0}。请启动服务器。AI 助手每 3 秒检测一次，服务器运行后会自动连接。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
+msgstr "无法连接到 {0}（{1}），消息未发送。请检查网络连接，然后重新点击“发送”。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not delete {0}."
+msgstr "无法删除 {0}。"
+
+#: cc/arduino/ai
+msgid "Could not find any models on the network."
+msgstr "在网络上找不到任何模型。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list from the server: {0}\nYou can also type the model name in the Model box."
+msgstr "无法从服务器获取模型列表：{0}\n您也可以在“模型”栏中直接输入模型名称。"
+
+#: cc/arduino/ai
+msgid "Could not get the model list."
+msgstr "无法获取模型列表。"
+
+#: cc/arduino/ai
+msgid "Could not get the model list. Please check the network connection."
+msgstr "无法获取模型列表，请检查网络连接。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list: {0}"
+msgstr "无法获取模型列表：{0}"
+
+#: cc/arduino/ai
+msgid "Could not reload the sketch: "
+msgstr "无法重新加载项目："
+
+#: cc/arduino/ai
+msgid "Could not remove the API key:"
+msgstr "无法删除 API 密钥："
+
+#: cc/arduino/ai
+msgid "Could not save the AI settings:"
+msgstr "无法保存 AI 设置："
+
+#: cc/arduino/ai
+msgid "Could not save the sketch: "
+msgstr "无法保存项目："
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not switch to the model {0}: {1}"
+msgstr "无法切换到模型 {0}：{1}"
+
+#: cc/arduino/ai
+msgid "Current conversation"
+msgstr "当前对话"
+
+#: cc/arduino/ai
+msgid "Delete "
+msgstr "删除："
+
+#: cc/arduino/ai
+msgid "Delete Conversation"
+msgstr "删除历史对话"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Delete the conversation \"{0}\"?\nIt cannot be undone."
+msgstr "确定要删除对话“{0}”吗？\n删除后无法恢复。"
+
+#: cc/arduino/ai
+msgid "Denied: "
+msgstr "已拒绝："
+
+#: cc/arduino/ai
+msgid "Deny"
+msgstr "拒绝"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Details are in the log file: {0}"
+msgstr "详细信息请查看日志文件：{0}"
+
+#: cc/arduino/ai
+msgid "Diff"
+msgstr "对比"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Differences from {0}"
+msgstr "与 {0} 的差异"
+
+#: cc/arduino/ai
+msgid "Edit "
+msgstr "编辑："
+
+#: cc/arduino/ai
+msgid "Enter: send, Shift+Enter: new line"
+msgstr "Enter：发送，Shift+Enter：换行"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Error: {0}"
+msgstr "错误：{0}"
+
+#: cc/arduino/ai
+msgid "Failed: "
+msgstr "失败："
+
+#: cc/arduino/ai
+msgid "File: "
+msgstr "文件："
+
+#: cc/arduino/ai
+msgid "Hide the AI Assistant"
+msgstr "隐藏 AI 助手"
+
+#: cc/arduino/ai
+#, java-format
+msgid "History: {0}"
+msgstr "历史：{0}"
+
+#: cc/arduino/ai
+msgid "Keep a history of conversations"
+msgstr "保存历史对话"
+
+#: cc/arduino/ai
+msgid "Loading the model list..."
+msgstr "正在加载模型列表..."
+
+#: cc/arduino/ai
+msgid "Model:"
+msgstr "模型："
+
+#: cc/arduino/ai
+msgid "New Chat"
+msgstr "新建对话"
+
+#: cc/arduino/ai
+msgid "New Chat keeps the conversation, to be opened again from the ▼ beside New Chat"
+msgstr "点击“新建对话”会保留当前对话，之后可通过旁边的 ▼ 重新打开"
+
+#: cc/arduino/ai
+msgid "New file: "
+msgstr "新文件："
+
+#: cc/arduino/ai
+msgid "No AI model is selected. Choose one in Preferences &gt; AI."
+msgstr "尚未选择 AI 模型，请在“首选项 &gt; AI”中选择。"
+
+#: cc/arduino/ai
+msgid "No API key saved yet. Enter one, press Test Connection, then OK."
+msgstr "尚未保存 API 密钥。请输入密钥，点击“测试连接”，再点击“好”。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "No differences: {0} already has this code."
+msgstr "没有差异：{0} 的代码已与此相同。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "No model in the list matches \"{0}\"."
+msgstr "列表中没有与“{0}”匹配的模型。"
+
+#: cc/arduino/ai
+msgid "Only allow commands you understand. Commands run on this computer."
+msgstr "请只允许您了解的命令。命令会在这台电脑上运行。"
+
+#: cc/arduino/ai
+msgid "Open AI Settings..."
+msgstr "打开 AI 设置..."
+
+#: cc/arduino/ai
+msgid "Please enter an API key first."
+msgstr "请先输入 API 密钥。"
+
+#: cc/arduino/ai
+msgid "Please enter the Base URL of the AI server."
+msgstr "请输入 AI 服务器的 Base URL。"
+
+#: cc/arduino/ai
+msgid "Please help me fix the compile errors."
+msgstr "请帮我修复编译错误。"
+
+#: cc/arduino/ai
+msgid "Please move or delete the extra copies (or change the name in their SKILL.md), or remove one of the folders from the skill folder list."
+msgstr "请移走或删除多余的副本（或修改其 SKILL.md 中的名称），也可以从技能文件夹列表中删除其中一个文件夹。"
+
+#: cc/arduino/ai
+msgid "Please remove one of them from the list."
+msgstr "请从列表中删除其中一个。"
+
+#: cc/arduino/ai
+msgid "Press OK to save this API key."
+msgstr "点击“好”保存此 API 密钥。"
+
+#: cc/arduino/ai
+msgid "Press Test Connection to check this API key before saving it."
+msgstr "请先点击“测试连接”验证此 API 密钥，然后再保存。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Previous conversation: {0}"
+msgstr "之前的对话：{0}"
+
+#: cc/arduino/ai
+msgid "Provider:"
+msgstr "提供商："
+
+#: cc/arduino/ai
+msgid "Puts the error messages of the console below the editor (stderr) into the message box"
+msgstr "将编辑器下方控制台中的错误信息（stderr）放入消息输入框"
+
+#: cc/arduino/ai
+msgid "Read "
+msgstr "读取："
+
+#: cc/arduino/ai
+msgid "Red: lines of the tab that the code removes. Green: lines that the code adds."
+msgstr "红色：此代码从标签页中删除的行。绿色：此代码新增的行。"
+
+#: cc/arduino/ai
+msgid "Remove API Key"
+msgstr "删除 API 密钥"
+
+#: cc/arduino/ai
+msgid "Remove the saved API key now?\nThe AI Assistant cannot be used until an API key is saved again."
+msgstr "现在删除已保存的 API 密钥吗？\n重新保存 API 密钥之前，将无法使用 AI 助手。"
+
+#: cc/arduino/ai
+msgid "Removing the API key..."
+msgstr "正在删除 API 密钥..."
+
+#: cc/arduino/ai
+msgid "Replaces all the code of a tab with this code (Ctrl+Z undoes it)"
+msgstr "用此代码替换标签页中的全部代码（可按 Ctrl+Z 撤销）"
+
+#: cc/arduino/ai
+msgid "Retry"
+msgstr "重试"
+
+#: cc/arduino/ai
+msgid "Run: "
+msgstr "运行："
+
+#: cc/arduino/ai
+msgid "Saving the AI settings..."
+msgstr "正在保存 AI 设置..."
+
+#: cc/arduino/ai
+msgid "Search: "
+msgstr "搜索："
+
+#: cc/arduino/ai
+msgid "Select a skill folder"
+msgstr "选择技能文件夹"
+
+#: cc/arduino/ai
+msgid "Select the AI workspace"
+msgstr "选择 AI 工作目录"
+
+#: cc/arduino/ai
+msgid "Select..."
+msgstr "选择..."
+
+#: cc/arduino/ai
+msgid "Show"
+msgstr "显示"
+
+#: cc/arduino/ai
+msgid "Shows how this code differs from a tab of the sketch"
+msgstr "显示此代码与项目标签页之间的差异"
+
+#: cc/arduino/ai
+msgid "Skill folder problem"
+msgstr "技能文件夹问题"
+
+#: cc/arduino/ai
+msgid "Skill folders:"
+msgstr "技能文件夹："
+
+#: cc/arduino/ai
+msgid "Start a new conversation"
+msgstr "开始新的对话"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation clears the current conversation, and the AI will not remember it.\nContinue?"
+msgstr "开始新的对话会清空当前对话，AI 也不会记得其中的内容。\n是否继续？"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation deletes the conversation saved in this sketch, and the AI will not remember it.\nContinue?"
+msgstr "开始新的对话会删除保存在此项目中的对话，AI 也不会记得其中的内容。\n是否继续？"
+
+#: cc/arduino/ai
+msgid "Starting the AI..."
+msgstr "正在启动 AI..."
+
+#: cc/arduino/ai
+msgid "Stop"
+msgstr "停止"
+
+#: cc/arduino/ai
+msgid "Stopped."
+msgstr "已停止。"
+
+#: cc/arduino/ai
+msgid "Stopping..."
+msgstr "正在停止..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Switched to the model {0}."
+msgstr "已切换到模型 {0}。"
+
+#: cc/arduino/ai
+msgid "Switching the model..."
+msgstr "正在切换模型..."
+
+#: cc/arduino/ai
+msgid "Test Connection"
+msgstr "测试连接"
+
+#: cc/arduino/ai
+msgid "Testing... (this can take up to a minute)"
+msgstr "正在测试...（最长可能需要一分钟）"
+
+#: cc/arduino/ai
+msgid "The AI Assistant did not find an API key for the AI model. Please set it in Preferences &gt; AI."
+msgstr "AI 助手未检测到模型的 API 密钥，请在“首选项 &gt; AI”中设置。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."
+msgstr "AI 助手已设置为使用本地 AI 服务器 {0}，可在“首选项 &gt; AI”中更改。"
+
+#: cc/arduino/ai
+msgid "The AI can read (read-only):"
+msgstr "AI 可以读取（只读）："
+
+#: cc/arduino/ai
+msgid "The AI changed files that you also edited.\nLoad the AI's version? Your unsaved typing will be lost."
+msgstr "AI 修改了您也在编辑的文件。\n要加载 AI 的版本吗？您尚未保存的内容将会丢失。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in: {0}"
+msgstr "在以下位置找不到 AI 组件（Hermes Agent）：{0}"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in:<br>{0}"
+msgstr "在以下位置找不到 AI 组件（Hermes Agent）：<br>{0}"
+
+#: cc/arduino/ai
+msgid "The AI could not continue the previous conversation (it is not in this AI workspace), so the AI does not remember the conversation above. A new conversation was started."
+msgstr "AI 无法继续之前的对话（当前的 AI 工作目录中没有该对话），因此不记得上面的内容。已开始新的对话。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI process ended (code {0}). It starts again with the next message."
+msgstr "AI 进程已结束（代码 {0}），发送下一条消息时会重新启动。"
+
+#: cc/arduino/ai
+msgid "The AI request failed: "
+msgstr "AI 请求失败："
+
+#: cc/arduino/ai
+msgid "The AI settings changed since then, so the AI does not remember the conversation above. The next message starts a new conversation."
+msgstr "此后 AI 设置有更改，因此 AI 不记得上面的对话。下一条消息将开始新的对话。"
+
+#: cc/arduino/ai
+msgid "The AI stopped because it reached its limit."
+msgstr "AI 已达到上限，停止运行。"
+
+#: cc/arduino/ai
+msgid "The AI workspace cannot be used. Please choose another folder."
+msgstr "无法使用此 AI 工作目录，请选择其他文件夹。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The current conversation was kept as \"{0}\". It can be opened again from the ▼ beside New Chat."
+msgstr "刚才的对话已保存为“{0}”，可通过“新建对话”旁边的 ▼ 重新打开。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The first model of the server \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "已自动选择服务器的第一个模型“{0}”，您可以在“模型”栏中选择其他模型。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again."
+msgstr "本地 AI 服务器 {0} 没有响应，消息未发送。请启动服务器。AI 助手每 3 秒检测一次，连接成功后会通知您，届时请重新点击“发送”。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
+msgstr "模型“{0}”不在列表中。\n请从列表中选择模型，或先点击“测试连接”验证此名称。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "模型“{0}”可能不支持 AI 助手所需的工具调用（function calling）。请在“模型”栏中选择其他模型，然后重试。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically and may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "自动选择的模型“{0}”可能不支持 AI 助手所需的工具调用（function calling）。请在“模型”栏中选择其他模型，然后重试。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically. Choose another model in the Model box and try again."
+msgstr "模型“{0}”是自动选择的。请在“模型”栏中选择其他模型，然后重试。"
+
+#: cc/arduino/ai
+msgid "The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK."
+msgstr "新的 API 密钥尚未通过连接测试。\n请先点击“测试连接”；测试成功后点击“好”即可保存。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest flash model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "已自动选择最新的 flash 模型“{0}”，您可以在“模型”栏中选择其他模型。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "已自动选择最新的模型“{0}”，您可以在“模型”栏中选择其他模型。"
+
+#: cc/arduino/ai
+msgid "The previous conversation was kept. It can be opened again from the ▼ beside New Chat."
+msgstr "之前的对话已保存，可通过“新建对话”旁边的 ▼ 重新打开。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."
+msgstr "已保存的 API 密钥属于 {0}，不会发送到此服务器。仅当您的服务器需要时才输入 API 密钥（会替换已保存的密钥）。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0}. Enter a {1} API key (it replaces the saved one)."
+msgstr "已保存的 API 密钥属于 {0}。请输入 {1} 的 API 密钥（会替换已保存的密钥）。"
+
+#: cc/arduino/ai
+msgid "The server did not list any models."
+msgstr "服务器没有列出任何模型。"
+
+#: cc/arduino/ai
+msgid "The sketch folder changed, so a new conversation was started."
+msgstr "项目文件夹已变更，因此开始了新的对话。"
+
+#: cc/arduino/ai
+msgid "There are no compile error messages in the console below the editor."
+msgstr "编辑器下方的控制台中没有编译错误信息。"
+
+#: cc/arduino/ai
+msgid "These skills have the same name in more than one place. The AI cannot tell them apart, so it cannot use any copy of them:"
+msgstr "以下技能在多个位置重名。AI 无法区分，因此所有副本都无法使用："
+
+#: cc/arduino/ai
+msgid "Thinking..."
+msgstr "正在思考..."
+
+#: cc/arduino/ai
+msgid "This sketch is read-only (for example a built-in example), so the AI cannot change it.\nSave a copy of the sketch first?"
+msgstr "此项目为只读（例如内置示例），AI 无法修改。\n要先保存一份项目副本吗？"
+
+#: cc/arduino/ai
+msgid "Waiting for your confirmation..."
+msgstr "等待您的确认..."
+
+#: cc/arduino/ai
+msgid "Warning: this file is outside the current sketch folder."
+msgstr "警告：此文件位于当前项目文件夹之外。"
+
+#: cc/arduino/ai
+msgid "Where the AI keeps its API key, settings and conversations"
+msgstr "AI 存放 API 密钥、设置和对话的位置"
+
+#: cc/arduino/ai
+msgid "You"
+msgstr "您"
+
+#: cc/arduino/ai
+msgid "failed"
+msgstr "失败"
+
+#: cc/arduino/ai
+msgid "no answer"
+msgstr "没有响应"
+
+#: cc/arduino/ai
+#, java-format
+msgid "the endpoint answered \"{0}\""
+msgstr "服务器端点返回“{0}”"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (folder not found)"
+msgstr "{0}（找不到文件夹）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (took {1})"
+msgstr "{0}（用时 {1}）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} earlier messages are not shown."
+msgstr "还有 {0} 条更早的消息未显示。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} h {1} min {2} s"
+msgstr "{0} 小时 {1} 分 {2} 秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} min {1} s"
+msgstr "{0} 分 {1} 秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} s"
+msgstr "{0} 秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, in the server's order. Type to filter them."
+msgstr "您的 API 密钥在 {0} 可使用 {1} 个模型（按服务器顺序）。输入文字可进行筛选。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, newest first. Type to filter them."
+msgstr "您的 API 密钥在 {0} 可使用 {1} 个模型（从新到旧）。输入文字可进行筛选。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} of {2} models match \"{0}\". Choose one from the list."
+msgstr "{2} 个模型中有 {1} 个与“{0}”匹配，请从列表中选择。"
+
+#: Base.java
+msgid "Files in the sketch folder were added, removed, or modified.\nReload the sketch? Unsaved changes will be lost."
+msgstr "项目文件夹中的文件已被添加、删除或修改。\n要重新加载项目吗？未保存的更改将会丢失。"
+
+#: Base.java
+msgid "No programmers available for this board"
+msgstr "此开发板没有可用的编程器"
+
+#: Base.java
+msgid "Reload sketch?"
+msgstr "重新加载项目？"
+
+#: Compiler.java
+msgid "\nThe 'Keyboard' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n只有 Arduino Leonardo 支持 'Keyboard' 类。\n\n"
+
+#: Compiler.java
+msgid "\nThe 'Mouse' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n只有 Arduino Leonardo 支持 'Mouse' 类。\n\n"
+
+#: Compiler.java
+msgid "Not enough memory; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing your footprint."
+msgstr "内存不足；有关减少内存占用的方法，请参阅 https://support.arduino.cc/hc/en-us/articles/360013825179 。"
+
+#: Compiler.java
+msgid "Sketch too big; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing it."
+msgstr "项目过大；有关减小项目体积的方法，请参阅 https://support.arduino.cc/hc/en-us/articles/360013825179 。"
+
+#: ContributedLibraryTableCellJPanel.java
+msgid "More info"
+msgstr "更多信息"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "More Info"
+msgstr "更多信息"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "Online Help"
+msgstr "在线帮助"
+
+#: ContributionsIndexer.java
+#, java-format
+msgid "Malformed Additional Board Manager URL '{0}': {1}"
+msgstr "附加开发板管理器网址 '{0}' 格式错误：{1}"
+
+#: ContributionsSelfCheck.java
+msgid "Boards"
+msgstr "开发板"
+
+#: ContributionsSelfCheck.java
+msgid "Libraries"
+msgstr "库"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "Could not start discovery '{0}': {1}"
+msgstr "无法启动设备发现程序 '{0}'：{1}"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "No recipes defined for discovery '{0}'"
+msgstr "设备发现程序 '{0}' 未定义 recipe"
+
+#: Editor.java
+msgid "86Duino can only open its own sketches\nand other files ending in .ino or .pde"
+msgstr "86Duino 只能打开自己的项目，\n以及扩展名为 .ino 或 .pde 的文件"
+
+#: Editor.java
+msgid "About 86Duino"
+msgstr "关于 86Duino"
+
+#: Editor.java
+msgid "Arduino Bootloader"
+msgstr "Arduino 引导程序"
+
+#: Editor.java
+msgid "Done Reset."
+msgstr "重置完成。"
+
+#: Editor.java
+msgid "Hardware Reference"
+msgstr "硬件参考"
+
+#: Editor.java
+msgid "Language Reference"
+msgstr "语言参考"
+
+#: Editor.java
+msgid "Libraries Reference"
+msgstr "库参考"
+
+#: Editor.java
+#, java-format
+msgid "{0} - {1} | 86Duino {2}"
+msgstr "{0} - {1} | 86Duino {2}"
+
+#: Editor.java
+#, java-format
+msgid "{0} | 86Duino {1}"
+msgstr "{0} | 86Duino {1}"
+
+#: EditorToolbar.java
+msgid "86EVA Configurator"
+msgstr "86EVA Configurator"
+
+#: EditorToolbar.java
+msgid "86HMI Editor"
+msgstr "86HMI Editor"
+
+#: EditorToolbar.java
+msgid "86LDmicro"
+msgstr "86LDmicro"
+
+#: EditorToolbar.java
+msgid "ArduBlock"
+msgstr "ArduBlock"
+
+#: InstallerJDialog.java
+msgid "Search Filter"
+msgstr "搜索筛选"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Fail to verify the signature of {0} the cached files have been removed"
+msgstr "{0} 的签名验证失败，已删除缓存文件"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Library {0} is already installed in: {1}"
+msgstr "库 {0} 已安装在：{1}"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "The domain is not selected to verify the signature. library index: {0}"
+msgstr "该域名不在签名验证范围内。库索引：{0}"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Dependencies for library {0}:{1}"
+msgstr "库 {0}:{1} 的依赖项"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Install '{0}' only"
+msgstr "仅安装 '{0}'"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install all"
+msgstr "全部安装"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "The library {0} needs some other library<br />dependencies currently not installed:"
+msgstr "库 {0} 需要其他库，<br />以下依赖项目前尚未安装："
+
+#: MultiLibraryInstallDialog.java
+msgid "Would you like to install also all the missing dependencies?"
+msgstr "是否同时安装所有缺少的依赖项？"
+
+#: PdePreprocessor.java
+msgid "Missing the */ from the end of a /* comment */"
+msgstr "/* 注释 */ 的末尾缺少 */"
+
+#: Preferences.java
+msgid "Use accessibility features"
+msgstr "使用无障碍功能"
+
+#: Preferences.java
+msgid "Watch sketch folder and reload when files are added or removed"
+msgstr "监视项目文件夹，在添加或删除文件时重新加载"
+
+#: SketchController.java
+msgid "Build folder disappeared or could not be written"
+msgstr "构建文件夹已消失或无法写入"
+
+#: SketchController.java
+msgid "I don't know why this line is wrong."
+msgstr "无法确定这一行为什么有错。"
+
+#: SketchController.java
+#, java-format
+msgid "Problem moving {0} to the build folder"
+msgstr "将 {0} 移动到构建文件夹时出现问题"
+
+#: SketchController.java
+#, java-format
+msgid "Uncaught exception type: {0}"
+msgstr "未捕获的异常类型：{0}"
+
+#: Uploader.java
+msgid "Problem uploading to board.  See https://support.arduino.cc/hc/en-us/sections/360003198300 for suggestions."
+msgstr "上传到开发板时出现问题。请参阅 https://support.arduino.cc/hc/en-us/sections/360003198300 中的建议。"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM090"
+msgstr "上传资源文件到 QEC PPCM090"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM090"
+msgstr "从 QEC PPCM090 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM090"
+msgstr "重启 QEC PPCM090"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM104"
+msgstr "上传资源文件到 QEC PPCM104"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM104"
+msgstr "从 QEC PPCM104 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM104"
+msgstr "重启 QEC PPCM104"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM150"
+msgstr "上传资源文件到 QEC PPCM150"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM150"
+msgstr "从 QEC PPCM150 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM150"
+msgstr "重启 QEC PPCM150"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to HMI 043T"
+msgstr "上传资源文件到 HMI 043T"
+
+#: processing/app/Editor.java
+msgid "Download Resources from HMI 043T"
+msgstr "从 HMI 043T 下载资源文件"
+
+#: processing/app/Editor.java
+msgid "Reset the HMI 043T"
+msgstr "重启 HMI 043T"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM090 Firmware"
+msgstr "QEC PPCM090 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM104 Firmware"
+msgstr "QEC PPCM104 固件包"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM150 Firmware"
+msgstr "QEC PPCM150 固件包"
+
+#: processing/app/Editor.java
+msgid "HMI 043T Firmware"
+msgstr "HMI 043T 固件包"
+
+#: processing/app/Editor.java
+msgid "86Duino ZERO Firmware"
+msgstr "86Duino ZERO 固件包"
+
+#: processing/app/Editor.java
+msgid "86Duino ONE Firmware"
+msgstr "86Duino ONE 固件包"
+
+#: processing/app/Editor.java
+msgid "86Duino EduCake Firmware"
+msgstr "86Duino EduCake 固件包"
+
+#: cc/arduino/ai
+msgid "Waiting for the model..."
+msgstr "正在等待模型响应..."
+
+#: cc/arduino/ai
+msgid "Answering..."
+msgstr "正在回答..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} ({1})"
+msgstr "{0}（{1}）"

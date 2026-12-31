@@ -2817,3 +2817,1134 @@ msgstr "{0}：不明なパッケージ"
 #, java-format
 msgid "{0}Install this package{1} to use your {2} board"
 msgstr "{0}ボード{2}を使うにはパッケージ{1}をインストールしてください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "(inside {0})"
+msgstr "（{0} の中）"
+
+#: cc/arduino/ai
+msgid "(no changes)"
+msgstr "（変更なし）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... ({0} more lines not pasted)"
+msgstr "...（残り{0}行は貼り付けていません）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... {0} unchanged lines ..."
+msgstr "... 変更のない{0}行 ..."
+
+#: cc/arduino/ai
+msgid "A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK."
+msgstr "ローカルAIサーバー（llama.cppなど）にはAPIキーは不要です。欄を空のままにしてください。サーバーがAPIキーを必要とする場合は入力してください。「接続テスト」を押してから「OK」を押してください。"
+
+#: cc/arduino/ai
+msgid "A skill folder in the list is inside another one, so the AI finds its skills twice:"
+msgstr "一覧のスキルフォルダの1つが別のスキルフォルダの中にあるため、AIが同じスキルを二重に検出します："
+
+#: cc/arduino/ai
+#, java-format
+msgid "A skill folder path cannot contain the character {0}. Please rename the folder or choose another one."
+msgstr "スキルフォルダのパスに文字 {0} は使用できません。フォルダの名前を変更するか、別のフォルダを選択してください。"
+
+#: ChatView.java
+msgid "AI"
+msgstr "AI"
+
+#: AiChatPanel.java
+msgid "AI Assistant"
+msgstr "AIアシスタント"
+
+#: cc/arduino/ai
+msgid "AI needs your permission"
+msgstr "AIが許可を求めています"
+
+#: cc/arduino/ai
+msgid "AI settings changed. The next message starts a new conversation."
+msgstr "AIの設定が変更されました。次のメッセージから新しい会話が始まります。"
+
+#: cc/arduino/ai
+msgid "AI wants to change a file"
+msgstr "AIがファイルを変更しようとしています"
+
+#: cc/arduino/ai
+msgid "AI wants to run a command"
+msgstr "AIがコマンドを実行しようとしています"
+
+#: cc/arduino/ai
+msgid "AI workspace:"
+msgstr "AIの作業フォルダ："
+
+#: cc/arduino/ai
+msgid "API key:"
+msgstr "APIキー："
+
+#: cc/arduino/ai
+msgid "Add this folder anyway?"
+msgstr "それでもこのフォルダを追加しますか？"
+
+#: cc/arduino/ai
+msgid "Add..."
+msgstr "追加..."
+
+#: cc/arduino/ai
+msgid "Address of an OpenAI-compatible server, for example http://localhost:11434/v1"
+msgstr "OpenAI互換サーバーのアドレス（例：http://localhost:11434/v1）"
+
+#: cc/arduino/ai
+msgid "After Test Connection succeeds, the models this API key can use are listed here."
+msgstr "接続テストに成功すると、このAPIキーで使用できるモデルがここに表示されます。"
+
+#: cc/arduino/ai
+msgid "Allow"
+msgstr "許可"
+
+#: cc/arduino/ai
+msgid "Allow for this conversation"
+msgstr "この会話の間は許可"
+
+#: cc/arduino/ai
+msgid "Allow once"
+msgstr "今回のみ許可"
+
+#: cc/arduino/ai
+msgid "Allow the AI to run terminal commands (always asks first)"
+msgstr "AIにターミナルコマンドの実行を許可する（毎回事前に確認します）"
+
+#: cc/arduino/ai
+msgid "Allowed: "
+msgstr "許可しました："
+
+#: cc/arduino/ai
+msgid "Always allow"
+msgstr "常に許可"
+
+#: cc/arduino/ai
+msgid "Always deny"
+msgstr "常に拒否"
+
+#: cc/arduino/ai
+msgid "An API key is saved. Leave the field empty to keep it."
+msgstr "APIキーは保存されています。そのまま使用する場合は、欄を空のままにしてください。"
+
+#: cc/arduino/ai
+msgid "Apply"
+msgstr "適用"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Apply to {0}"
+msgstr "{0}に適用"
+
+#: cc/arduino/ai
+msgid "Ask a question..."
+msgstr "質問を入力してください..."
+
+#: cc/arduino/ai
+msgid "Ask before the AI changes a file (shows the changes first)"
+msgstr "AIがファイルを変更する前に確認する（変更内容を事前に表示します）"
+
+#: cc/arduino/ai
+msgid "Attach the compile error messages"
+msgstr "コンパイルエラーのメッセージを添付する"
+
+#: cc/arduino/ai
+msgid "Base URL:"
+msgstr "ベースURL："
+
+#: cc/arduino/ai
+msgid "Checking the AI server..."
+msgstr "AIサーバーを確認しています..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Checking the connection to {0}..."
+msgstr "{0}への接続を確認しています..."
+
+#: cc/arduino/ai
+msgid "Checking the local AI server..."
+msgstr "ローカルAIサーバーを確認しています..."
+
+#: cc/arduino/ai
+msgid "Choose another model below."
+msgstr "下の欄で別のモデルを選択してください。"
+
+#: cc/arduino/ai
+msgid "Choosing an AI model..."
+msgstr "AIモデルを選択しています..."
+
+#: cc/arduino/ai
+msgid "Code"
+msgstr "コード"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected ({0} s)"
+msgstr "接続しました（{0}秒）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected to the local AI server {0}."
+msgstr "ローカルAIサーバー {0} に接続しました。"
+
+#: cc/arduino/ai
+msgid "Conversation history"
+msgstr "会話履歴"
+
+#: cc/arduino/ai
+msgid "Copied"
+msgstr "コピーしました"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."
+msgstr "AIサーバー {0} に接続できないため、メッセージは送信されませんでした。ネットワーク接続とサーバーが動作していることを確認してから、もう一度「送信」を押してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs."
+msgstr "ローカルAIサーバー {0} に接続できません。サーバーを起動してください。AIアシスタントは3秒ごとにサーバーを探し、起動すると自動的に接続します。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
+msgstr "{0}に接続できないため（{1}）、メッセージは送信されませんでした。ネットワーク接続を確認してから、もう一度「送信」を押してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not delete {0}."
+msgstr "{0}を削除できませんでした。"
+
+#: cc/arduino/ai
+msgid "Could not find any models on the network."
+msgstr "ネットワーク上にモデルが見つかりませんでした。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list from the server: {0}\nYou can also type the model name in the Model box."
+msgstr "サーバーからモデル一覧を取得できませんでした：{0}\n「モデル」欄にモデル名を直接入力することもできます。"
+
+#: cc/arduino/ai
+msgid "Could not get the model list."
+msgstr "モデル一覧を取得できませんでした。"
+
+#: cc/arduino/ai
+msgid "Could not get the model list. Please check the network connection."
+msgstr "モデル一覧を取得できませんでした。ネットワーク接続を確認してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list: {0}"
+msgstr "モデル一覧を取得できませんでした：{0}"
+
+#: cc/arduino/ai
+msgid "Could not reload the sketch: "
+msgstr "スケッチを再読み込みできませんでした："
+
+#: cc/arduino/ai
+msgid "Could not remove the API key:"
+msgstr "APIキーを削除できませんでした："
+
+#: cc/arduino/ai
+msgid "Could not save the AI settings:"
+msgstr "AIの設定を保存できませんでした："
+
+#: cc/arduino/ai
+msgid "Could not save the sketch: "
+msgstr "スケッチを保存できませんでした："
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not switch to the model {0}: {1}"
+msgstr "モデル {0} に切り替えできませんでした：{1}"
+
+#: cc/arduino/ai
+msgid "Current conversation"
+msgstr "現在の会話"
+
+#: cc/arduino/ai
+msgid "Delete "
+msgstr "削除："
+
+#: cc/arduino/ai
+msgid "Delete Conversation"
+msgstr "会話を削除"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Delete the conversation \"{0}\"?\nIt cannot be undone."
+msgstr "会話「{0}」を削除しますか？\nこの操作は元に戻せません。"
+
+#: cc/arduino/ai
+msgid "Denied: "
+msgstr "拒否しました："
+
+#: cc/arduino/ai
+msgid "Deny"
+msgstr "拒否"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Details are in the log file: {0}"
+msgstr "詳細はログファイルを参照してください：{0}"
+
+#: cc/arduino/ai
+msgid "Diff"
+msgstr "差分"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Differences from {0}"
+msgstr "{0}との差分"
+
+#: cc/arduino/ai
+msgid "Edit "
+msgstr "編集："
+
+#: cc/arduino/ai
+msgid "Enter: send, Shift+Enter: new line"
+msgstr "Enter：送信、Shift+Enter：改行"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Error: {0}"
+msgstr "エラー：{0}"
+
+#: cc/arduino/ai
+msgid "Failed: "
+msgstr "失敗："
+
+#: cc/arduino/ai
+msgid "File: "
+msgstr "ファイル："
+
+#: cc/arduino/ai
+msgid "Hide the AI Assistant"
+msgstr "AIアシスタントを隠す"
+
+#: cc/arduino/ai
+#, java-format
+msgid "History: {0}"
+msgstr "履歴：{0}"
+
+#: cc/arduino/ai
+msgid "Keep a history of conversations"
+msgstr "会話の履歴を保存する"
+
+#: cc/arduino/ai
+msgid "Loading the model list..."
+msgstr "モデル一覧を読み込んでいます..."
+
+#: cc/arduino/ai
+msgid "Model:"
+msgstr "モデル："
+
+#: cc/arduino/ai
+msgid "New Chat"
+msgstr "新しいチャット"
+
+#: cc/arduino/ai
+msgid "New Chat keeps the conversation, to be opened again from the ▼ beside New Chat"
+msgstr "「新しいチャット」を押しても会話は保存され、横の ▼ から再び開くことができます"
+
+#: cc/arduino/ai
+msgid "New file: "
+msgstr "新規ファイル："
+
+#: cc/arduino/ai
+msgid "No AI model is selected. Choose one in Preferences &gt; AI."
+msgstr "AIモデルが選択されていません。「環境設定 &gt; AI」で選択してください。"
+
+#: cc/arduino/ai
+msgid "No API key saved yet. Enter one, press Test Connection, then OK."
+msgstr "APIキーがまだ保存されていません。入力して「接続テスト」を押してから「OK」を押してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "No differences: {0} already has this code."
+msgstr "差分はありません：{0}はすでにこのコードと同じです。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "No model in the list matches \"{0}\"."
+msgstr "一覧に「{0}」に一致するモデルはありません。"
+
+#: cc/arduino/ai
+msgid "Only allow commands you understand. Commands run on this computer."
+msgstr "内容を理解できるコマンドだけを許可してください。コマンドはこのコンピュータ上で実行されます。"
+
+#: cc/arduino/ai
+msgid "Open AI Settings..."
+msgstr "AIの設定を開く..."
+
+#: cc/arduino/ai
+msgid "Please enter an API key first."
+msgstr "先にAPIキーを入力してください。"
+
+#: cc/arduino/ai
+msgid "Please enter the Base URL of the AI server."
+msgstr "AIサーバーのベースURLを入力してください。"
+
+#: cc/arduino/ai
+msgid "Please help me fix the compile errors."
+msgstr "コンパイルエラーの修正を手伝ってください。"
+
+#: cc/arduino/ai
+msgid "Please move or delete the extra copies (or change the name in their SKILL.md), or remove one of the folders from the skill folder list."
+msgstr "余分なコピーを移動または削除するか（またはSKILL.md内の名前を変更するか）、スキルフォルダの一覧からいずれかのフォルダを削除してください。"
+
+#: cc/arduino/ai
+msgid "Please remove one of them from the list."
+msgstr "どちらか1つを一覧から削除してください。"
+
+#: cc/arduino/ai
+msgid "Press OK to save this API key."
+msgstr "「OK」を押すと、このAPIキーが保存されます。"
+
+#: cc/arduino/ai
+msgid "Press Test Connection to check this API key before saving it."
+msgstr "保存する前に「接続テスト」を押して、このAPIキーを確認してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Previous conversation: {0}"
+msgstr "以前の会話：{0}"
+
+#: cc/arduino/ai
+msgid "Provider:"
+msgstr "プロバイダ："
+
+#: cc/arduino/ai
+msgid "Puts the error messages of the console below the editor (stderr) into the message box"
+msgstr "エディタの下のコンソールに表示されたエラーメッセージ（stderr）をメッセージ欄に貼り付けます"
+
+#: cc/arduino/ai
+msgid "Read "
+msgstr "読み取り："
+
+#: cc/arduino/ai
+msgid "Red: lines of the tab that the code removes. Green: lines that the code adds."
+msgstr "赤：このコードによってタブから削除される行。緑：このコードによって追加される行。"
+
+#: cc/arduino/ai
+msgid "Remove API Key"
+msgstr "APIキーを削除"
+
+#: cc/arduino/ai
+msgid "Remove the saved API key now?\nThe AI Assistant cannot be used until an API key is saved again."
+msgstr "保存されているAPIキーを今すぐ削除しますか？\nもう一度APIキーを保存するまで、AIアシスタントは使用できません。"
+
+#: cc/arduino/ai
+msgid "Removing the API key..."
+msgstr "APIキーを削除しています..."
+
+#: cc/arduino/ai
+msgid "Replaces all the code of a tab with this code (Ctrl+Z undoes it)"
+msgstr "タブのコード全体をこのコードに置き換えます（Ctrl+Zで元に戻せます）"
+
+#: cc/arduino/ai
+msgid "Retry"
+msgstr "再試行"
+
+#: cc/arduino/ai
+msgid "Run: "
+msgstr "実行："
+
+#: cc/arduino/ai
+msgid "Saving the AI settings..."
+msgstr "AIの設定を保存しています..."
+
+#: cc/arduino/ai
+msgid "Search: "
+msgstr "検索："
+
+#: cc/arduino/ai
+msgid "Select a skill folder"
+msgstr "スキルフォルダを選択"
+
+#: cc/arduino/ai
+msgid "Select the AI workspace"
+msgstr "AIの作業フォルダを選択"
+
+#: cc/arduino/ai
+msgid "Select..."
+msgstr "選択..."
+
+#: cc/arduino/ai
+msgid "Show"
+msgstr "表示"
+
+#: cc/arduino/ai
+msgid "Shows how this code differs from a tab of the sketch"
+msgstr "このコードとスケッチのタブとの違いを表示します"
+
+#: cc/arduino/ai
+msgid "Skill folder problem"
+msgstr "スキルフォルダの問題"
+
+#: cc/arduino/ai
+msgid "Skill folders:"
+msgstr "スキルフォルダ："
+
+#: cc/arduino/ai
+msgid "Start a new conversation"
+msgstr "新しい会話を始める"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation clears the current conversation, and the AI will not remember it.\nContinue?"
+msgstr "新しい会話を始めると現在の会話は消去され、AIはその内容を覚えていません。\n続行しますか？"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation deletes the conversation saved in this sketch, and the AI will not remember it.\nContinue?"
+msgstr "新しい会話を始めると、このスケッチに保存されている会話は削除され、AIはその内容を覚えていません。\n続行しますか？"
+
+#: cc/arduino/ai
+msgid "Starting the AI..."
+msgstr "AIを起動しています..."
+
+#: cc/arduino/ai
+msgid "Stop"
+msgstr "停止"
+
+#: cc/arduino/ai
+msgid "Stopped."
+msgstr "停止しました。"
+
+#: cc/arduino/ai
+msgid "Stopping..."
+msgstr "停止しています..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Switched to the model {0}."
+msgstr "モデル {0} に切り替えました。"
+
+#: cc/arduino/ai
+msgid "Switching the model..."
+msgstr "モデルを切り替えています..."
+
+#: cc/arduino/ai
+msgid "Test Connection"
+msgstr "接続テスト"
+
+#: cc/arduino/ai
+msgid "Testing... (this can take up to a minute)"
+msgstr "テスト中...（最大1分ほどかかることがあります）"
+
+#: cc/arduino/ai
+msgid "The AI Assistant did not find an API key for the AI model. Please set it in Preferences &gt; AI."
+msgstr "AIモデルのAPIキーが見つかりませんでした。「環境設定 &gt; AI」で設定してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."
+msgstr "ローカルAIサーバー {0} を使用するようにAIアシスタントを設定しました。「環境設定 &gt; AI」で変更できます。"
+
+#: cc/arduino/ai
+msgid "The AI can read (read-only):"
+msgstr "AIが読み取れるフォルダ（読み取り専用）："
+
+#: cc/arduino/ai
+msgid "The AI changed files that you also edited.\nLoad the AI's version? Your unsaved typing will be lost."
+msgstr "あなたが編集中のファイルをAIも変更しました。\nAIが変更した内容を読み込みますか？保存していない入力内容は失われます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in: {0}"
+msgstr "AIコンポーネント（Hermes Agent）が見つかりませんでした：{0}"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in:<br>{0}"
+msgstr "AIコンポーネント（Hermes Agent）が見つかりませんでした：<br>{0}"
+
+#: cc/arduino/ai
+msgid "The AI could not continue the previous conversation (it is not in this AI workspace), so the AI does not remember the conversation above. A new conversation was started."
+msgstr "以前の会話を続けることができませんでした（現在のAIの作業フォルダに記録がありません）。そのため、AIは上の会話を覚えていません。新しい会話を開始しました。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI process ended (code {0}). It starts again with the next message."
+msgstr "AIのプロセスが終了しました（コード {0}）。次のメッセージを送信すると再起動します。"
+
+#: cc/arduino/ai
+msgid "The AI request failed: "
+msgstr "AIへのリクエストに失敗しました："
+
+#: cc/arduino/ai
+msgid "The AI settings changed since then, so the AI does not remember the conversation above. The next message starts a new conversation."
+msgstr "その後AIの設定が変更されたため、AIは上の会話を覚えていません。次のメッセージから新しい会話が始まります。"
+
+#: cc/arduino/ai
+msgid "The AI stopped because it reached its limit."
+msgstr "上限に達したため、AIは停止しました。"
+
+#: cc/arduino/ai
+msgid "The AI workspace cannot be used. Please choose another folder."
+msgstr "このAIの作業フォルダは使用できません。別のフォルダを選択してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The current conversation was kept as \"{0}\". It can be opened again from the ▼ beside New Chat."
+msgstr "それまでの会話を「{0}」として保存しました。「新しいチャット」の横の ▼ から再び開くことができます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The first model of the server \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "サーバーの最初のモデル「{0}」を自動的に選択しました。「モデル」欄で別のモデルを選択できます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again."
+msgstr "ローカルAIサーバー {0} が応答しないため、メッセージは送信されませんでした。サーバーを起動してください。AIアシスタントは3秒ごとにサーバーを探し、接続するとお知らせします。その後、もう一度「送信」を押してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
+msgstr "モデル「{0}」は一覧にありません。\n一覧からモデルを選択するか、先に「接続テスト」を押してこの名前を確認してください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "モデル「{0}」は、AIアシスタントに必要なツール呼び出し（function calling）に対応していない可能性があります。「モデル」欄で別のモデルを選択して、もう一度お試しください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically and may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "自動的に選択されたモデル「{0}」は、AIアシスタントに必要なツール呼び出し（function calling）に対応していない可能性があります。「モデル」欄で別のモデルを選択して、もう一度お試しください。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically. Choose another model in the Model box and try again."
+msgstr "モデル「{0}」は自動的に選択されたものです。「モデル」欄で別のモデルを選択して、もう一度お試しください。"
+
+#: cc/arduino/ai
+msgid "The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK."
+msgstr "新しいAPIキーはまだ接続テストに合格していません。\n先に「接続テスト」を押してください。テストに成功した後「OK」を押すと保存されます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest flash model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "最新のflashモデル「{0}」を自動的に選択しました。「モデル」欄で別のモデルを選択できます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "最新のモデル「{0}」を自動的に選択しました。「モデル」欄で別のモデルを選択できます。"
+
+#: cc/arduino/ai
+msgid "The previous conversation was kept. It can be opened again from the ▼ beside New Chat."
+msgstr "以前の会話を保存しました。「新しいチャット」の横の ▼ から再び開くことができます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."
+msgstr "保存されているAPIキーは{0}用のため、このサーバーには送信されません。サーバーがAPIキーを必要とする場合のみ入力してください（保存されているキーは置き換えられます）。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0}. Enter a {1} API key (it replaces the saved one)."
+msgstr "保存されているAPIキーは{0}用です。{1}のAPIキーを入力してください（保存されているキーは置き換えられます）。"
+
+#: cc/arduino/ai
+msgid "The server did not list any models."
+msgstr "サーバーからモデルの一覧が返されませんでした。"
+
+#: cc/arduino/ai
+msgid "The sketch folder changed, so a new conversation was started."
+msgstr "スケッチのフォルダが変わったため、新しい会話を開始しました。"
+
+#: cc/arduino/ai
+msgid "There are no compile error messages in the console below the editor."
+msgstr "エディタの下のコンソールにコンパイルエラーのメッセージはありません。"
+
+#: cc/arduino/ai
+msgid "These skills have the same name in more than one place. The AI cannot tell them apart, so it cannot use any copy of them:"
+msgstr "次のスキルは、同じ名前のものが複数の場所にあります。AIは区別できないため、どのコピーも使用できません："
+
+#: cc/arduino/ai
+msgid "Thinking..."
+msgstr "考えています..."
+
+#: cc/arduino/ai
+msgid "This sketch is read-only (for example a built-in example), so the AI cannot change it.\nSave a copy of the sketch first?"
+msgstr "このスケッチは読み取り専用のため（内蔵のスケッチ例など）、AIは変更できません。\n先にスケッチのコピーを保存しますか？"
+
+#: cc/arduino/ai
+msgid "Waiting for your confirmation..."
+msgstr "確認を待っています..."
+
+#: cc/arduino/ai
+msgid "Warning: this file is outside the current sketch folder."
+msgstr "警告：このファイルは現在のスケッチのフォルダの外にあります。"
+
+#: cc/arduino/ai
+msgid "Where the AI keeps its API key, settings and conversations"
+msgstr "AIがAPIキー、設定、会話を保存する場所"
+
+#: cc/arduino/ai
+msgid "You"
+msgstr "あなた"
+
+#: cc/arduino/ai
+msgid "failed"
+msgstr "失敗しました"
+
+#: cc/arduino/ai
+msgid "no answer"
+msgstr "応答がありません"
+
+#: cc/arduino/ai
+#, java-format
+msgid "the endpoint answered \"{0}\""
+msgstr "エンドポイントの応答「{0}」"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (folder not found)"
+msgstr "{0}（フォルダが見つかりません）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (took {1})"
+msgstr "{0}（所要時間 {1}）"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} earlier messages are not shown."
+msgstr "以前のメッセージ{0}件は表示されていません。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} h {1} min {2} s"
+msgstr "{0}時間{1}分{2}秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} min {1} s"
+msgstr "{0}分{1}秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} s"
+msgstr "{0}秒"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, in the server's order. Type to filter them."
+msgstr "{0}でこのAPIキーが使用できるモデルは{1}個です（サーバーの順）。文字を入力すると絞り込めます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, newest first. Type to filter them."
+msgstr "{0}でこのAPIキーが使用できるモデルは{1}個です（新しい順）。文字を入力すると絞り込めます。"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} of {2} models match \"{0}\". Choose one from the list."
+msgstr "{2}個のモデルのうち{1}個が「{0}」に一致します。一覧から選択してください。"
+
+#: Base.java
+msgid "Files in the sketch folder were added, removed, or modified.\nReload the sketch? Unsaved changes will be lost."
+msgstr "スケッチのフォルダ内のファイルが追加、削除、または変更されました。\nスケッチを再読み込みしますか？保存していない変更は失われます。"
+
+#: Base.java
+msgid "No programmers available for this board"
+msgstr "このボードで使用できる書込装置はありません"
+
+#: Base.java
+msgid "Reload sketch?"
+msgstr "スケッチを再読み込みしますか？"
+
+#: Compiler.java
+msgid "\nThe 'Keyboard' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n「Keyboard」クラスは、Arduino Leonardoでのみサポートされています。\n\n"
+
+#: Compiler.java
+msgid "\nThe 'Mouse' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n「Mouse」クラスは、Arduino Leonardoでのみサポートされています。\n\n"
+
+#: Compiler.java
+msgid "Not enough memory; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing your footprint."
+msgstr "メモリが足りません。メモリの使用量を減らす方法については、https://support.arduino.cc/hc/en-us/articles/360013825179 をご覧ください。"
+
+#: Compiler.java
+msgid "Sketch too big; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing it."
+msgstr "スケッチが大きすぎます。小さくする方法については、https://support.arduino.cc/hc/en-us/articles/360013825179 をご覧ください。"
+
+#: ContributedLibraryTableCellJPanel.java
+msgid "More info"
+msgstr "詳細情報"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "More Info"
+msgstr "詳細情報"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "Online Help"
+msgstr "オンラインヘルプ"
+
+#: ContributionsIndexer.java
+#, java-format
+msgid "Malformed Additional Board Manager URL '{0}': {1}"
+msgstr "追加のボードマネージャのURL「{0}」の形式が正しくありません：{1}"
+
+#: ContributionsSelfCheck.java
+msgid "Boards"
+msgstr "ボード"
+
+#: ContributionsSelfCheck.java
+msgid "Libraries"
+msgstr "ライブラリ"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "Could not start discovery '{0}': {1}"
+msgstr "検出処理「{0}」を開始できませんでした：{1}"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "No recipes defined for discovery '{0}'"
+msgstr "検出処理「{0}」のレシピが定義されていません"
+
+#: Editor.java
+msgid "86Duino can only open its own sketches\nand other files ending in .ino or .pde"
+msgstr "86Duinoで開くことができるのは、86Duinoのスケッチと、\n拡張子が.inoまたは.pdeのファイルだけです"
+
+#: Editor.java
+msgid "About 86Duino"
+msgstr "86Duinoについて..."
+
+#: Editor.java
+msgid "Appearance..."
+msgstr "外観"
+
+#: Editor.java
+msgid "Arduino Bootloader"
+msgstr "Arduinoブートローダ"
+
+#: Editor.java
+msgid "Done Reset."
+msgstr "リセットが完了しました。"
+
+#: Editor.java
+msgid "Hardware Reference"
+msgstr "ハードウェアリファレンス"
+
+#: Editor.java
+msgid "Language Reference"
+msgstr "言語リファレンス"
+
+#: Editor.java
+msgid "Launch Bootloader Menu"
+msgstr "Launch Bootloader Menu"
+
+#: Editor.java
+msgid "Libraries Reference"
+msgstr "ライブラリリファレンス"
+
+#: Editor.java
+msgid "Reset Settings"
+msgstr "設定をリセット"
+
+#: Editor.java
+msgid "Save Current Settings"
+msgstr "現在の設定を保存"
+
+#: Editor.java
+msgid "Visit 86duino.com"
+msgstr "86duino.comウェブサイトを開く"
+
+#: Editor.java
+msgid "Visit qec.tw"
+msgstr "qec.twウェブサイトを開く"
+
+#: Editor.java
+#, java-format
+msgid "{0} - {1} | 86Duino {2}"
+msgstr "{0} - {1} | 86Duino {2}"
+
+#: Editor.java
+#, java-format
+msgid "{0} | 86Duino {1}"
+msgstr "{0} | 86Duino {1}"
+
+#: EditorToolbar.java
+msgid "86EVA Configurator"
+msgstr "86EVA Configurator"
+
+#: EditorToolbar.java
+msgid "86HMI Editor"
+msgstr "86HMI Editor"
+
+#: EditorToolbar.java
+msgid "86LDmicro"
+msgstr "86LDmicro"
+
+#: EditorToolbar.java
+msgid "ArduBlock"
+msgstr "ArduBlock"
+
+#: InstallerJDialog.java
+msgid "Search Filter"
+msgstr "検索フィルタ"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Fail to verify the signature of {0} the cached files have been removed"
+msgstr "{0}の署名を照合できなかったため、キャッシュされたファイルを削除しました"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Library {0} is already installed in: {1}"
+msgstr "ライブラリ{0}は次の場所にインストール済です：{1}"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "The domain is not selected to verify the signature. library index: {0}"
+msgstr "このドメインは署名の照合対象に選択されていません。ライブラリのインデックス：{0}"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Dependencies for library {0}:{1}"
+msgstr "ライブラリ{0}:{1}の依存関係"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Install '{0}' only"
+msgstr "「{0}」のみインストール"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install all"
+msgstr "全てインストール"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "The library {0} needs some other library<br />dependencies currently not installed:"
+msgstr "ライブラリ{0}には、現在インストールされていない<br />次のライブラリが必要です："
+
+#: MultiLibraryInstallDialog.java
+msgid "Would you like to install also all the missing dependencies?"
+msgstr "不足しているライブラリも全てインストールしますか？"
+
+#: PdePreprocessor.java
+msgid "Missing the */ from the end of a /* comment */"
+msgstr "/* コメント */ の終わりの */ がありません"
+
+#: Preferences.java
+msgid "Use accessibility features"
+msgstr "アクセシビリティ機能を使用する"
+
+#: Preferences.java
+msgid "Watch sketch folder and reload when files are added or removed"
+msgstr "スケッチのフォルダを監視し、ファイルが追加または削除されたら再読み込みする"
+
+#: SketchController.java
+msgid "Build folder disappeared or could not be written"
+msgstr "ビルド用のフォルダがなくなったか、書き込みできませんでした"
+
+#: SketchController.java
+msgid "I don't know why this line is wrong."
+msgstr "この行が間違っている理由はわかりません。"
+
+#: SketchController.java
+#, java-format
+msgid "Problem moving {0} to the build folder"
+msgstr "{0}をビルド用のフォルダに移動する際に問題が発生しました"
+
+#: SketchController.java
+#, java-format
+msgid "Uncaught exception type: {0}"
+msgstr "処理されなかった例外の種類：{0}"
+
+#: Uploader.java
+msgid "Problem uploading to board.  See https://support.arduino.cc/hc/en-us/sections/360003198300 for suggestions."
+msgstr "マイコンボードに書き込もうとしましたが、エラーが発生しました。対処方法については、https://support.arduino.cc/hc/en-us/sections/360003198300 をご覧ください。"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M01"
+msgstr "QEC M01にリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M01"
+msgstr "QEC M01からリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M01"
+msgstr "QEC M01をリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M02"
+msgstr "QEC M02にリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M02"
+msgstr "QEC M02からリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M02"
+msgstr "QEC M02をリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M043T"
+msgstr "QEC M043Tにリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M043T"
+msgstr "QEC M043Tからリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M043T"
+msgstr "QEC M043Tをリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M070T"
+msgstr "QEC M070Tにリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M070T"
+msgstr "QEC M070Tからリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M070T"
+msgstr "QEC M070Tをリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M090T"
+msgstr "QEC M090Tにリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M090T"
+msgstr "QEC M090Tからリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M090T"
+msgstr "QEC M090Tをリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M150T"
+msgstr "QEC M150Tにリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M150T"
+msgstr "QEC M150Tからリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M150T"
+msgstr "QEC M150Tをリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM090"
+msgstr "QEC PPCM090にリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM090"
+msgstr "QEC PPCM090からリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM090"
+msgstr "QEC PPCM090をリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM104"
+msgstr "QEC PPCM104にリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM104"
+msgstr "QEC PPCM104からリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM104"
+msgstr "QEC PPCM104をリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM150"
+msgstr "QEC PPCM150にリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM150"
+msgstr "QEC PPCM150からリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM150"
+msgstr "QEC PPCM150をリセット"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to HMI 043T"
+msgstr "HMI 043Tにリソースを書き込む"
+
+#: processing/app/Editor.java
+msgid "Download Resources from HMI 043T"
+msgstr "HMI 043Tからリソースをダウンロード"
+
+#: processing/app/Editor.java
+msgid "Reset the HMI 043T"
+msgstr "HMI 043Tをリセット"
+
+#: processing/app/Editor.java
+msgid "QEC M01 Firmware"
+msgstr "QEC M01 ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC M02 Firmware"
+msgstr "QEC M02 ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC M043T Firmware"
+msgstr "QEC M043T ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC M070T Firmware"
+msgstr "QEC M070T ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC M090T Firmware"
+msgstr "QEC M090T ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC M150T Firmware"
+msgstr "QEC M150T ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM090 Firmware"
+msgstr "QEC PPCM090 ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM104 Firmware"
+msgstr "QEC PPCM104 ファームウェア"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM150 Firmware"
+msgstr "QEC PPCM150 ファームウェア"
+
+#: processing/app/Editor.java
+msgid "HMI 043T Firmware"
+msgstr "HMI 043T ファームウェア"
+
+#: processing/app/Editor.java
+msgid "86Duino ZERO Firmware"
+msgstr "86Duino ZERO ファームウェア"
+
+#: processing/app/Editor.java
+msgid "86Duino ONE Firmware"
+msgstr "86Duino ONE ファームウェア"
+
+#: processing/app/Editor.java
+msgid "86Duino EduCake Firmware"
+msgstr "86Duino EduCake ファームウェア"
+
+#: cc/arduino/ai
+msgid "Waiting for the model..."
+msgstr "モデルの応答を待っています..."
+
+#: cc/arduino/ai
+msgid "Answering..."
+msgstr "回答しています..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} ({1})"
+msgstr "{0}（{1}）"

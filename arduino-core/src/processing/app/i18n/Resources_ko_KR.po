@@ -131,7 +131,7 @@ msgstr "아두이노 정보"
 
 #: ../../../../../app/src/cc/arduino/i18n/Languages.java:41
 msgid "Acoli"
-msgstr "Acoli"
+msgstr "아촐리어"
 
 #: ../../../../../app/src/processing/app/Base.java:1177
 msgid "Add .ZIP Library..."
@@ -165,7 +165,7 @@ msgstr "알바니아어"
 #: ../../../../../app/src/cc/arduino/contributions/packages/ui/DropdownAllCoresItem.java:43
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:187
 msgid "All"
-msgstr "All"
+msgstr "모두"
 
 #: tools/FixEncoding.java:77
 msgid ""
@@ -221,7 +221,7 @@ msgstr "스케치 보관 취소"
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:67
 #, java-format
 msgid "Archiving built core (caching) in: {0}"
-msgstr "Archiving built core (caching) in: {0}"
+msgstr "빌드된 코어를 다음 위치에 보관(캐싱)하는 중: {0}"
 
 #: tools/Archiver.java:75
 msgid ""
@@ -401,7 +401,7 @@ msgstr "보스니아어"
 
 #: SerialMonitor.java:112
 msgid "Both NL & CR"
-msgstr "Both NL & CR"
+msgstr "NL과 CR 모두"
 
 #: Preferences.java:81
 msgid "Browse"
@@ -440,7 +440,7 @@ msgstr "CRC가 일치하지 않습니다. 파일이 손상되었습니다. 일�
 #: ../../../processing/app/Base.java:379
 #, java-format
 msgid "Can only pass one of: {0}"
-msgstr "Can only pass one of: {0}"
+msgstr "다음 중 하나만 지정할 수 있습니다: {0}"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:254
 msgid "Can't enable external editor"
@@ -518,7 +518,7 @@ msgstr "스케치를 컴파일 중…"
 
 #: ../../../../../arduino-core/src/processing/app/I18n.java:27
 msgid "Contributed"
-msgstr "Contributed"
+msgstr "기여됨"
 
 #: Editor.java:1157 Editor.java:2707
 msgid "Copy"
@@ -1140,11 +1140,11 @@ msgstr "전역 변수는 {0} 바이트의 동적 메모리를 사용."
 
 #: ../../../../../app/src/cc/arduino/view/GoToLineNumber.java:66
 msgid "Go to line"
-msgstr "Go to line"
+msgstr "줄로 이동"
 
 #: ../../../../../app/src/processing/app/Editor.java:1460
 msgid "Go to line..."
-msgstr "Go to line..."
+msgstr "줄로 이동..."
 
 #: Preferences.java:98
 msgid "Greek"
@@ -1174,7 +1174,7 @@ msgstr "스케치를 다른 이름으로 바꾸기 전에 \n저장하는 것은 
 
 #: Sketch.java:882
 msgid "How very Borges of you"
-msgstr "How very Borges of you"
+msgstr "불가능한 작업입니다"
 
 #: Preferences.java:100
 msgid "Hungarian"
@@ -1270,7 +1270,7 @@ msgstr "설치..."
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:256
 msgid "Interface scale:"
-msgstr "Interface scale:"
+msgstr "인터페이스 배율:"
 
 #: ../../../processing/app/Base.java:1204
 #, java-format
@@ -1303,7 +1303,7 @@ msgstr "일본어"
 
 #: ../../../../../app/src/cc/arduino/i18n/Languages.java:81
 msgid "Kazakh"
-msgstr "Kazakh"
+msgstr "카자흐어"
 
 #: Preferences.java:104
 msgid "Korean"
@@ -1332,7 +1332,7 @@ msgstr "라이브러리가 이미 설치됐습니다: {0}:{1}"
 
 #: ../../../../../app/src/cc/arduino/view/GoToLineNumber.java:70
 msgid "Line number:"
-msgstr "Line number:"
+msgstr "줄 번호:"
 
 #: Preferences.java:106
 msgid "Lithuaninan"
@@ -1378,7 +1378,7 @@ msgstr "지원하지 않는 모드"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:186
 msgid "More"
-msgstr "More"
+msgstr "더 많이"
 
 #: Preferences.java:449
 msgid "More preferences can be edited directly in the file"
@@ -1514,7 +1514,7 @@ msgstr "폴더 {0}에 유효한 하드웨어 정의가 발견되지 않음."
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:184
 msgid "None"
-msgstr "None"
+msgstr "없음"
 
 #: ../../../processing/app/Preferences.java:108
 msgid "Norwegian Bokmål"
@@ -1561,7 +1561,7 @@ msgstr "열기…"
 
 #: ../../../../../arduino-core/src/processing/app/I18n.java:37
 msgid "Other"
-msgstr "Other"
+msgstr "기타"
 
 #: Editor.java:563
 msgid "Page Setup"
@@ -1727,7 +1727,7 @@ msgstr "종료"
 
 #: ../../../../../app/src/processing/app/Base.java:1233
 msgid "RETIRED"
-msgstr "RETIRED"
+msgstr "지원 종료"
 
 #: ../../../../../arduino-core/src/processing/app/I18n.java:26
 msgid "Recommended"
@@ -1782,7 +1782,7 @@ msgstr "다음 내용으로 바꾸기:"
 
 #: ../../../../../arduino-core/src/processing/app/I18n.java:28
 msgid "Retired"
-msgstr "Retired"
+msgstr "지원 종료"
 
 #: ../../../../../app/src/processing/app/Editor.java:1973
 msgid "Retry the upload with another serial port?"
@@ -2072,11 +2072,11 @@ msgstr "타밀어"
 
 #: ../../../../../app/src/cc/arduino/i18n/Languages.java:102
 msgid "Telugu"
-msgstr "Telugu"
+msgstr "텔루구어"
 
 #: ../../../../../app/src/cc/arduino/i18n/Languages.java:100
 msgid "Thai"
-msgstr "Thai"
+msgstr "태국어"
 
 #: debug/Compiler.java:414
 msgid "The 'BYTE' keyword is no longer supported."
@@ -2752,7 +2752,7 @@ msgstr "{0} 는 폴더이어야 합니다"
 #: ../../../../../app/src/processing/app/EditorLineStatus.java:109
 #, java-format
 msgid "{0} on {1}"
-msgstr "{0} on {1}"
+msgstr "{1}의 {0}"
 
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:78
 #, java-format
@@ -2815,3 +2815,1134 @@ msgstr "{0}: 알 수 없는 패키지"
 #, java-format
 msgid "{0}Install this package{1} to use your {2} board"
 msgstr "{0} {2} 보드를 사용하려면 패키지 {1}을 설치하십시오."
+
+#: Editor.java
+msgid "Appearance..."
+msgstr "모양"
+
+#: Editor.java
+msgid "Reset Settings"
+msgstr "설정 초기화"
+
+#: Editor.java
+msgid "Save Current Settings"
+msgstr "현재 설정 저장"
+
+#: cc/arduino/ai
+#, java-format
+msgid "(inside {0})"
+msgstr "({0} 안에 있음)"
+
+#: cc/arduino/ai
+msgid "(no changes)"
+msgstr "(변경 없음)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... ({0} more lines not pasted)"
+msgstr "... (나머지 {0}줄은 붙여넣지 않음)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "... {0} unchanged lines ..."
+msgstr "... 변경되지 않은 {0}줄 ..."
+
+#: cc/arduino/ai
+msgid "A local AI server (e.g. llama.cpp) needs no API key: leave the field empty. If your server needs one, enter it. Press Test Connection, then OK."
+msgstr "로컬 AI 서버(예: llama.cpp)는 API 키가 필요 없습니다. 입력란을 비워 두세요. 서버에 API 키가 필요한 경우에는 입력하세요. \"연결 테스트\"를 누른 다음 \"확인\"을 누르세요."
+
+#: cc/arduino/ai
+msgid "A skill folder in the list is inside another one, so the AI finds its skills twice:"
+msgstr "목록의 스킬 폴더 하나가 다른 스킬 폴더 안에 있어 AI가 같은 스킬을 두 번 찾게 됩니다:"
+
+#: cc/arduino/ai
+#, java-format
+msgid "A skill folder path cannot contain the character {0}. Please rename the folder or choose another one."
+msgstr "스킬 폴더 경로에는 문자 {0} 을(를) 사용할 수 없습니다. 폴더 이름을 바꾸거나 다른 폴더를 선택하세요."
+
+#: ChatView.java
+msgid "AI"
+msgstr "AI"
+
+#: AiChatPanel.java
+msgid "AI Assistant"
+msgstr "AI 어시스턴트"
+
+#: cc/arduino/ai
+msgid "AI needs your permission"
+msgstr "AI가 권한을 요청합니다"
+
+#: cc/arduino/ai
+msgid "AI settings changed. The next message starts a new conversation."
+msgstr "AI 설정이 변경되었습니다. 다음 메시지부터 새 대화가 시작됩니다."
+
+#: cc/arduino/ai
+msgid "AI wants to change a file"
+msgstr "AI가 파일을 변경하려고 합니다"
+
+#: cc/arduino/ai
+msgid "AI wants to run a command"
+msgstr "AI가 명령을 실행하려고 합니다"
+
+#: cc/arduino/ai
+msgid "AI workspace:"
+msgstr "AI 작업 폴더:"
+
+#: cc/arduino/ai
+msgid "API key:"
+msgstr "API 키:"
+
+#: cc/arduino/ai
+msgid "Add this folder anyway?"
+msgstr "그래도 이 폴더를 추가하시겠습니까?"
+
+#: cc/arduino/ai
+msgid "Add..."
+msgstr "추가..."
+
+#: cc/arduino/ai
+msgid "Address of an OpenAI-compatible server, for example http://localhost:11434/v1"
+msgstr "OpenAI 호환 서버의 주소 (예: http://localhost:11434/v1)"
+
+#: cc/arduino/ai
+msgid "After Test Connection succeeds, the models this API key can use are listed here."
+msgstr "연결 테스트에 성공하면 이 API 키로 사용할 수 있는 모델이 여기에 표시됩니다."
+
+#: cc/arduino/ai
+msgid "Allow"
+msgstr "허용"
+
+#: cc/arduino/ai
+msgid "Allow for this conversation"
+msgstr "이 대화 동안 허용"
+
+#: cc/arduino/ai
+msgid "Allow once"
+msgstr "한 번만 허용"
+
+#: cc/arduino/ai
+msgid "Allow the AI to run terminal commands (always asks first)"
+msgstr "AI가 터미널 명령을 실행하도록 허용 (항상 먼저 확인합니다)"
+
+#: cc/arduino/ai
+msgid "Allowed: "
+msgstr "허용함: "
+
+#: cc/arduino/ai
+msgid "Always allow"
+msgstr "항상 허용"
+
+#: cc/arduino/ai
+msgid "Always deny"
+msgstr "항상 거부"
+
+#: cc/arduino/ai
+msgid "An API key is saved. Leave the field empty to keep it."
+msgstr "API 키가 저장되어 있습니다. 그대로 사용하려면 입력란을 비워 두세요."
+
+#: cc/arduino/ai
+msgid "Apply"
+msgstr "적용"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Apply to {0}"
+msgstr "{0}에 적용"
+
+#: cc/arduino/ai
+msgid "Ask a question..."
+msgstr "질문을 입력하세요..."
+
+#: cc/arduino/ai
+msgid "Ask before the AI changes a file (shows the changes first)"
+msgstr "AI가 파일을 변경하기 전에 확인 (변경 내용을 먼저 표시합니다)"
+
+#: cc/arduino/ai
+msgid "Attach the compile error messages"
+msgstr "컴파일 오류 메시지 첨부"
+
+#: cc/arduino/ai
+msgid "Base URL:"
+msgstr "기본 URL:"
+
+#: cc/arduino/ai
+msgid "Checking the AI server..."
+msgstr "AI 서버를 확인하는 중..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Checking the connection to {0}..."
+msgstr "{0} 연결을 확인하는 중..."
+
+#: cc/arduino/ai
+msgid "Checking the local AI server..."
+msgstr "로컬 AI 서버를 확인하는 중..."
+
+#: cc/arduino/ai
+msgid "Choose another model below."
+msgstr "아래에서 다른 모델을 선택하세요."
+
+#: cc/arduino/ai
+msgid "Choosing an AI model..."
+msgstr "AI 모델을 선택하는 중..."
+
+#: cc/arduino/ai
+msgid "Code"
+msgstr "코드"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected ({0} s)"
+msgstr "연결됨 ({0}초)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Connected to the local AI server {0}."
+msgstr "로컬 AI 서버 {0} 에 연결되었습니다."
+
+#: cc/arduino/ai
+msgid "Conversation history"
+msgstr "대화 기록"
+
+#: cc/arduino/ai
+msgid "Copied"
+msgstr "복사됨"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the AI server {0}, so the message was not sent. Please check the network connection and that the server is running, then press Send again."
+msgstr "AI 서버 {0} 에 연결할 수 없어 메시지를 보내지 못했습니다. 네트워크 연결과 서버가 실행 중인지 확인한 다음 \"전송\"을 다시 누르세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to the local AI server {0}. Please start the server. The AI Assistant looks for it every 3 seconds and connects automatically once it runs."
+msgstr "로컬 AI 서버 {0} 에 연결할 수 없습니다. 서버를 시작하세요. AI 어시스턴트가 3초마다 서버를 찾으며, 서버가 실행되면 자동으로 연결합니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not connect to {0} ({1}), so the message was not sent. Please check the network connection, then press Send again."
+msgstr "{0}에 연결할 수 없어({1}) 메시지를 보내지 못했습니다. 네트워크 연결을 확인한 다음 \"전송\"을 다시 누르세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not delete {0}."
+msgstr "{0}을(를) 삭제할 수 없습니다."
+
+#: cc/arduino/ai
+msgid "Could not find any models on the network."
+msgstr "네트워크에서 모델을 찾을 수 없습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list from the server: {0}\nYou can also type the model name in the Model box."
+msgstr "서버에서 모델 목록을 가져올 수 없습니다: {0}\n\"모델\" 입력란에 모델 이름을 직접 입력할 수도 있습니다."
+
+#: cc/arduino/ai
+msgid "Could not get the model list."
+msgstr "모델 목록을 가져올 수 없습니다."
+
+#: cc/arduino/ai
+msgid "Could not get the model list. Please check the network connection."
+msgstr "모델 목록을 가져올 수 없습니다. 네트워크 연결을 확인하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not get the model list: {0}"
+msgstr "모델 목록을 가져올 수 없습니다: {0}"
+
+#: cc/arduino/ai
+msgid "Could not reload the sketch: "
+msgstr "스케치를 다시 불러올 수 없습니다: "
+
+#: cc/arduino/ai
+msgid "Could not remove the API key:"
+msgstr "API 키를 제거할 수 없습니다:"
+
+#: cc/arduino/ai
+msgid "Could not save the AI settings:"
+msgstr "AI 설정을 저장할 수 없습니다:"
+
+#: cc/arduino/ai
+msgid "Could not save the sketch: "
+msgstr "스케치를 저장할 수 없습니다: "
+
+#: cc/arduino/ai
+#, java-format
+msgid "Could not switch to the model {0}: {1}"
+msgstr "모델 {0}(으)로 전환할 수 없습니다: {1}"
+
+#: cc/arduino/ai
+msgid "Current conversation"
+msgstr "현재 대화"
+
+#: cc/arduino/ai
+msgid "Delete "
+msgstr "삭제: "
+
+#: cc/arduino/ai
+msgid "Delete Conversation"
+msgstr "대화 삭제"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Delete the conversation \"{0}\"?\nIt cannot be undone."
+msgstr "대화 \"{0}\"을(를) 삭제하시겠습니까?\n삭제한 후에는 되돌릴 수 없습니다."
+
+#: cc/arduino/ai
+msgid "Denied: "
+msgstr "거부함: "
+
+#: cc/arduino/ai
+msgid "Deny"
+msgstr "거부"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Details are in the log file: {0}"
+msgstr "자세한 내용은 로그 파일을 참고하세요: {0}"
+
+#: cc/arduino/ai
+msgid "Diff"
+msgstr "비교"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Differences from {0}"
+msgstr "{0}와(과)의 차이점"
+
+#: cc/arduino/ai
+msgid "Edit "
+msgstr "편집: "
+
+#: cc/arduino/ai
+msgid "Enter: send, Shift+Enter: new line"
+msgstr "Enter: 전송, Shift+Enter: 줄 바꿈"
+
+#: cc/arduino/ai
+#, java-format
+msgid "Error: {0}"
+msgstr "오류: {0}"
+
+#: cc/arduino/ai
+msgid "Failed: "
+msgstr "실패: "
+
+#: cc/arduino/ai
+msgid "File: "
+msgstr "파일: "
+
+#: cc/arduino/ai
+msgid "Hide the AI Assistant"
+msgstr "AI 어시스턴트 숨기기"
+
+#: cc/arduino/ai
+#, java-format
+msgid "History: {0}"
+msgstr "기록: {0}"
+
+#: cc/arduino/ai
+msgid "Keep a history of conversations"
+msgstr "대화 기록 저장"
+
+#: cc/arduino/ai
+msgid "Loading the model list..."
+msgstr "모델 목록을 불러오는 중..."
+
+#: cc/arduino/ai
+msgid "Model:"
+msgstr "모델:"
+
+#: cc/arduino/ai
+msgid "New Chat"
+msgstr "새 대화"
+
+#: cc/arduino/ai
+msgid "New Chat keeps the conversation, to be opened again from the ▼ beside New Chat"
+msgstr "\"새 대화\"를 눌러도 대화는 보관되며, 옆의 ▼ 에서 다시 열 수 있습니다"
+
+#: cc/arduino/ai
+msgid "New file: "
+msgstr "새 파일: "
+
+#: cc/arduino/ai
+msgid "No AI model is selected. Choose one in Preferences &gt; AI."
+msgstr "AI 모델이 선택되지 않았습니다. \"환경설정 &gt; AI\"에서 선택하세요."
+
+#: cc/arduino/ai
+msgid "No API key saved yet. Enter one, press Test Connection, then OK."
+msgstr "아직 저장된 API 키가 없습니다. API 키를 입력하고 \"연결 테스트\"를 누른 다음 \"확인\"을 누르세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "No differences: {0} already has this code."
+msgstr "차이점 없음: {0}에 이미 이 코드가 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "No model in the list matches \"{0}\"."
+msgstr "목록에 \"{0}\"와(과) 일치하는 모델이 없습니다."
+
+#: cc/arduino/ai
+msgid "Only allow commands you understand. Commands run on this computer."
+msgstr "이해할 수 있는 명령만 허용하세요. 명령은 이 컴퓨터에서 실행됩니다."
+
+#: cc/arduino/ai
+msgid "Open AI Settings..."
+msgstr "AI 설정 열기..."
+
+#: cc/arduino/ai
+msgid "Please enter an API key first."
+msgstr "먼저 API 키를 입력하세요."
+
+#: cc/arduino/ai
+msgid "Please enter the Base URL of the AI server."
+msgstr "AI 서버의 기본 URL을 입력하세요."
+
+#: cc/arduino/ai
+msgid "Please help me fix the compile errors."
+msgstr "컴파일 오류를 수정하도록 도와주세요."
+
+#: cc/arduino/ai
+msgid "Please move or delete the extra copies (or change the name in their SKILL.md), or remove one of the folders from the skill folder list."
+msgstr "중복된 사본을 옮기거나 삭제하거나(또는 SKILL.md에서 이름을 변경하거나), 스킬 폴더 목록에서 폴더 중 하나를 제거하세요."
+
+#: cc/arduino/ai
+msgid "Please remove one of them from the list."
+msgstr "둘 중 하나를 목록에서 제거하세요."
+
+#: cc/arduino/ai
+msgid "Press OK to save this API key."
+msgstr "\"확인\"을 누르면 이 API 키가 저장됩니다."
+
+#: cc/arduino/ai
+msgid "Press Test Connection to check this API key before saving it."
+msgstr "저장하기 전에 \"연결 테스트\"를 눌러 이 API 키를 확인하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Previous conversation: {0}"
+msgstr "이전 대화: {0}"
+
+#: cc/arduino/ai
+msgid "Provider:"
+msgstr "제공업체:"
+
+#: cc/arduino/ai
+msgid "Puts the error messages of the console below the editor (stderr) into the message box"
+msgstr "편집기 아래 콘솔의 오류 메시지(stderr)를 메시지 입력란에 넣습니다"
+
+#: cc/arduino/ai
+msgid "Read "
+msgstr "읽기: "
+
+#: cc/arduino/ai
+msgid "Red: lines of the tab that the code removes. Green: lines that the code adds."
+msgstr "빨간색: 이 코드가 탭에서 제거하는 줄. 초록색: 이 코드가 추가하는 줄."
+
+#: cc/arduino/ai
+msgid "Remove API Key"
+msgstr "API 키 제거"
+
+#: cc/arduino/ai
+msgid "Remove the saved API key now?\nThe AI Assistant cannot be used until an API key is saved again."
+msgstr "저장된 API 키를 지금 제거하시겠습니까?\nAPI 키를 다시 저장할 때까지 AI 어시스턴트를 사용할 수 없습니다."
+
+#: cc/arduino/ai
+msgid "Removing the API key..."
+msgstr "API 키를 제거하는 중..."
+
+#: cc/arduino/ai
+msgid "Replaces all the code of a tab with this code (Ctrl+Z undoes it)"
+msgstr "탭의 전체 코드를 이 코드로 바꿉니다 (Ctrl+Z로 되돌릴 수 있습니다)"
+
+#: cc/arduino/ai
+msgid "Retry"
+msgstr "다시 시도"
+
+#: cc/arduino/ai
+msgid "Run: "
+msgstr "실행: "
+
+#: cc/arduino/ai
+msgid "Saving the AI settings..."
+msgstr "AI 설정을 저장하는 중..."
+
+#: cc/arduino/ai
+msgid "Search: "
+msgstr "검색: "
+
+#: cc/arduino/ai
+msgid "Select a skill folder"
+msgstr "스킬 폴더 선택"
+
+#: cc/arduino/ai
+msgid "Select the AI workspace"
+msgstr "AI 작업 폴더 선택"
+
+#: cc/arduino/ai
+msgid "Select..."
+msgstr "선택..."
+
+#: cc/arduino/ai
+msgid "Show"
+msgstr "표시"
+
+#: cc/arduino/ai
+msgid "Shows how this code differs from a tab of the sketch"
+msgstr "이 코드와 스케치 탭의 차이점을 표시합니다"
+
+#: cc/arduino/ai
+msgid "Skill folder problem"
+msgstr "스킬 폴더 문제"
+
+#: cc/arduino/ai
+msgid "Skill folders:"
+msgstr "스킬 폴더:"
+
+#: cc/arduino/ai
+msgid "Start a new conversation"
+msgstr "새 대화 시작"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation clears the current conversation, and the AI will not remember it.\nContinue?"
+msgstr "새 대화를 시작하면 현재 대화가 지워지며 AI는 그 내용을 기억하지 못합니다.\n계속하시겠습니까?"
+
+#: cc/arduino/ai
+msgid "Starting a new conversation deletes the conversation saved in this sketch, and the AI will not remember it.\nContinue?"
+msgstr "새 대화를 시작하면 이 스케치에 저장된 대화가 삭제되며 AI는 그 내용을 기억하지 못합니다.\n계속하시겠습니까?"
+
+#: cc/arduino/ai
+msgid "Starting the AI..."
+msgstr "AI를 시작하는 중..."
+
+#: cc/arduino/ai
+msgid "Stop"
+msgstr "중지"
+
+#: cc/arduino/ai
+msgid "Stopped."
+msgstr "중지되었습니다."
+
+#: cc/arduino/ai
+msgid "Stopping..."
+msgstr "중지하는 중..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "Switched to the model {0}."
+msgstr "모델 {0}(으)로 전환했습니다."
+
+#: cc/arduino/ai
+msgid "Switching the model..."
+msgstr "모델을 전환하는 중..."
+
+#: cc/arduino/ai
+msgid "Test Connection"
+msgstr "연결 테스트"
+
+#: cc/arduino/ai
+msgid "Testing... (this can take up to a minute)"
+msgstr "테스트 중... (최대 1분 정도 걸릴 수 있습니다)"
+
+#: cc/arduino/ai
+msgid "The AI Assistant did not find an API key for the AI model. Please set it in Preferences &gt; AI."
+msgstr "AI 모델의 API 키를 찾을 수 없습니다. \"환경설정 &gt; AI\"에서 설정하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI Assistant was set up to use the local AI server {0}. It can be changed in Preferences &gt; AI."
+msgstr "AI 어시스턴트가 로컬 AI 서버 {0} 을(를) 사용하도록 설정되었습니다. \"환경설정 &gt; AI\"에서 변경할 수 있습니다."
+
+#: cc/arduino/ai
+msgid "The AI can read (read-only):"
+msgstr "AI가 읽을 수 있는 폴더 (읽기 전용):"
+
+#: cc/arduino/ai
+msgid "The AI changed files that you also edited.\nLoad the AI's version? Your unsaved typing will be lost."
+msgstr "사용자가 편집 중인 파일을 AI도 변경했습니다.\nAI가 변경한 내용을 불러오시겠습니까? 저장하지 않은 입력 내용은 사라집니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in: {0}"
+msgstr "AI 구성 요소(Hermes Agent)를 다음 위치에서 찾을 수 없습니다: {0}"
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI component (Hermes Agent) was not found in:<br>{0}"
+msgstr "AI 구성 요소(Hermes Agent)를 다음 위치에서 찾을 수 없습니다:<br>{0}"
+
+#: cc/arduino/ai
+msgid "The AI could not continue the previous conversation (it is not in this AI workspace), so the AI does not remember the conversation above. A new conversation was started."
+msgstr "AI가 이전 대화를 이어갈 수 없습니다(현재 AI 작업 폴더에 기록이 없습니다). 따라서 AI는 위의 대화를 기억하지 못합니다. 새 대화를 시작했습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The AI process ended (code {0}). It starts again with the next message."
+msgstr "AI 프로세스가 종료되었습니다(코드 {0}). 다음 메시지를 보내면 다시 시작됩니다."
+
+#: cc/arduino/ai
+msgid "The AI request failed: "
+msgstr "AI 요청에 실패했습니다: "
+
+#: cc/arduino/ai
+msgid "The AI settings changed since then, so the AI does not remember the conversation above. The next message starts a new conversation."
+msgstr "그 이후 AI 설정이 변경되어 AI는 위의 대화를 기억하지 못합니다. 다음 메시지부터 새 대화가 시작됩니다."
+
+#: cc/arduino/ai
+msgid "The AI stopped because it reached its limit."
+msgstr "한도에 도달하여 AI가 중지되었습니다."
+
+#: cc/arduino/ai
+msgid "The AI workspace cannot be used. Please choose another folder."
+msgstr "이 AI 작업 폴더를 사용할 수 없습니다. 다른 폴더를 선택하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The current conversation was kept as \"{0}\". It can be opened again from the ▼ beside New Chat."
+msgstr "기존 대화를 \"{0}\"(으)로 보관했습니다. \"새 대화\" 옆의 ▼ 에서 다시 열 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The first model of the server \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "서버의 첫 번째 모델 \"{0}\"이(가) 자동으로 선택되었습니다. \"모델\" 입력란에서 다른 모델을 선택할 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The local AI server {0} does not answer, so the message was not sent. Please start the server. The AI Assistant looks for it every 3 seconds and tells you when it is connected; then press Send again."
+msgstr "로컬 AI 서버 {0} 이(가) 응답하지 않아 메시지를 보내지 못했습니다. 서버를 시작하세요. AI 어시스턴트가 3초마다 서버를 찾으며 연결되면 알려 드립니다. 그런 다음 \"전송\"을 다시 누르세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
+msgstr "모델 \"{0}\"이(가) 목록에 없습니다.\n목록에서 모델을 선택하거나, 먼저 \"연결 테스트\"를 눌러 이 이름을 확인하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "모델 \"{0}\"은(는) AI 어시스턴트에 필요한 도구 호출(function calling)을 지원하지 않을 수 있습니다. \"모델\" 입력란에서 다른 모델을 선택한 다음 다시 시도하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically and may not support the tool calling (function calling) the AI Assistant needs. Choose another model in the Model box and try again."
+msgstr "자동으로 선택된 모델 \"{0}\"은(는) AI 어시스턴트에 필요한 도구 호출(function calling)을 지원하지 않을 수 있습니다. \"모델\" 입력란에서 다른 모델을 선택한 다음 다시 시도하세요."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The model \"{0}\" was chosen automatically. Choose another model in the Model box and try again."
+msgstr "모델 \"{0}\"은(는) 자동으로 선택된 것입니다. \"모델\" 입력란에서 다른 모델을 선택한 다음 다시 시도하세요."
+
+#: cc/arduino/ai
+msgid "The new API key has not passed Test Connection yet.\nPress Test Connection first; it is saved after the test succeeds and you press OK."
+msgstr "새 API 키가 아직 연결 테스트를 통과하지 않았습니다.\n먼저 \"연결 테스트\"를 누르세요. 테스트에 성공한 후 \"확인\"을 누르면 저장됩니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest flash model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "최신 flash 모델 \"{0}\"이(가) 자동으로 선택되었습니다. \"모델\" 입력란에서 다른 모델을 선택할 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The newest model \"{0}\" was selected automatically; you can choose another one in the Model box."
+msgstr "최신 모델 \"{0}\"이(가) 자동으로 선택되었습니다. \"모델\" 입력란에서 다른 모델을 선택할 수 있습니다."
+
+#: cc/arduino/ai
+msgid "The previous conversation was kept. It can be opened again from the ▼ beside New Chat."
+msgstr "이전 대화를 보관했습니다. \"새 대화\" 옆의 ▼ 에서 다시 열 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0} and is not sent to this server. Enter an API key only if your server needs one (it replaces the saved one)."
+msgstr "저장된 API 키는 {0}용이므로 이 서버로 전송되지 않습니다. 서버에 API 키가 필요한 경우에만 입력하세요(저장된 키를 대체합니다)."
+
+#: cc/arduino/ai
+#, java-format
+msgid "The saved API key is for {0}. Enter a {1} API key (it replaces the saved one)."
+msgstr "저장된 API 키는 {0}용입니다. {1} API 키를 입력하세요(저장된 키를 대체합니다)."
+
+#: cc/arduino/ai
+msgid "The server did not list any models."
+msgstr "서버가 모델 목록을 제공하지 않았습니다."
+
+#: cc/arduino/ai
+msgid "The sketch folder changed, so a new conversation was started."
+msgstr "스케치 폴더가 변경되어 새 대화를 시작했습니다."
+
+#: cc/arduino/ai
+msgid "There are no compile error messages in the console below the editor."
+msgstr "편집기 아래 콘솔에 컴파일 오류 메시지가 없습니다."
+
+#: cc/arduino/ai
+msgid "These skills have the same name in more than one place. The AI cannot tell them apart, so it cannot use any copy of them:"
+msgstr "다음 스킬은 같은 이름으로 여러 위치에 있습니다. AI가 구분할 수 없으므로 어느 사본도 사용할 수 없습니다:"
+
+#: cc/arduino/ai
+msgid "Thinking..."
+msgstr "생각하는 중..."
+
+#: cc/arduino/ai
+msgid "This sketch is read-only (for example a built-in example), so the AI cannot change it.\nSave a copy of the sketch first?"
+msgstr "이 스케치는 읽기 전용이므로(예: 내장 예제) AI가 변경할 수 없습니다.\n먼저 스케치의 사본을 저장하시겠습니까?"
+
+#: cc/arduino/ai
+msgid "Waiting for your confirmation..."
+msgstr "사용자의 확인을 기다리는 중..."
+
+#: cc/arduino/ai
+msgid "Warning: this file is outside the current sketch folder."
+msgstr "경고: 이 파일은 현재 스케치 폴더 밖에 있습니다."
+
+#: cc/arduino/ai
+msgid "Where the AI keeps its API key, settings and conversations"
+msgstr "AI가 API 키, 설정, 대화를 저장하는 위치"
+
+#: cc/arduino/ai
+msgid "You"
+msgstr "나"
+
+#: cc/arduino/ai
+msgid "failed"
+msgstr "실패"
+
+#: cc/arduino/ai
+msgid "no answer"
+msgstr "응답 없음"
+
+#: cc/arduino/ai
+#, java-format
+msgid "the endpoint answered \"{0}\""
+msgstr "엔드포인트 응답 \"{0}\""
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (folder not found)"
+msgstr "{0} (폴더를 찾을 수 없음)"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} (took {1})"
+msgstr "{0} (소요 시간 {1})"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} earlier messages are not shown."
+msgstr "이전 메시지 {0}개는 표시되지 않습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} h {1} min {2} s"
+msgstr "{0}시간 {1}분 {2}초"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} min {1} s"
+msgstr "{0}분 {1}초"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} s"
+msgstr "{0}초"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, in the server's order. Type to filter them."
+msgstr "{0}에서 이 API 키로 사용할 수 있는 모델은 {1}개입니다(서버 순서). 글자를 입력하면 목록을 좁힐 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} models your API key can use at {0}, newest first. Type to filter them."
+msgstr "{0}에서 이 API 키로 사용할 수 있는 모델은 {1}개입니다(최신순). 글자를 입력하면 목록을 좁힐 수 있습니다."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{1} of {2} models match \"{0}\". Choose one from the list."
+msgstr "모델 {2}개 중 {1}개가 \"{0}\"와(과) 일치합니다. 목록에서 선택하세요."
+
+#: Base.java
+msgid "Files in the sketch folder were added, removed, or modified.\nReload the sketch? Unsaved changes will be lost."
+msgstr "스케치 폴더의 파일이 추가, 제거 또는 수정되었습니다.\n스케치를 다시 불러오시겠습니까? 저장하지 않은 변경 사항은 사라집니다."
+
+#: Base.java
+msgid "No programmers available for this board"
+msgstr "이 보드에서 사용할 수 있는 프로그래머가 없습니다"
+
+#: Base.java
+msgid "Reload sketch?"
+msgstr "스케치를 다시 불러오시겠습니까?"
+
+#: Compiler.java
+msgid "\nThe 'Keyboard' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n'Keyboard' 클래스는 Arduino Leonardo에서만 지원됩니다.\n\n"
+
+#: Compiler.java
+msgid "\nThe 'Mouse' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n'Mouse' 클래스는 Arduino Leonardo에서만 지원됩니다.\n\n"
+
+#: Compiler.java
+msgid "Not enough memory; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing your footprint."
+msgstr "메모리가 부족합니다. 메모리 사용량을 줄이는 방법은 https://support.arduino.cc/hc/en-us/articles/360013825179 을 참고하세요."
+
+#: Compiler.java
+msgid "Sketch too big; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing it."
+msgstr "스케치가 너무 큽니다. 크기를 줄이는 방법은 https://support.arduino.cc/hc/en-us/articles/360013825179 을 참고하세요."
+
+#: ContributedLibraryTableCellJPanel.java
+msgid "More info"
+msgstr "추가 정보"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "More Info"
+msgstr "추가 정보"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "Online Help"
+msgstr "온라인 도움말"
+
+#: ContributionsIndexer.java
+#, java-format
+msgid "Malformed Additional Board Manager URL '{0}': {1}"
+msgstr "추가적인 보드 매니저 URL '{0}'의 형식이 잘못되었습니다: {1}"
+
+#: ContributionsSelfCheck.java
+msgid "Boards"
+msgstr "보드"
+
+#: ContributionsSelfCheck.java
+msgid "Libraries"
+msgstr "라이브러리"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "Could not start discovery '{0}': {1}"
+msgstr "디스커버리 '{0}'을(를) 시작할 수 없습니다: {1}"
+
+#: DiscoveryManager.java
+#, java-format
+msgid "No recipes defined for discovery '{0}'"
+msgstr "디스커버리 '{0}'에 정의된 레시피가 없습니다"
+
+#: Editor.java
+msgid "86Duino can only open its own sketches\nand other files ending in .ino or .pde"
+msgstr "86Duino는 자체 스케치와\n확장자가 .ino 또는 .pde인 파일만 열 수 있습니다"
+
+#: Editor.java
+msgid "About 86Duino"
+msgstr "86Duino 정보"
+
+#: Editor.java
+msgid "Arduino Bootloader"
+msgstr "Arduino 부트로더"
+
+#: Editor.java
+msgid "Done Reset."
+msgstr "초기화 완료."
+
+#: Editor.java
+msgid "Hardware Reference"
+msgstr "하드웨어 참조"
+
+#: Editor.java
+msgid "Language Reference"
+msgstr "언어 참조"
+
+#: Editor.java
+msgid "Launch Bootloader Menu"
+msgstr "Launch Bootloader Menu"
+
+#: Editor.java
+msgid "Libraries Reference"
+msgstr "라이브러리 참조"
+
+#: Editor.java
+msgid "Visit 86duino.com"
+msgstr "86duino.com 방문하기"
+
+#: Editor.java
+msgid "Visit qec.tw"
+msgstr "qec.tw 방문하기"
+
+#: Editor.java
+#, java-format
+msgid "{0} - {1} | 86Duino {2}"
+msgstr "{0} - {1} | 86Duino {2}"
+
+#: Editor.java
+#, java-format
+msgid "{0} | 86Duino {1}"
+msgstr "{0} | 86Duino {1}"
+
+#: EditorToolbar.java
+msgid "86EVA Configurator"
+msgstr "86EVA Configurator"
+
+#: EditorToolbar.java
+msgid "86HMI Editor"
+msgstr "86HMI Editor"
+
+#: EditorToolbar.java
+msgid "86LDmicro"
+msgstr "86LDmicro"
+
+#: EditorToolbar.java
+msgid "ArduBlock"
+msgstr "ArduBlock"
+
+#: InstallerJDialog.java
+msgid "Search Filter"
+msgstr "검색 필터"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Fail to verify the signature of {0} the cached files have been removed"
+msgstr "{0}의 서명 확인에 실패하여 캐시된 파일을 제거했습니다"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "Library {0} is already installed in: {1}"
+msgstr "라이브러리 {0}이(가) 이미 다음 위치에 설치되어 있습니다: {1}"
+
+#: LibraryInstaller.java
+#, java-format
+msgid "The domain is not selected to verify the signature. library index: {0}"
+msgstr "이 도메인은 서명 확인 대상으로 선택되지 않았습니다. 라이브러리 인덱스: {0}"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Dependencies for library {0}:{1}"
+msgstr "라이브러리 {0}:{1}의 의존 라이브러리"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "Install '{0}' only"
+msgstr "'{0}'만 설치"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install all"
+msgstr "모두 설치"
+
+#: MultiLibraryInstallDialog.java
+#, java-format
+msgid "The library {0} needs some other library<br />dependencies currently not installed:"
+msgstr "라이브러리 {0}에는 현재 설치되지 않은<br />다음 라이브러리가 필요합니다:"
+
+#: MultiLibraryInstallDialog.java
+msgid "Would you like to install also all the missing dependencies?"
+msgstr "누락된 의존 라이브러리도 모두 설치하시겠습니까?"
+
+#: PdePreprocessor.java
+msgid "Missing the */ from the end of a /* comment */"
+msgstr "/* 주석 */ 끝에 */ 가 없습니다"
+
+#: Preferences.java
+msgid "Use accessibility features"
+msgstr "접근성 기능 사용"
+
+#: Preferences.java
+msgid "Watch sketch folder and reload when files are added or removed"
+msgstr "스케치 폴더를 감시하여 파일이 추가되거나 제거되면 다시 불러오기"
+
+#: SketchController.java
+msgid "Build folder disappeared or could not be written"
+msgstr "빌드 폴더가 사라졌거나 폴더에 쓸 수 없습니다"
+
+#: SketchController.java
+msgid "I don't know why this line is wrong."
+msgstr "이 줄이 왜 잘못되었는지 알 수 없습니다."
+
+#: SketchController.java
+#, java-format
+msgid "Problem moving {0} to the build folder"
+msgstr "{0}을(를) 빌드 폴더로 옮기는 중 문제가 발생했습니다"
+
+#: SketchController.java
+#, java-format
+msgid "Uncaught exception type: {0}"
+msgstr "처리되지 않은 예외 유형: {0}"
+
+#: Uploader.java
+msgid "Problem uploading to board.  See https://support.arduino.cc/hc/en-us/sections/360003198300 for suggestions."
+msgstr "보드에 업로드하는 중 문제가 발생했습니다. 해결 방법은 https://support.arduino.cc/hc/en-us/sections/360003198300 을 참고하세요."
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M01"
+msgstr "QEC M01에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M01"
+msgstr "QEC M01에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M01"
+msgstr "QEC M01 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M02"
+msgstr "QEC M02에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M02"
+msgstr "QEC M02에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M02"
+msgstr "QEC M02 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M043T"
+msgstr "QEC M043T에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M043T"
+msgstr "QEC M043T에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M043T"
+msgstr "QEC M043T 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M070T"
+msgstr "QEC M070T에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M070T"
+msgstr "QEC M070T에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M070T"
+msgstr "QEC M070T 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M090T"
+msgstr "QEC M090T에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M090T"
+msgstr "QEC M090T에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M090T"
+msgstr "QEC M090T 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC M150T"
+msgstr "QEC M150T에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC M150T"
+msgstr "QEC M150T에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC M150T"
+msgstr "QEC M150T 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM090"
+msgstr "QEC PPCM090에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM090"
+msgstr "QEC PPCM090에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM090"
+msgstr "QEC PPCM090 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM104"
+msgstr "QEC PPCM104에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM104"
+msgstr "QEC PPCM104에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM104"
+msgstr "QEC PPCM104 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to QEC PPCM150"
+msgstr "QEC PPCM150에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from QEC PPCM150"
+msgstr "QEC PPCM150에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the QEC PPCM150"
+msgstr "QEC PPCM150 리셋"
+
+#: processing/app/Editor.java
+msgid "Upload Resources to HMI 043T"
+msgstr "HMI 043T에 리소스 업로드"
+
+#: processing/app/Editor.java
+msgid "Download Resources from HMI 043T"
+msgstr "HMI 043T에서 리소스 다운로드"
+
+#: processing/app/Editor.java
+msgid "Reset the HMI 043T"
+msgstr "HMI 043T 리셋"
+
+#: processing/app/Editor.java
+msgid "QEC M01 Firmware"
+msgstr "QEC M01 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC M02 Firmware"
+msgstr "QEC M02 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC M043T Firmware"
+msgstr "QEC M043T 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC M070T Firmware"
+msgstr "QEC M070T 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC M090T Firmware"
+msgstr "QEC M090T 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC M150T Firmware"
+msgstr "QEC M150T 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM090 Firmware"
+msgstr "QEC PPCM090 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM104 Firmware"
+msgstr "QEC PPCM104 펌웨어"
+
+#: processing/app/Editor.java
+msgid "QEC PPCM150 Firmware"
+msgstr "QEC PPCM150 펌웨어"
+
+#: processing/app/Editor.java
+msgid "HMI 043T Firmware"
+msgstr "HMI 043T 펌웨어"
+
+#: processing/app/Editor.java
+msgid "86Duino ZERO Firmware"
+msgstr "86Duino ZERO 펌웨어"
+
+#: processing/app/Editor.java
+msgid "86Duino ONE Firmware"
+msgstr "86Duino ONE 펌웨어"
+
+#: processing/app/Editor.java
+msgid "86Duino EduCake Firmware"
+msgstr "86Duino EduCake 펌웨어"
+
+#: cc/arduino/ai
+msgid "Waiting for the model..."
+msgstr "모델의 응답을 기다리는 중..."
+
+#: cc/arduino/ai
+msgid "Answering..."
+msgstr "답변하는 중..."
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} ({1})"
+msgstr "{0} ({1})"

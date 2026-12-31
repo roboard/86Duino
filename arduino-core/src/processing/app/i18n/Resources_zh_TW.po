@@ -225,7 +225,7 @@ msgstr "封存草稿碼的動作已取消。"
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:67
 #, java-format
 msgid "Archiving built core (caching) in: {0}"
-msgstr ""
+msgstr "將建置好的核心封存（快取）於：{0}"
 
 #: tools/Archiver.java:75
 msgid ""
@@ -448,7 +448,7 @@ msgstr "只能傳{0}的其中之一"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/Preferences.java:254
 msgid "Can't enable external editor"
-msgstr ""
+msgstr "無法啟用外部編輯器"
 
 #: ../../../processing/app/BaseNoGui.java:504
 #: ../../../processing/app/BaseNoGui.java:549
@@ -494,7 +494,7 @@ msgstr "中文(台灣)(Big5)"
 
 #: ../../../../../app/src/processing/app/AbstractTextMonitor.java:80
 msgid "Clear output"
-msgstr ""
+msgstr "清除輸出"
 
 #: ../../../../../app/src/cc/arduino/view/preferences/AdditionalBoardsManagerURLTextArea.java:98
 msgid "Click for a list of unofficial boards support URLs"
@@ -636,7 +636,7 @@ msgstr "無法取代{0}"
 #: ../../../../../arduino-core/src/processing/app/PreferencesData.java:141
 #, java-format
 msgid "Could not write preferences file: {0}"
-msgstr ""
+msgstr "無法寫入偏好設定檔：{0}"
 
 #: tools/Archiver.java:74
 msgid "Couldn't archive sketch"
@@ -875,7 +875,7 @@ msgstr "在Serial.{0}()裡發生錯誤"
 #: ../../../../../app/src/processing/app/Theme.java:302
 #, java-format
 msgid "Error loading theme {0}: {1}"
-msgstr ""
+msgstr "載入主題 {0} 時發生錯誤：{1}"
 
 #: ../../../processing/app/debug/TargetPlatform.java:95
 #: ../../../processing/app/debug/TargetPlatform.java:106
@@ -901,19 +901,19 @@ msgstr "開啟序列埠''{0}''時發生錯誤。請到 http://playground.arduino
 msgid ""
 "Error parsing libraries index: {0}\n"
 "Try to open the Library Manager to update the libraries index."
-msgstr ""
+msgstr "解析程式庫索引時發生錯誤：{0}\n請試著開啟程式庫管理員來更新程式庫索引。"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:112
 #, java-format
 msgid "Error reading libraries index: {0}"
-msgstr ""
+msgstr "讀取程式庫索引時發生錯誤：{0}"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/packages/ContributionsIndexer.java:113
 #, java-format
 msgid ""
 "Error reading package indexes folder: {0}\n"
 "(maybe a permission problem?)"
-msgstr ""
+msgstr "讀取套件索引資料夾時發生錯誤：{0}\n（可能是權限問題？）"
 
 #: Preferences.java:277
 msgid "Error reading preferences"
@@ -951,7 +951,7 @@ msgstr "燒錄bootloader時發生錯誤：缺少配置參數 '{0}'"
 
 #: ../../../../../app/src/processing/app/Editor.java:2355
 msgid "Error while burning bootloader: please select a serial port."
-msgstr ""
+msgstr "燒錄bootloader時發生錯誤：請選擇序列埠。"
 
 #: ../../../../../app/src/processing/app/Editor.java:1940
 msgid "Error while compiling: missing '{0}' configuration parameter"
@@ -1194,7 +1194,7 @@ msgstr "忽略大小寫"
 
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:184
 msgid "Ignoring library with bad name"
-msgstr ""
+msgstr "忽略名稱不正確的程式庫"
 
 #: Base.java:1436
 msgid "Ignoring sketch with bad name"
@@ -1260,7 +1260,7 @@ msgstr "正在安裝開發板..."
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:109
 #, java-format
 msgid "Installing library: {0}:{1}"
-msgstr ""
+msgstr "安裝程式庫：{0}:{1}"
 
 #: ../../../cc/arduino/contributions/packages/ContributionInstaller.java:134
 #, java-format
@@ -1289,13 +1289,13 @@ msgstr "不正確的引號：沒找到代表結束的[{0}]字元"
 #: ../../../../../arduino-core/src/processing/app/packages/UserLibrary.java:158
 #, java-format
 msgid "Invalid version '{0}' for library in: {1}"
-msgstr ""
+msgstr "版本 '{0}' 無效，程式庫位於：{1}"
 
 #: ../../../../../app/src/processing/app/Base.java:316
 #: ../../../../../app/src/processing/app/Base.java:362
 #, java-format
 msgid "Invalid version {0}"
-msgstr ""
+msgstr "無效的版本 {0}"
 
 #: Preferences.java:102
 msgid "Italian"
@@ -1332,7 +1332,7 @@ msgstr "程式庫無法同時使用資料夾'src'與'utility'。再次檢查{0}"
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:88
 #, java-format
 msgid "Library is already installed: {0}:{1}"
-msgstr ""
+msgstr "程式庫已經安裝：{0}:{1}"
 
 #: ../../../../../app/src/cc/arduino/view/GoToLineNumber.java:70
 msgid "Line number:"
@@ -1752,7 +1752,7 @@ msgstr "移除"
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibraryInstaller.java:142
 #, java-format
 msgid "Removing library: {0}:{1}"
-msgstr ""
+msgstr "移除程式庫：{0}:{1}"
 
 #: ../../../../../app/src/cc/arduino/contributions/libraries/ui/LibraryManagerUI.java:266
 #: ../../../../../app/src/cc/arduino/contributions/packages/ui/ContributionManagerUI.java:203
@@ -1790,7 +1790,7 @@ msgstr "已退役"
 
 #: ../../../../../app/src/processing/app/Editor.java:1973
 msgid "Retry the upload with another serial port?"
-msgstr ""
+msgstr "要改用其他序列埠重新上傳嗎？"
 
 #: Preferences.java:113
 msgid "Romanian"
@@ -1902,7 +1902,7 @@ msgstr "序列繪圖家"
 msgid ""
 "Serial monitor is not supported on network ports such as {0} for the {1} in "
 "this release"
-msgstr ""
+msgstr "此版本的序列埠監控視窗不支援 {1} 的網路連接埠（例如 {0}）"
 
 #: ../../../../../app/src/processing/app/Editor.java:2516
 msgid "Serial monitor not available while plotter is open"
@@ -1918,12 +1918,12 @@ msgstr "找不到序列埠''{0}''。您在選單「工具>序列埠」裡的設�
 #: ../../../../../app/src/processing/app/Editor.java:1969
 #: ../../../../../app/src/processing/app/Editor.java:2040
 msgid "Serial port not selected."
-msgstr ""
+msgstr "尚未選擇序列埠。"
 
 #: ../../../../../app/src/processing/app/Editor.java:1971
 #, java-format
 msgid "Serial port {0} not found."
-msgstr ""
+msgstr "找不到序列埠 {0}。"
 
 #: ../../../../../app/src/processing/app/Editor.java:65
 msgid "Serial ports"
@@ -1948,7 +1948,7 @@ msgstr "顯示草稿碼資料夾"
 
 #: ../../../../../app/src/processing/app/AbstractTextMonitor.java:101
 msgid "Show timestamp"
-msgstr ""
+msgstr "顯示時間戳記"
 
 #: Preferences.java:387
 msgid "Show verbose output during: "
@@ -2014,7 +2014,7 @@ msgstr "沒有定義草稿碼簿的路徑"
 #: ../../../../../arduino-core//src/cc/arduino/contributions/packages/ContributionsIndexer.java:96
 #, java-format
 msgid "Skipping contributed index file {0}, parsing error occured:"
-msgstr ""
+msgstr "略過第三方索引檔 {0}，解析時發生錯誤："
 
 #: ../../../../../app/src/processing/app/Preferences.java:185
 msgid "Slovak"
@@ -2127,7 +2127,7 @@ msgid ""
 "The library \"{0}\" cannot be used.\n"
 "Library folder names must start with a letter or number, followed by letters,\n"
 "numbers, dashes, dots and underscores. Maximum length is 63 characters."
-msgstr ""
+msgstr "無法使用程式庫 \"{0}\"。\n程式庫資料夾的名稱必須以字母或數字開頭，後面只能使用字母、\n數字、連字號、句點與底線，長度上限為 63 個字元。"
 
 #: Base.java:1054 Base.java:2674
 #, java-format
@@ -2139,7 +2139,7 @@ msgstr "無法使用程式庫\"{0}\"。\n程式庫的名稱只能含有基本字
 
 #: ../../../../../app/src/processing/app/SketchController.java:170
 msgid "The main file cannot use an extension"
-msgstr ""
+msgstr "主檔案不能使用副檔名"
 
 #: Sketch.java:356
 msgid "The name cannot start with a period."
@@ -2179,7 +2179,7 @@ msgid ""
 "The sketch name had to be modified.\n"
 "Sketch names must start with a letter or number, followed by letters,\n"
 "numbers, dashes, dots and underscores. Maximum length is 63 characters."
-msgstr ""
+msgstr "草稿碼的名稱已被修改。\n草稿碼的名稱必須以字母或數字開頭，後面只能使用字母、\n數字、連字號、句點與底線，長度上限為 63 個字元。"
 
 #: Base.java:259
 msgid ""
@@ -2211,7 +2211,7 @@ msgid ""
 "This report would have more information with\n"
 "\"Show verbose output during compilation\"\n"
 "option enabled in File -> Preferences.\n"
-msgstr ""
+msgstr "若在「檔案 -> 偏好設定」中啟用\n「顯示詳細輸出：編譯」選項，\n這份報告會有更多資訊。\n"
 
 #: Base.java:535
 msgid "Time for a Break"
@@ -2306,7 +2306,7 @@ msgstr "復原"
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:85
 #, java-format
 msgid "Unhandled type {0} in context key {1}"
-msgstr ""
+msgstr "無法處理的類型 {0}，位於 context 的鍵 {1}"
 
 #: ../../../../../app//src/processing/app/Editor.java:2818
 msgid "Unknown board"
@@ -2477,7 +2477,7 @@ msgstr "拜訪Arduino.cc"
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:90
 #, java-format
 msgid "WARNING: Category '{0}' in library {1} is not valid. Setting to '{2}'"
-msgstr ""
+msgstr "警告：程式庫 {1} 的類別 '{0}' 無效，已設為 '{2}'"
 
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:93
 #, java-format
@@ -2489,7 +2489,7 @@ msgstr "警告：程式庫'{1}'裡有偽造資料夾{0}"
 msgid ""
 "WARNING: library {0} claims to run on {1} architecture(s) and may be "
 "incompatible with your current board which runs on {2} architecture(s)."
-msgstr ""
+msgstr "警告：程式庫 {0} 標示可在 {1} 架構上執行，可能與你目前使用 {2} 架構的開發板不相容。"
 
 #: Base.java:2128
 msgid "Warning"
@@ -2518,20 +2518,20 @@ msgstr "警告：強迫執行不可靠的腳本碼({0})"
 #: ../../../cc/arduino/contributions/packages/ContributionInstaller.java:212
 #, java-format
 msgid "Warning: non trusted contribution, skipping script execution ({0})"
-msgstr ""
+msgstr "警告：未受信任的第三方套件，略過執行腳本檔（{0}）"
 
 #: ../../../processing/app/debug/LegacyTargetPlatform.java:158
 #, java-format
 msgid ""
 "Warning: platform.txt from core '{0}' contains deprecated {1}, automatically"
 " converted to {2}. Consider upgrading this core."
-msgstr ""
+msgstr "警告：核心 '{0}' 的 platform.txt 含有已棄用的 {1}，已自動轉換為 {2}。請考慮升級此核心。"
 
 #: ../../../../../arduino-core/src/cc/arduino/Compiler.java:91
 msgid ""
 "Warning: platform.txt from core '{0}' misses property '{1}', using default "
 "value '{2}'. Consider upgrading this core."
-msgstr ""
+msgstr "警告：核心 '{0}' 的 platform.txt 缺少屬性 '{1}'，將使用預設值 '{2}'。請考慮升級此核心。"
 
 #: ../../../../../app/src/processing/app/Preferences.java:190
 msgid "Western Frisian"
@@ -2577,7 +2577,7 @@ msgstr "你忘記你的草稿碼簿了"
 msgid ""
 "You have unsaved changes!\n"
 "You must save all your sketches to enable this option."
-msgstr ""
+msgstr "你有尚未儲存的變更！\n必須先儲存所有草稿碼，才能啟用此選項。"
 
 #: ../../../processing/app/AbstractMonitor.java:92
 msgid ""
@@ -2622,7 +2622,7 @@ msgid ""
 "older version of Arduino, you may need to use Tools -> Fix Encoding & Reload"
 " to update the sketch to use UTF-8 encoding. If not, you may need to delete "
 "the bad characters to get rid of this warning."
-msgstr ""
+msgstr "\"{0}\" 含有無法辨識的字元。如果這份程式碼是用舊版 Arduino 建立的，可能需要使用「工具 -> 修正編碼並重新載入」，將草稿碼更新為 UTF-8 編碼。如果不是，可能需要刪除這些錯誤的字元，才不會再出現此警告。"
 
 #: debug/Compiler.java:409
 msgid ""
@@ -2712,7 +2712,7 @@ msgstr "名稱是空的"
 #: ../../../../../arduino-core/src/cc/arduino/contributions/libraries/LibrariesIndexer.java:227
 #, java-format
 msgid "no headers files (.h) found in {0}"
-msgstr ""
+msgstr "在 {0} 裡找不到標頭檔（.h）"
 
 #: Editor.java:932
 msgid "serialMenu is null"
@@ -2814,7 +2814,7 @@ msgstr "{0}：無效的選項，格式應該是 “name=value”"
 #: ../../../../../arduino-core/src/processing/app/helpers/CommandlineParser.java:268
 #, java-format
 msgid "{0}: Invalid value for option \"{1}\" for board \"{2}\""
-msgstr ""
+msgstr "{0}：開發板 \"{2}\" 的選項 \"{1}\" 的值無效"
 
 #: ../../../processing/app/Base.java:486
 #, java-format
@@ -2834,7 +2834,7 @@ msgstr "{0}：不明的套件"
 #: ../../../../../arduino-core/src/processing/app/Platform.java:223
 #, java-format
 msgid "{0}Install this package{1} to use your {2} board"
-msgstr ""
+msgstr "{0}安裝此套件{1}以使用你的開發板 {2}"
 
 #: cc/arduino/ai
 msgid "(no changes)"
@@ -3619,3 +3619,160 @@ msgstr "清單中沒有符合「{0}」的模型。"
 #: cc/arduino/ai
 msgid "The model \"{0}\" is not in the list.\nChoose a model from the list, or press Test Connection to check this name first."
 msgstr "模型「{0}」不在清單中。\n請從清單選擇模型，或先按「測試連線」確認這個名稱可以使用。"
+
+#: Compiler.java
+msgid "\nThe 'Keyboard' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n只有 Arduino Leonardo 支援 'Keyboard' 類別。\n\n"
+
+#: Compiler.java
+msgid "\nThe 'Mouse' class is only supported on the Arduino Leonardo.\n\n"
+msgstr "\n只有 Arduino Leonardo 支援 'Mouse' 類別。\n\n"
+
+#: Editor.java
+msgid "86Duino can only open its own sketches\nand other files ending in .ino or .pde"
+msgstr "86Duino 只能開啟自己的草稿碼，\n以及副檔名為 .ino 或 .pde 的檔案"
+
+#: EditorToolbar.java
+msgid "86EVA Configurator"
+msgstr "86EVA Configurator"
+
+#: EditorToolbar.java
+msgid "86HMI Editor"
+msgstr "86HMI Editor"
+
+#: EditorToolbar.java
+msgid "86LDmicro"
+msgstr "86LDmicro"
+
+#: EditorToolbar.java
+msgid "ArduBlock"
+msgstr "ArduBlock"
+
+#: Editor.java
+msgid "Arduino Bootloader"
+msgstr "Arduino Bootloader"
+
+#: ContributionsSelfCheck.java
+msgid "Boards"
+msgstr "開發板"
+
+#: SketchController.java
+msgid "Build folder disappeared or could not be written"
+msgstr "建置資料夾已消失或無法寫入"
+
+#: DiscoveryManager.java
+msgid "Could not start discovery '{0}': {1}"
+msgstr "無法啟動探知程式 '{0}'：{1}"
+
+#: MultiLibraryInstallDialog.java
+msgid "Dependencies for library {0}:{1}"
+msgstr "程式庫 {0}:{1} 的相依程式庫"
+
+#: LibraryInstaller.java
+msgid "Fail to verify the signature of {0} the cached files have been removed"
+msgstr "{0} 的簽章驗證失敗，已移除快取的檔案"
+
+#: SketchController.java
+msgid "I don't know why this line is wrong."
+msgstr "不知道這一行為什麼有錯。"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install '{0}' only"
+msgstr "只安裝 '{0}'"
+
+#: MultiLibraryInstallDialog.java
+msgid "Install all"
+msgstr "全部安裝"
+
+#: ContributionsSelfCheck.java
+msgid "Libraries"
+msgstr "程式庫"
+
+#: LibraryInstaller.java
+msgid "Library {0} is already installed in: {1}"
+msgstr "程式庫 {0} 已經安裝於：{1}"
+
+#: ContributionsIndexer.java
+msgid "Malformed Additional Board Manager URL '{0}': {1}"
+msgstr "額外的開發板管理員網址 '{0}' 格式錯誤：{1}"
+
+#: PdePreprocessor.java
+msgid "Missing the */ from the end of a /* comment */"
+msgstr "/* 註解 */ 的結尾缺少 */"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "More Info"
+msgstr "更多資訊"
+
+#: ContributedLibraryTableCellJPanel.java
+msgid "More info"
+msgstr "更多資訊"
+
+#: Base.java
+msgid "No programmers available for this board"
+msgstr "此開發板沒有可用的燒錄器"
+
+#: DiscoveryManager.java
+msgid "No recipes defined for discovery '{0}'"
+msgstr "探知程式 '{0}' 沒有定義 recipe"
+
+#: Compiler.java
+msgid "Not enough memory; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing your footprint."
+msgstr "記憶體不足；請參考 https://support.arduino.cc/hc/en-us/articles/360013825179 了解減少記憶體用量的方法。"
+
+#: ContributedPlatformTableCellJPanel.java
+msgid "Online Help"
+msgstr "線上說明"
+
+#: SketchController.java
+msgid "Problem moving {0} to the build folder"
+msgstr "將 {0} 移到建置資料夾時發生問題"
+
+#: Uploader.java
+msgid "Problem uploading to board.  See https://support.arduino.cc/hc/en-us/sections/360003198300 for suggestions."
+msgstr "上傳到開發板時發生問題。請參考 https://support.arduino.cc/hc/en-us/sections/360003198300 的建議。"
+
+#: InstallerJDialog.java
+msgid "Search Filter"
+msgstr "搜尋篩選"
+
+#: Compiler.java
+msgid "Sketch too big; see https://support.arduino.cc/hc/en-us/articles/360013825179 for tips on reducing it."
+msgstr "草稿碼太大；請參考 https://support.arduino.cc/hc/en-us/articles/360013825179 了解縮小的方法。"
+
+#: LibraryInstaller.java
+msgid "The domain is not selected to verify the signature. library index: {0}"
+msgstr "此網域不在簽章驗證的範圍內。程式庫索引：{0}"
+
+#: MultiLibraryInstallDialog.java
+msgid "The library {0} needs some other library<br />dependencies currently not installed:"
+msgstr "程式庫 {0} 需要其他程式庫，<br />以下相依的程式庫目前尚未安裝："
+
+#: SketchController.java
+msgid "Uncaught exception type: {0}"
+msgstr "未處理的例外類型：{0}"
+
+#: MultiLibraryInstallDialog.java
+msgid "Would you like to install also all the missing dependencies?"
+msgstr "要一併安裝所有缺少的相依程式庫嗎？"
+
+#: Editor.java
+msgid "{0} - {1} | 86Duino {2}"
+msgstr "{0} - {1} | 86Duino {2}"
+
+#: Editor.java
+msgid "{0} | 86Duino {1}"
+msgstr "{0} | 86Duino {1}"
+
+#: cc/arduino/ai
+msgid "Waiting for the model..."
+msgstr "等待模型回應…"
+
+#: cc/arduino/ai
+msgid "Answering..."
+msgstr "回答中…"
+
+#: cc/arduino/ai
+#, java-format
+msgid "{0} ({1})"
+msgstr "{0}（{1}）"

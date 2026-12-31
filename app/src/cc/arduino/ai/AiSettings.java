@@ -41,7 +41,7 @@ public class AiSettings {
   public static final String PREF_PANEL_WIDTH = "ai.panel.width";
   /** Height of the message box area (below the conversation), in pixels. */
   public static final String PREF_INPUT_HEIGHT = "ai.panel.input.height";
-  /** Font size of the conversation and the message box (Ctrl + mouse wheel); unset means the default. */
+  /** Font size of the conversation and the message box (Ctrl + mouse wheel, Ctrl and + or -); unset means the default. */
   public static final String PREF_FONT_SIZE = "ai.panel.font.size";
   /** The AI data folder (HERMES_HOME); empty means the default folder. */
   public static final String PREF_HOME_PATH = "ai.hermes.home";

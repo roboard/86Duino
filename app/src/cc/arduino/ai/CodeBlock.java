@@ -23,6 +23,7 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseWheelEvent;
 
 import javax.swing.BorderFactory;
@@ -40,6 +41,7 @@ import org.fife.ui.rsyntaxtextarea.RSyntaxTextArea;
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
 
 import processing.app.Theme;
+import processing.app.helpers.Keys;
 
 /**
  * A code block of the AI's answer: the code in the editor's colors on a pale
@@ -83,6 +85,9 @@ final class CodeBlock extends JPanel implements ChatView.Sized {
     area.setBackground(AiTheme.codeBg());
     area.setMargin(new Insets(Theme.scale(6), Theme.scale(10), Theme.scale(6), Theme.scale(10)));
     ((DefaultCaret) area.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
+    // nothing is folded here: the number pad's + and - change the font size, as everywhere in the AI panel
+    Keys.killBinding(area, Keys.ctrl(KeyEvent.VK_ADD));
+    Keys.killBinding(area, Keys.ctrl(KeyEvent.VK_SUBTRACT));
 
     scroll = new JScrollPane(area, ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER,
                              ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
