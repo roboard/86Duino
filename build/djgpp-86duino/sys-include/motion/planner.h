@@ -32,11 +32,12 @@
 class MotPlanner
 {
   public:
-    MotPlanner(MotSetting *_setting, MotBlockQueue *_queue, MotStepperQueue *_squeue, MotInterface *_motDevice);
-    void plan_buffer_line(double *work, double feed_rate);
+    MotPlanner(IKinematicsCB *_machine, MotSetting *_setting, MotBlockQueue *_queue, MotStepperQueue *_squeue, MotInterface *_motDevice);
+    void plan_buffer_line(double *work, double feed_rate, bool lookahead = true);
+    void plan_lookahead(void);
     void replan_buffer_line();
     void replan_buffer_line(double ratio);
-    void plan_set_position(double *work);
+    bool plan_set_position(double *work);
     double plan_get_position_mm(int axis);
     void plan_get_position_mm(double *pos);
     void plan_update_position(void);
@@ -44,29 +45,35 @@ class MotPlanner
     void reset_acceleration_rates(void);
 
   private:
+    IKinematicsCB *ikinematicsCB = NULL;
     MotSetting *setting;
     MotBlockQueue *queue;
     MotStepperQueue *squeue;
     MotInterface *motDevice;
 
+    double previous_motor_mm[MAX_AXIS];
+    bool previous_motor_empty;
     double axis_steps_per_sqr_second[MAX_AXIS];
     double cartesian_pos_mm[MAX_AXIS];
     double motor_pos_steps[MAX_AXIS];
     double previous_speed[MAX_AXIS]; // Speed of previous path line segment
     double previous_nominal_speed; // Nominal speed of previous path line segment
+    unsigned long pre_direction_bits; // Direction bits of previous block, kept for axes that do not move
+    double previous_descartes_delta_mm[MAX_AXIS];
     double feedrate_ratio;
 
     void Workspace2Cartesian(double *work, double *cart);
     void Cartesian2Workspace(double *work, double *cart);
 
     void clamp_to_software_endstops(double *target);
+    
+    double get_cartesian_junction_factor(double *descartes_delta_mm) ;
 
-    void inverse_kinematics(double *Cartesian, double *Motor);
-    void forward_kinematics(double *Cartesian, double *Motor);
+    bool inverse_kinematics(double *Cartesian, double *Motor, double *PreMotor);
+    bool forward_kinematics(double *Cartesian, double *Motor);
 
     void AxistoMotor(double *Axis, double *Motor);
     void MotortoAxis(double *Axis, double *Motor);
-
 
     double max_allowable_speed(double acceleration, double target_velocity, double distance);
 

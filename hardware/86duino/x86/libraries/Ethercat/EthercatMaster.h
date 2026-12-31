@@ -51,6 +51,8 @@ class EthercatDevice;
 class EthercatMaster {
 
 public:
+    EthercatMaster(const EthercatMaster &) = delete;
+    EthercatMaster &operator=(const EthercatMaster &) = delete;
     EthercatMaster();
     ~EthercatMaster();
 
@@ -118,7 +120,7 @@ public:
     /* Get expected working counter. */
     int getExpectedWorkingCounter();
 
-    int addS2SMapping(uint16_t src_slave_no, uint32_t src_bit_offs, uint16_t dst_slave_no, uint32_t dst_bit_offs, uint32_t bitsize);
+    int addSlaveToSlaveComms(uint16_t src_slave_no, uint32_t src_bit_offs, uint16_t dst_slave_no, uint32_t dst_bit_offs, uint32_t bitsize);
 
     /*************************************************************************
      *  The following APIs are still under development and are not           *
@@ -130,6 +132,8 @@ public:
 
     /* Get measured performance result. */
     int getBenchmarkResult(EthercatBenchmark *result);
+    /* Clear measured performance result and restart the measurement. */
+    int resetBenchmarkResult();
     /* Get minimum cycle time which was calculated. */
     uint64_t getMinimumCycleTime();
 
@@ -137,6 +141,7 @@ public:
     int setState(EthercatState state, uint32_t timeout_us = 100000);
     int getDeviceState(uint16_t slave_no, uint16_t *pLastStatusCode = NULL, uint32_t timeout_us = 100000);
     int setDeviceState(uint16_t slave_no, EthercatState state, uint32_t timeout_us = 100000);
+    int getLastStateTransitionError(uint16_t *slave_no, uint16_t *status_code);
     int resume(uint16_t slave_no, uint32_t timeout_us = 100000);
 
     /************************************************************************
@@ -346,6 +351,8 @@ private:
     bool UserEventCallbackUseFPU;
     bool UserCyclicCallbackUseDPC;
     bool UserCyclicCallbackUseFPU;
+    uint16_t LastStateTransitionFailSlave;
+    uint16_t LastStateTransitionFailStatusCode;
 
 };
 

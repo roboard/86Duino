@@ -60,7 +60,7 @@ static volatile bool twi_timed_out_flag[DEV] = {false, false};
 static volatile bool twi_do_reset_on_timeout[DEV] = {false, false};
 static volatile uint32_t twi_timeout_us[DEV] = {0L, 0L}; // always wait
 
-static volatile bool ISR_F_SETSTOP = false;
+static volatile bool ISR_F_SETSTOP[DEV] = {false, false};
 static uint8_t w_wait = 1;
 static uint8_t r_wait = 1;
 static uint8_t pre_w_wait = 1;
@@ -232,10 +232,11 @@ static void i2c1_SetIRQ(int i2cirq) {
 
 #define TEST_T    (200)
 #define READWRITE_TIMEOUT (333)
-bool init_OK[DEV] = {false, false};
-int _dev0 = 0;
-int _dev1 = 1;
-int usedirq = 0;
+static bool init_OK[DEV] = {false, false};
+static int _dev0 = 0;
+static int _dev1 = 1;
+static int usedirq = 0;
+static uint32_t _g_twi_speed[DEV] = {0L, 0L};
 
 /* 
  * Function twi_init
@@ -442,6 +443,7 @@ void _twi_init(uint8_t dev, uint32_t twi_speed)
 
 	if (twi_speed > 400000L) twi_highSpeedMode[dev] = true; // Select high speed mode
 	i2c_SetSpeed(dev, I2CMODE_AUTO, twi_speed);
+    _g_twi_speed[dev] = twi_speed;
 
 	i2cslave_SetAddr(dev, 0x7f);
 	i2cslave_EnableACK(dev);
@@ -545,6 +547,7 @@ void twi_setFrequency(uint8_t dev, uint32_t twi_speed)
 {
     if (twi_speed > 400000L) twi_highSpeedMode[dev] = true; // Select high speed mode
     i2c_SetSpeed(dev, I2CMODE_AUTO, twi_speed);
+    _g_twi_speed[dev] = twi_speed;
 }
 
 void twi_setTimeoutInMicros(uint8_t dev, uint32_t timeout, bool reset_with_timeout)
@@ -566,7 +569,7 @@ void twi_handleTimeout(uint8_t dev, bool reset)
         // reset the interface
         twi_disable(dev);
         timer_Delay(100);
-        twi_init(dev);
+        twi_init(dev, _g_twi_speed[dev] ? _g_twi_speed[dev] : 100000L);
     }
 }
 
@@ -620,7 +623,7 @@ void twi_setAddress(uint8_t dev, uint8_t address)
 #define MT_ARB_LT       (2)
 #define MT_TX_NOBUSY    (3)
 
-static bool send_twi_addr = false;
+static bool send_twi_addr[DEV] = {false, false};
 static uint8_t* _user_data = NULL;
 
 /* 
@@ -636,7 +639,7 @@ static uint8_t* _user_data = NULL;
 uint8_t twi_readFrom(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length, uint8_t sendStop, uint8_t wait)
 {
   int i; 
-  unsigned int start_t;
+  unsigned long long start_t;
   
   #if defined (DEBUG_MODE)
   printf("I2C readfrom start\n");
@@ -658,9 +661,9 @@ uint8_t twi_readFrom(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length
       return 0;
     }
     
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       while (i2cmaster_CheckStopBit(dev) == true);
-      ISR_F_SETSTOP = false;
+      ISR_F_SETSTOP[dev] = false;
       twi_state[dev] = TWI_READY;
       setHSM[dev] = false;
     }
@@ -707,7 +710,7 @@ uint8_t twi_readFrom(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length
 		printf("MT_READ: set high speed mode.\n");
 		#endif
     }
-    send_twi_addr = true;
+    send_twi_addr[dev] = true;
 	i2cmaster_WriteAddrREG(dev, twi_slarw[dev], I2C_READ);
   }
   
@@ -720,9 +723,9 @@ uint8_t twi_readFrom(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length
       return 0;
     }
     
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       while (i2cmaster_CheckStopBit(dev) == true);
-      ISR_F_SETSTOP = false;
+      ISR_F_SETSTOP[dev] = false;
       twi_state[dev] = TWI_READY;
     }
   }
@@ -766,7 +769,7 @@ uint8_t twi_readFrom(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length
 uint8_t twi_writeTo(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length, uint8_t wait, uint8_t sendStop)
 {
   uint8_t i;
-  unsigned int start_t;
+  unsigned long long start_t;
   
   #if defined (DEBUG_MODE)
   printf("I2C writeto start\n");
@@ -788,9 +791,9 @@ uint8_t twi_writeTo(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length,
       return 5;
     }
     
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       while (i2cmaster_CheckStopBit(dev) == true);
-      ISR_F_SETSTOP = false;
+      ISR_F_SETSTOP[dev] = false;
       twi_state[dev] = TWI_READY;
       setHSM[dev] = false;
     }
@@ -837,7 +840,7 @@ uint8_t twi_writeTo(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length,
 	  #endif
     }
 
-	send_twi_addr = true;
+	send_twi_addr[dev] = true;
     // send start condition
     i2cmaster_WriteAddrREG(dev, twi_slarw[dev], I2C_WRITE);
   }
@@ -851,9 +854,9 @@ uint8_t twi_writeTo(uint8_t dev, uint8_t address, uint8_t* data, uint8_t length,
       return 5;
     }
 
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       while (i2cmaster_CheckStopBit(dev) == true);
-      ISR_F_SETSTOP = false;
+      ISR_F_SETSTOP[dev] = false;
       twi_state[dev] = TWI_READY;
     }
   }
@@ -887,16 +890,16 @@ bool twi_isBusy(uint8_t dev) {
     w_wait = pre_w_wait;
     r_wait = pre_r_wait;
   } else if (twi_state[dev] == TWI_MT_TX) {
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       if (i2cmaster_CheckStopBit(dev) == false) {
-        ISR_F_SETSTOP = false;
+        ISR_F_SETSTOP[dev] = false;
         twi_state[dev] = TWI_READY;
         ret = false;
         w_wait = pre_w_wait;
       }
     }
   } else if (twi_state[dev] == TWI_MT_RX) {
-    if (ISR_F_SETSTOP) {
+    if (ISR_F_SETSTOP[dev]) {
       if (i2cmaster_CheckStopBit(dev) == false) {
         if (twi_masterBufferIndexRX[dev] < twi_masterBufferLengthRX[dev])
           length = twi_masterBufferIndexRX[dev];
@@ -909,7 +912,7 @@ bool twi_isBusy(uint8_t dev) {
             _user_data[i] = twi_masterBufferRX[dev][i];
         }
         
-        ISR_F_SETSTOP = false;
+        ISR_F_SETSTOP[dev] = false;
         twi_state[dev] = TWI_READY;
         ret = false;
         r_wait = pre_r_wait;
@@ -1066,10 +1069,10 @@ int I2C_ISR(int irq, void* data)
     
     // I2CSTAT_ACKERR
     if ((clearBit & 0x10) != 0) {
-      if (send_twi_addr == true) twi_error[dev] = MT_ADDR_NACK; else twi_error[dev] = MT_DATA_NACK;
-      send_twi_addr = false;
+      if (send_twi_addr[dev] == true) twi_error[dev] = MT_ADDR_NACK; else twi_error[dev] = MT_DATA_NACK;
+      send_twi_addr[dev] = false;
 	  i2cmaster_SetStopBit(dev);
-      ISR_F_SETSTOP = true;
+      ISR_F_SETSTOP[dev] = true;
     }
     
     // I2CSTAT_ARLOSS
@@ -1091,7 +1094,7 @@ int I2C_ISR(int irq, void* data)
       {
         if (twi_sendStop[dev]) {
             i2cmaster_SetStopBit(dev);
-            ISR_F_SETSTOP = true;
+            ISR_F_SETSTOP[dev] = true;
         }
         else
         {
@@ -1100,7 +1103,7 @@ int I2C_ISR(int irq, void* data)
           // avoid handling the interrupt until we're in the next transaction,
           // at the point where we would normally issue the start.
           i2cmaster_WriteAddrREG(dev, twi_slarw[dev], I2C_WRITE); // WRITE??
-          send_twi_addr = true;
+          send_twi_addr[dev] = true;
           i2c_DisableINT(dev, I2CINT_TXDONE | I2CINT_ACKERR | I2CINT_ARLOSS);
         }
         
@@ -1113,7 +1116,7 @@ int I2C_ISR(int irq, void* data)
       }
       else // last round
       {
-        if (ISR_F_SETSTOP == false) // restart only
+        if (ISR_F_SETSTOP[dev] == false) // restart only
           twi_state[dev] = TWI_READY;
       }
     }
@@ -1124,7 +1127,7 @@ int I2C_ISR(int irq, void* data)
       // READ -> TXDONE (send address)
       if (twi_state[dev] == TWI_MT_RX)
 	  {
-        if (send_twi_addr == true) send_twi_addr = false;
+        if (send_twi_addr[dev] == true) send_twi_addr[dev] = false;
         
 	  	if (twi_masterBufferLengthRX[dev] > 1)
 	  	  i2c_WriteDataREG(dev, DUMMY_VAL);
@@ -1132,7 +1135,7 @@ int I2C_ISR(int irq, void* data)
 		{
           if (twi_sendStop[dev]) {
             i2cmaster_SetStopBit(dev);
-            ISR_F_SETSTOP = true;
+            ISR_F_SETSTOP[dev] = true;
           }
 		  else
 		  {
@@ -1141,7 +1144,7 @@ int I2C_ISR(int irq, void* data)
 		    // avoid handling the interrupt until we're in the next transaction,
 		    // at the point where we would normally issue the start.
 		    i2cmaster_WriteAddrREG(dev, twi_slarw[dev], I2C_WRITE); // WRITE??
-		    send_twi_addr = true;
+		    send_twi_addr[dev] = true;
             i2c_DisableINT(dev, I2CINT_TXDONE | I2CINT_ACKERR | I2CINT_ARLOSS);
 		  }
 
@@ -1158,7 +1161,7 @@ int I2C_ISR(int irq, void* data)
 	    }
         else
         {
-	      if (send_twi_addr == true) send_twi_addr = false;
+	      if (send_twi_addr[dev] == true) send_twi_addr[dev] = false;
 	      
 	      // if there is data to send, send it, otherwise stop 
           if (twi_masterBufferIndexTX[dev] < twi_masterBufferLengthTX[dev])
@@ -1170,7 +1173,7 @@ int I2C_ISR(int irq, void* data)
 	      {
 	        if (twi_sendStop[dev]) {
                 i2cmaster_SetStopBit(dev);
-                ISR_F_SETSTOP = true;
+                ISR_F_SETSTOP[dev] = true;
             }
 	        else
 	        {
@@ -1180,7 +1183,7 @@ int I2C_ISR(int irq, void* data)
 	          // at the point where we would normally issue the start.
 	          i2cmaster_WriteAddrREG(dev, twi_slarw[dev], I2C_READ); // I2C_READ??
 	          twi_state[dev] = TWI_READY; // Enter next "READ" opration as soon as possible
-              send_twi_addr = true;
+              send_twi_addr[dev] = true;
               i2c_DisableINT(dev, I2CINT_TXDONE | I2CINT_ACKERR | I2CINT_ARLOSS);
 	        }
           }

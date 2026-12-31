@@ -148,9 +148,15 @@ class MotSetting
     void SetCrossbarMux(bool enableMCM);
     unsigned long GetGroupModuleNumber();
 	
+    void SetStartUpDelay(unsigned long ms);
+    unsigned long GetStartUpDelay();
+
+    void setMaxJerk(int axis, double jerk);
+    double getMaxJerk(int axis);
+
     int axis_group_number;
     machineMode_t machineMode;
-    double EGearRatio[3] = { 1.0, 1.0, 1.0 };
+    double EGearRatio[MAX_AXIS] = { 1.0 };
 
   private:
     void settingInit();
@@ -170,6 +176,8 @@ class MotSetting
 
     unsigned long motor_mc;
     int group_gpN[6];
+    unsigned long startup_delay;
+
     struct
     {
       double steps_per_mm[MAX_AXIS];
@@ -181,8 +189,7 @@ class MotSetting
       double max_feedrate_mps[MAX_AXIS];
       double acceleration;
 
-      double max_xy_jerk; // steps/sec
-      double max_z_jerk; // steps/sec
+      double max_jerk[MAX_AXIS]; // steps/sec
 
       double minimum_planner_speed;
 

@@ -7,6 +7,8 @@
 
 typedef void *EthernetFrame;
 
+#include "sws_ptpsoft.h"
+
 enum NetIfaceType {
     NIF_TYPE_PHYSICAL   = 0,
     NIF_TYPE_VIRTUAL    = 1,
@@ -68,13 +70,24 @@ public:
         return 0;
     }
     virtual void process() {}
+    virtual PtpInterface *ptpInterface(PtpTimestamping mode) {
+        if (mode == PTP_TIMESTAMP_HARDWARE)
+            return NULL;
+        return &this->_ptpSoftware;
+    }
+    virtual void onFrameReceived(const uint8_t *frame, size_t size) {
+        this->_ptpSoftware.onFrameReceived(frame, size);
+    }
+    virtual void onFrameSent(const uint8_t *frame, size_t size) {
+        this->_ptpSoftware.onFrameSent(frame, size);
+    }
 
     virtual int begin() = 0;
     virtual void end() = 0;
     virtual NetIfaceType getType() const = 0;
     virtual EthernetFrame requestFrame() = 0;
     virtual EthernetFrame receiveFrame(size_t *psize) = 0;
-    virtual void sendFrame(EthernetFrame frame, size_t size) = 0;
+    virtual int sendFrame(EthernetFrame frame, size_t size) = 0;
     virtual void releaseFrame(EthernetFrame frame) = 0;
 
 protected:
@@ -85,7 +98,7 @@ protected:
     void *_sendCompletedData;
     void (*_receivedCallback)(void *);
     void (*_sendCompletedCallback)(void *, int);
-
+    PtpSoftware _ptpSoftware;
 };
 
 #endif

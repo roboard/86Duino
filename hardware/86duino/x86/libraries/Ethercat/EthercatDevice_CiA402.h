@@ -487,6 +487,7 @@ private:
     int _setCiA402State(int state, uint32_t timeout_ms);
     int _getCiA402State();
     int _setCiA402Command(int command);
+    int _modifyControlword(uint16_t mask, uint16_t value);
     template <typename T> T _getTxPdoObject(uint16_t index, uint8_t subindex, int pdo_offset);
     template <typename T> T _getRxPdoObject(uint16_t index, uint8_t subindex, int pdo_offset);
     template <typename T> int _setRxPdoObject(uint16_t index, uint8_t subindex, int pdo_offset, T value);

@@ -39,12 +39,20 @@ class IMotCB {
     friend class MotCustomDev;
 };
 
+class IKinematicsCB {
+  protected:
+    virtual bool __inverseKinematics(double *Cartesian, double *Motor, double *PreMotor) = 0;
+    virtual bool __forwardKinematics(double *Cartesian, double *Motor) = 0;
+    virtual double __junctionFactor(double *IncomingVector, double *OutgoingVector) = 0;
+    friend class MotPlanner;
+};
+
 class MotInterface
 {
   public:
     virtual ~MotInterface() { };
 
-    virtual void st_set_position(const long &x, const long &y, const long &z) = 0;
+    virtual void st_set_position(double *pos) = 0;
     virtual long st_get_position(int axis) = 0;
     virtual void st_get_position(long *pos) = 0;
     virtual void st_set_motor_dir_invert(int axis, int invert) = 0;

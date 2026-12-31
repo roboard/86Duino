@@ -128,7 +128,7 @@ bool RH_RF69::init()
     // yourself based on knwledge of what Arduino board you are running on.
     _deviceForInterrupt[_interruptCount] = this;
     if (_interruptCount == 0)
-	   ttachRTInterrupt(interruptNumber, isr0, RISING);
+	   attachRTInterrupt(interruptNumber, isr0, RISING);
     else if (_interruptCount == 1)
 	   attachRTInterrupt(interruptNumber, isr1, RISING);
     else if (_interruptCount == 2)

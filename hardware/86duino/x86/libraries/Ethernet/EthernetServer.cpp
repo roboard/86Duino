@@ -160,6 +160,8 @@ EthernetClient EthernetServer::accept()
             this->_clients[idx]._serverIndex = idx;
             this->_clients[idx]._server = this;
             this->_clients[idx]._sock = newsock;
+            this->_clients[idx]._remoteIP = (uint32_t)sockaddr.sin_addr.SWS_s_addr;
+            this->_clients[idx]._remotePort = SWS_ntohs(sockaddr.sin_port);
             return this->_clients[idx];
         }
     }
@@ -212,6 +214,8 @@ EthernetClient EthernetServer::available()
             this->_clients[idx]._serverIndex = idx;
             this->_clients[idx]._server = this;
             this->_clients[idx]._sock = newsock;
+            this->_clients[idx]._remoteIP = (uint32_t)sockaddr.sin_addr.SWS_s_addr;
+            this->_clients[idx]._remotePort = SWS_ntohs(sockaddr.sin_port);
             return this->_clients[idx];
         }
     }

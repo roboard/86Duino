@@ -55,7 +55,7 @@ class MotInterpolator
     MotBlock *current_block;
     
     long block_steps[MAX_AXIS];
-    unsigned char block_dir_bits;
+    unsigned long block_dir_bits;
     long counter[MAX_AXIS];
 
     volatile double acc_vel_square, dec_vel_square;
@@ -67,6 +67,12 @@ class MotInterpolator
     double step_nominal;
     double acceleration_time, deceleration_time, acc_step_rate;
     double tmp_period;
+
+    void dda_run_cycle(void);
+    
+    void customDev_run_cycle(void);
+    void calculate_step_and_period(double v0, double v1, unsigned long remain_step, unsigned long &step_loop, double &period);
+    double intersection_rate(MotBlock *b);
 
     unsigned long calc_vel(double acc_time, unsigned long acc_st);
     unsigned long acc_calc(unsigned long count, unsigned long acc_st);

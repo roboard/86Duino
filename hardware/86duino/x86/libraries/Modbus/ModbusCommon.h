@@ -53,6 +53,7 @@
 #define MODBUS_SERVER_DEVICE_FAILURE                    (0x04)
 #define MODBUS_ACKNOWLEDGE                              (0x05)
 #define MODBUS_SERVER_DEVICE_BUSY                       (0x06)
+#define MODBUS_NEGATIVE_ACKNOWLEDGE                     (0x07)
 #define MODBUS_MEMORY_PARITY_ERROR                      (0x08)
 #define MODBUS_GATEWAY_PATH_UNAVAILABLE                 (0x0A)
 #define MODBUS_GATEWAY_TARGET_DEVICE_FAILED_TO_RESPOND  (0x0B)
@@ -62,5 +63,7 @@
 #define MODBUS_INVALID_CRC                              (0xE3)
 #define MODBUS_ILLEGAL_DATA_MODE                        (0xE4)
 #define MODBUS_INVALID_BUS                              (0xE5)
+#define MODBUS_BUS_BUSY                                 (0xE6)
+#define MODBUS_UNKNOWN_ERROR                            (0xFF)
 
 #endif

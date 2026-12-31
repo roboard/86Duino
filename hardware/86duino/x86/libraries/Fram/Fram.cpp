@@ -26,6 +26,7 @@ Fram::Fram() {
     io_handle = pci_p = NULL;
     MMIO_baseAddr = 0L;
     _addr = 0L;
+    framInstalled = true;
     maxCapacity = FUJITSU_MAX * 1024;
 }
 
@@ -39,6 +40,17 @@ bool Fram::begin() {
     } else
         return false;
     
+    // check if fram is installed or not
+    int _installed = 0;
+    unsigned char origVal = _read(0);
+    _write(0, 0x5A);
+    if (_read(0) != 0x5A) _installed++;
+    _write(0, 0xA5);
+    if (_read(0) != 0xA5) _installed++;
+    _write(0, origVal);
+    
+    if (_installed) framInstalled = false;
+    
     // printf("MMIO_baseAddr=%08X\n", MMIO_baseAddr);
     return true;
 }
@@ -46,7 +58,7 @@ bool Fram::begin() {
 int Fram::_write(unsigned long idx, unsigned char val) {
     unsigned short data;
     
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         idx = idx >> 1; // Don't put it out of if ((idx ...
@@ -65,7 +77,7 @@ int Fram::_write(unsigned long idx, unsigned char val) {
 
 // Note: The max address can be write is half space of byte version.
 int Fram::_write16(unsigned long idx, unsigned short val) {
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         _write((idx + 0), val & 0x00FF);
@@ -78,7 +90,7 @@ int Fram::_write16(unsigned long idx, unsigned short val) {
 }
 
 int Fram::_write32(unsigned long idx, unsigned long val) {
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         _write((idx + 0), val & 0x000000FFL);
@@ -93,7 +105,7 @@ int Fram::_write32(unsigned long idx, unsigned long val) {
 }
 
 int Fram::_write64(unsigned long idx, unsigned long long val) {
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         _write(idx, val & 0x00000000000000FFLL);
@@ -114,7 +126,7 @@ int Fram::_write64(unsigned long idx, unsigned long long val) {
 int Fram::_write64(unsigned long idx, double *val) {
     unsigned char* _val = (unsigned char*)val;
     
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         _write(idx, *_val);
@@ -133,7 +145,7 @@ int Fram::_write64(unsigned long idx, double *val) {
 }
 
 unsigned char Fram::_read(unsigned long idx) {
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         idx = idx >> 1;
@@ -149,7 +161,7 @@ unsigned char Fram::_read(unsigned long idx) {
 unsigned short Fram::_read16(unsigned long idx) {
     unsigned short data = 0;
     
-    if (io_handle == NULL) return 0;
+    if (io_handle == NULL || !framInstalled) return 0;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         data = _read(idx);
@@ -165,7 +177,7 @@ unsigned short Fram::_read16(unsigned long idx) {
 unsigned long Fram::_read32(unsigned long idx) {
     unsigned long data = 0L;
     
-    if (io_handle == NULL) return 0L;
+    if (io_handle == NULL || !framInstalled) return 0L;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         data = _read(idx);
@@ -184,7 +196,7 @@ unsigned long Fram::_read32(unsigned long idx) {
 unsigned long long Fram::_read64(unsigned long idx) {
     unsigned long long data = 0LL;
     
-    if (io_handle == NULL) return 0LL;
+    if (io_handle == NULL || !framInstalled) return 0LL;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         data = _read(idx);
@@ -208,7 +220,7 @@ double Fram::_read64_double(unsigned long idx) {
     double data = 0.0;
     unsigned char* _val = (unsigned char*)&data;
     
-    if (io_handle == NULL) return 0LL;
+    if (io_handle == NULL || !framInstalled) return 0LL;
     
     if ((idx & 0x01) != 0) { // 1, 3, 5, 7, 9, ...
         *_val = _read(idx);

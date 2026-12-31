@@ -179,6 +179,16 @@ EthernetHardwareStatus EthernetClass::hardwareStatus()
     return EthernetNoHardware;
 }
 
+PtpInterface *EthernetClass::ptpInterface(PtpTimestamping mode)
+{
+    SwsSockClass *SwsSock = (SwsSockClass *)this->_swsData;
+
+    if (SwsSock == NULL)
+        return NULL;
+
+    return SwsSock->ptpInterface(mode);
+}
+
 IPAddress EthernetClass::localIP()
 {
     SwsSockClass *SwsSock = (SwsSockClass *)this->_swsData;

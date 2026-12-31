@@ -331,7 +331,7 @@ public:
     ServoFrameKondo(const char* dir, const char* fname);
 
     bool load(const char* dir, const char* fname = NULL);
-	bool load(const String &dir, const String &fname = NULL);
+	bool load(const String &dir, const String &fname = "");
 	
     long capture(Servo &s);
     
@@ -374,8 +374,8 @@ public:
     ~ServoFramePololu();
     ServoFramePololu(const char* dir, const char* sname, const char* fname);
     
-    bool load(const char* dir, const char* sname=NULL, const char* fname=NULL);
-	bool load(const String &dir, const String &sname=NULL, const String &fname=NULL);
+    bool load(const char* dir, const char* sname = NULL, const char* fname = NULL);
+	bool load(const String &dir, const String &sname = "", const String &fname = "");
 
 	ServoFramePololu & operator = (const ServoFrame &s) {
 		int i;
@@ -397,7 +397,7 @@ public:
     ServoFrameVstone(const char* dir, const char* fname);
 
     bool load(const char* dir, const char* fname = NULL);
-	bool load(const String &dir, const String &fname = NULL);
+	bool load(const String &dir, const String &fname = "");
     
     ServoFrameVstone & operator = (const ServoFrame &s) {
 		int i;

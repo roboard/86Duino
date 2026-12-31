@@ -212,10 +212,15 @@ protected:
     EthercatMaster::Passkey getPasskey() {
         return EthercatMaster::Passkey();
     }
+    void abortAsyncTransfers();
     EthercatMaster *master;
     uint16_t slave_no;
     uint32_t vendorID;
     uint32_t productCode;
+
+private:
+    bool _coeAsyncBusy;
+    bool _eoeAsyncBusy;
 
 } _EthercatDevice_CommonDriver;
 

@@ -1,3 +1,6 @@
+/**
+ * @example MpgControl.ino
+ */
 /*
   MPG Handwheel control
   This example implements the MPG control on machine.

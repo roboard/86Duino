@@ -227,8 +227,10 @@ int HardwareSerial::availableForWrite(void)
 void HardwareSerial::flush(int w) {
     if (handle == NULL) return;
 	if (w == 0)
+        com_FlushWFIFO(handle);
+    else if (w == 1)
         com_FlushTxQueue(handle);
-    else
+    else if (w == 2)
         com_FlushRxQueue(handle);
 }
 

@@ -22,15 +22,21 @@
 #define __MODBUS_HAL_H
 
 #include <stdlib.h>
+#include <stdint.h>
 
-typedef struct {
-    int (*connect)(void *);
+typedef struct
+{
+    void *user_data;
+    int (*connect)(void *, const char *, uint16_t);
     int (*disconnect)(void *);
     int (*available)(void *);
     int (*flush)(void *);
     int (*write)(void *, void *, size_t);
     int (*read)(void *, void *, size_t);
-    void *user_data;
-} modbus_hal_t;
+
+    int (*server_begin)(void *);
+    int (*server_available)(void *);
+
+  } modbus_hal_t;
 
 #endif

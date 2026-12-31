@@ -74,13 +74,21 @@ BSD license, all text above must be included in any redistribution.
     #define GPIOP4DATA_ADDR    0x0DA4
     #define GPIOP3DATA_ADDR    0x0DA3
     #define GPIOP2DATA_ADDR    0x0DA2
+#else
+    #define GPIOP4DATA_ADDR    DATA_BA[4]
+    #define GPIOP3DATA_ADDR    DATA_BA[3]
+    #define GPIOP2DATA_ADDR    DATA_BA[2]
 #endif
 
 void myisr (void);
 
 void setPort2DIR (uint8_t byte) {
 	// set GPIO DIR register
+    #if defined (__86DUINO_EX)
 	outportb(GPIODIRBASE + 8, (inportb(GPIODIRBASE + 8) & 0xC0) | (byte & 0x3F)); // 8 = 4*2
+    #elif defined (__86DUINO_EX2)
+    outportb(DIR_BA[2], (inportb(DIR_BA[2]) & 0xC0) | (byte & 0x3F));
+    #endif
 }
 
 DMP_INLINE(void) setPort2DATA (uint8_t byte) {

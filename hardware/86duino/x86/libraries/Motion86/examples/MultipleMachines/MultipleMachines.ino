@@ -1,3 +1,6 @@
+/**
+ * @example MultipleMachines.ino
+ */
 /*
   Multiple Machines
 

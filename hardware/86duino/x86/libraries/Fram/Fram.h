@@ -32,6 +32,7 @@ class Fram {
         int readDecimals(unsigned long idx, double *buf, int size);
         
     private:
+        bool framInstalled;
         int _write(unsigned long idx, unsigned char val);
         int _write16(unsigned long idx, unsigned short val);
         int _write32(unsigned long idx, unsigned long val);

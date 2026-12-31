@@ -38,7 +38,7 @@ class MotDDA : public MotInterface
     MotDDA(MotSetting *_setting, MotStepperQueue *_squeue);
     ~MotDDA() override;
 
-    void st_set_position(const long &x, const long &y, const long &z) override;
+    void st_set_position(double *pos) override;
     long st_get_position(int axis) override;
     void st_get_position(long *pos) override;
     void st_set_motor_dir_invert(int axis, int invert) override;

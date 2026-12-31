@@ -43,6 +43,7 @@ public:
     int setPromiscuousMode(bool enable);
     int setMulticast(bool enable);
     EnetLinkstatus getLinkStatus();
+    PtpInterface *ptpInterface(PtpTimestamping mode);
 
     void getMACAddress(uint8_t *mac_address);
     uint32_t getLocalIP();

@@ -21,6 +21,9 @@ class EthercatDevice_QECR00D4CD;    /*  4 Inputs, 12 Outputs. RJ45 power [0, 0].
 class EthercatDevice_QECR00DF0K;    /* 16 Inputs,  0 Outputs. RJ45 power [0, 0]. */
 class EthercatDevice_QECR00D0FK;    /*  0 Inputs, 16 Outputs. RJ45 power [0, 0]. */
 class EthercatDevice_QECR00D88K;    /*  8 Inputs,  8 Outputs. RJ45 power [0, 0]. */
+class EthercatDevice_QECR00DT0N;    /* 32 Inputs,  0 Outputs. RJ45 power [0, 0]. Without MCU. */
+class EthercatDevice_QECR00D0TN;    /*  0 Inputs, 32 Outputs. RJ45 power [0, 0]. Without MCU. */
+class EthercatDevice_QECR00DFFN;    /* 16 Inputs, 16 Outputs. RJ45 power [0, 0]. Without MCU. */
 
 class EthercatDevice_QECR11D0FS;    /*  0 Inputs, 16 Outputs. RJ45 power [1, 1]. */
 class EthercatDevice_QECR11D0FH;    /*  0 Inputs, 16 Outputs. RJ45 power [1, 1]. High speed digital I/O. */
@@ -37,6 +40,9 @@ class EthercatDevice_QECR11D88H;    /*  8 Inputs,  8 Outputs. RJ45 power [1, 1].
 class EthercatDevice_QECR11DF0K;    /* 16 Inputs,  0 Outputs. RJ45 power [0, 0]. */
 class EthercatDevice_QECR11D0FK;    /*  0 Inputs, 16 Outputs. RJ45 power [0, 0]. */
 class EthercatDevice_QECR11D88K;    /*  8 Inputs,  8 Outputs. RJ45 power [0, 0]. */
+class EthercatDevice_QECR11DT0N;    /* 32 Inputs,  0 Outputs. RJ45 power [1, 1]. Without MCU. */
+class EthercatDevice_QECR11D0TN;    /*  0 Inputs, 32 Outputs. RJ45 power [1, 1]. Without MCU. */
+class EthercatDevice_QECR11DFFN;    /* 16 Inputs, 16 Outputs. RJ45 power [1, 1]. Without MCU. */
 
 #define LOW     (0x00)
 #define HIGH    (0x01)
@@ -220,6 +226,36 @@ public:
 class EthercatDevice_QECR11D88K : public EthercatDevice_DmpDIQ_Generic {
 public:
     EthercatDevice_QECR11D88K();
+};
+
+class EthercatDevice_QECR00DT0N : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR00DT0N();
+};
+
+class EthercatDevice_QECR00D0TN : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR00D0TN();
+};
+
+class EthercatDevice_QECR00DFFN : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR00DFFN();
+};
+
+class EthercatDevice_QECR11DT0N : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR11DT0N();
+};
+
+class EthercatDevice_QECR11D0TN : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR11D0TN();
+};
+
+class EthercatDevice_QECR11DFFN : public EthercatDevice_DmpDIQ_Generic {
+public:
+    EthercatDevice_QECR11DFFN();
 };
 
 #endif

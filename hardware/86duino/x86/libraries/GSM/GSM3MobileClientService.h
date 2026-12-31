@@ -94,6 +94,7 @@ class GSM3MobileClientService : public Client
 			@return size
 		 */
 		size_t write(uint8_t c);
+        int writeNB(uint8_t c);
 		
 		/** Write a characters buffer in request
 			@param buf			Buffer
@@ -107,6 +108,7 @@ class GSM3MobileClientService : public Client
 			@return buffer size
 		 */
 		size_t write(const uint8_t*, size_t);
+        int writeNB(const uint8_t*, size_t);
 		
 		/** Finish write request
 			@param sync			Sync mode

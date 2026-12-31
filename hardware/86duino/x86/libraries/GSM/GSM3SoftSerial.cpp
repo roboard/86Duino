@@ -44,6 +44,9 @@ https://github.com/BlueVia/Official-Arduino
 #elif defined (__86DUINO_DUO)
 	#define __TXPIN__ 3
 	#define __RXPIN__ 19
+#elif defined (__86DUINO_QEC_7) || defined (__86DUINO_QEC_9) || defined (__86DUINO_QEC_15) || defined (__86DUINO_QEC_PPC104) || defined (__86DUINO_QEC_PPC9) || defined (__86DUINO_PPC9S) || defined (__86DUINO_PPC15S)
+    #define __TXPIN__ 3
+	#define __RXPIN__ 23
 #endif
 
 #define __XON__ 0x11
@@ -72,7 +75,7 @@ typedef struct _DELAY_TABLE
 //
 #define __PARAGRAPHGUARD__ 50
 
-#if defined (__86DUINO_ZERO) || defined (__86DUINO_ONE) || defined (__86DUINO_EDUCAKE) || defined (__86DUINO_PLC) || defined (__86DUINO_AI)
+#if defined (__86DUINO_EX)
 // time unit is microseconds
 static const DELAY_TABLE table[] = 
 {
@@ -88,7 +91,7 @@ static const DELAY_TABLE table[] =
 };
 
 // static int pinMap2[EXTERNAL_NUM_INTERRUPTS] = {42, 43, 44, 18, 19, 20, 33, 34, 35, 36, 37, 38};
-#elif defined (__86DUINO_DUO)
+#elif defined (__86DUINO_EX2)
 static const DELAY_TABLE table[] = 
 {
 	//  baud    rxcenter   rxintra    rxstop    tx

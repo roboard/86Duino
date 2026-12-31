@@ -124,6 +124,16 @@ uint8_t EthernetUDP::begin(uint16_t port)
         return 0;
     }
 
+    // Allow sending to 255.255.255.255 (beginPacket with the broadcast address), as Arduino's
+    // EthernetUDP does. SwsSock checks this flag only when sending to that address.
+    if (SWS_setsockopt(sock, SWS_SOL_SOCKET, SWS_SO_BROADCAST, (const char *)&yes, sizeof(int)) < 0)
+    {
+        SWS_shutdown(sock, SWS_SD_BOTH);
+        SWS_close(sock);
+        free(buffer);
+        return 0;
+    }
+
     this->_txBuffer = buffer;
     this->_rxBuffer = buffer + UDP_PACKET_MAX_SIZE;
     this->_txSize = 0;
@@ -188,6 +198,16 @@ uint8_t EthernetUDP::beginMulticast(IPAddress ip, uint16_t port)
     }
 
     if (SWS_setsockopt(sock, SWS_SOL_SOCKET, SWS_SO_REUSEADDR, (const char *)&yes, sizeof(int)) < 0)
+    {
+        SWS_shutdown(sock, SWS_SD_BOTH);
+        SWS_close(sock);
+        free(buffer);
+        return 0;
+    }
+
+    // Allow sending to 255.255.255.255 (beginPacket with the broadcast address), as Arduino's
+    // EthernetUDP does. SwsSock checks this flag only when sending to that address.
+    if (SWS_setsockopt(sock, SWS_SOL_SOCKET, SWS_SO_BROADCAST, (const char *)&yes, sizeof(int)) < 0)
     {
         SWS_shutdown(sock, SWS_SD_BOTH);
         SWS_close(sock);

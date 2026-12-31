@@ -144,6 +144,11 @@ size_t GSM3MobileClientService::write(uint8_t c)
 	return 1;
 }
 
+int GSM3MobileClientService::writeNB(uint8_t c)
+{
+	return write(c);
+}
+
 size_t GSM3MobileClientService::write(const uint8_t* buf)
 {
 	if(!(flags & GSM3MOBILECLIENTSERVICE_WRITING))
@@ -159,6 +164,11 @@ size_t GSM3MobileClientService::write(const uint8_t* buf, size_t sz)
 	for(int i=0;i<sz;i++)
 		theGSM3MobileClientProvider->writeSocket(buf[i]);
 	return sz;
+}
+
+int GSM3MobileClientService::writeNB(const uint8_t* buf, size_t sz)
+{
+	return write(buf, sz);
 }
 
 void GSM3MobileClientService::endWrite(bool sync)

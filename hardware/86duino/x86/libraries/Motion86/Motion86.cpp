@@ -53,6 +53,9 @@ typedef struct {
   unsigned long (*MpgCommandCB)(mpgCommand_t cmd) = NULL;
   void (*setAxisPositionCB)(int axis, long pos) = NULL;
   long (*getAxisPositionCB)(int axis) = NULL;
+  bool (*__inverseKinematicsCB)(double *Cartesian, double *Motor, double *PreMotor) = NULL;
+  bool (*__forwardKinematicsCB)(double *Cartesian, double *Motor) = NULL;
+  double (*__junctionFactorCB)(double *IncomingVector, double *OutgoingVector) = NULL;
 
   double homeFeedrate[MAX_AXIS];
   int homePins[MAX_AXIS];
@@ -94,14 +97,14 @@ typedef struct {
     bool triggered[MAX_AXIS + MAX_AXIS];
     double location, diff;
     bool dir;
-    if (jogUpdateT + 15 < timer_NowTime()) return false;
+    if (jogUpdateT + 15 > timer_NowTime()) return false;
     jogUpdateT = timer_NowTime();
     switch (setting->machineMode)
     {
     case JogMode:
-      for (i = READ_JOG_X_POSITIVE; i <= READ_JOG_Z_NEGATIVE; i++)
+      for (i = 0; i < MAX_AXIS * 2; i++)
         triggered[i] = MC_JogCommand((jogCommand_t)i) == true;
-      for (i = AXIS_X; i <= AXIS_Z; i++)
+      for (i = 0; i < MAX_AXIS; i++)
       {
         if (triggered[i * 2] && !triggered[i * 2 + 1])
           jogTriggerCounter[i] = jogTriggerCounter[i] < detectTimes ? jogTriggerCounter[i] + 1 : detectTimes;
@@ -111,15 +114,14 @@ typedef struct {
           jogTriggerCounter[i] = 0;
         jogVector[i] = jogTriggerCounter[i] / detectTimes;
       }
-      if (jogVector[AXIS_X] != 0.0 || jogVector[AXIS_Y] != 0.0 || jogVector[AXIS_Z] != 0.0)
-      {
-        return g_code->prepare_jog_move(jogVector);
-      }
+      for (i = 0; i < MAX_AXIS; i++)
+        if (jogVector[i] != 0.0)
+          return g_code->prepare_jog_move(jogVector);
       break;
     case IncJogMode:
-      for (i = READ_JOG_X_POSITIVE; i <= READ_JOG_Z_NEGATIVE; i++)
+      for (i = 0; i < MAX_AXIS * 2; i++)
         triggered[i] = MC_JogCommand((jogCommand_t)i) == true;
-      for (i = AXIS_X; i <= AXIS_Z; i++)
+      for (i = 0; i < MAX_AXIS; i++)
       {
         jogVector[i] = 0;
         if (triggered[i * 2] && !triggered[i * 2 + 1])
@@ -131,14 +133,19 @@ typedef struct {
         else
           jogTriggerCounter[i] = 0;
       }
-      if (jogVector[AXIS_X] != 0.0 || jogVector[AXIS_Y] != 0.0 || jogVector[AXIS_Z] != 0.0)
+      for (i = 0; i < MAX_AXIS; i++)
       {
-        if (g_code->prepare_jog_move(jogVector))
+        if (jogVector[i] != 0.0)
         {
-          for (i = AXIS_X; i <= AXIS_Z; i++)
-            if (jogVector[i] != 0.0)
-              jogTriggerCounter[i] = 0;
-          return true;
+          if (g_code->prepare_jog_move(jogVector))
+          {
+            for (i = 0; i < MAX_AXIS; i++)
+              if (jogVector[i] != 0.0)
+                jogTriggerCounter[i] = 0;
+            return true;
+          }
+          else
+            break;
         }
       }
       break;
@@ -148,7 +155,7 @@ typedef struct {
         mpgPreLocation = location;
       if (mpgPreLocation != location)
       {
-        for (i = AXIS_X; i <= AXIS_Z; i++)
+        for (i = 0; i < MAX_AXIS; i++)
           jogVector[i] = 0;
 
         diff = location - mpgPreLocation;
@@ -180,20 +187,35 @@ typedef struct {
 } MotionController_t;
 
 
-static _HelperTask* _jogTaskRTC = NULL;
 static char buffer[512];
 static MotionController_t MC_Group[__TOTAL_MACHINE_CNT];
 static volatile bool MC_Group_inUse[__TOTAL_MACHINE_CNT] = {false, false, false, false, false, false};
 
-static void jog_task_handler()
+// One helper task per group, so a group waiting for queue space (long G1/arc) or in G4 does not
+// block the other groups. A task is created on the first machineOn() of its group and is never
+// destroyed: pausing/killing a _HelperTask breaks the task chain of the scheduler, and deleting
+// it is not reliable. While the group is not in use, the task just returns.
+static _HelperTask* MC_Group_helperTask[__TOTAL_MACHINE_CNT] = {NULL, NULL, NULL, NULL, NULL, NULL};
+// The helper task of the group is inside the group's objects (it may yield in the middle)
+static volatile bool MC_Group_helperBusy[__TOTAL_MACHINE_CNT] = {false, false, false, false, false, false};
+
+static void helper_group_handler(int group)
 {
-  int i;
-  for (i = 0; i < __TOTAL_MACHINE_CNT; i++)
-  {
-    if (MC_Group_inUse[i])
-      MC_Group[i].MC_JogCallback();
-  }
+  if (!MC_Group_inUse[group]) return;
+  MC_Group_helperBusy[group] = true;
+  MC_Group[group].MC_JogCallback();
+  if (MC_Group_inUse[group])
+    MC_Group[group].g_code->UpdateCommandBuffer();
+  MC_Group_helperBusy[group] = false;
 }
+
+// _HelperTask::registerFunc() takes no argument, so each group needs its own entry function
+template <int N> static void helper_task_handler() { helper_group_handler(N); }
+static void (* const helper_task_handlers[__TOTAL_MACHINE_CNT])(void) = {
+  helper_task_handler<0>, helper_task_handler<1>, helper_task_handler<2>,
+  helper_task_handler<3>, helper_task_handler<4>, helper_task_handler<5>
+};
+static_assert(__TOTAL_MACHINE_CNT == 6, "update MC_Group_helperTask / helper_task_handlers");
 
 Machine::Machine(axisGroup_t axis_group)
 {
@@ -230,14 +252,15 @@ Machine::Machine(axisGroup_t axis_group)
   
   if (axis_group < CUSTOM_MACHINE_0)
     MC_Group[axis_group_number].motDevice = new MotDDA(MC_Group[axis_group_number].setting, MC_Group[axis_group_number].squeue);
-  else
+  else    
     MC_Group[axis_group_number].motDevice = new MotCustomDev(MC_Group[axis_group_number].machine, MC_Group[axis_group_number].setting, MC_Group[axis_group_number].squeue);
 
-  MC_Group[axis_group_number].planner = new MotPlanner(MC_Group[axis_group_number].setting, MC_Group[axis_group_number].bqueue, MC_Group[axis_group_number].squeue, MC_Group[axis_group_number].motDevice);
+
+  MC_Group[axis_group_number].planner = new MotPlanner(MC_Group[axis_group_number].machine, MC_Group[axis_group_number].setting, MC_Group[axis_group_number].bqueue, MC_Group[axis_group_number].squeue, MC_Group[axis_group_number].motDevice);
   MC_Group[axis_group_number].interpolator = new MotInterpolator(MC_Group[axis_group_number].setting, MC_Group[axis_group_number].bqueue, MC_Group[axis_group_number].squeue, MC_Group[axis_group_number].motDevice);
   MC_Group[axis_group_number].g_code = new MotGcode(MC_Group[axis_group_number].setting, MC_Group[axis_group_number].bqueue, MC_Group[axis_group_number].squeue, MC_Group[axis_group_number].planner, MC_Group[axis_group_number].interpolator);
   MC_Group[axis_group_number].incJogPerMM = 1.0;
-  for (int i = AXIS_X; i <= AXIS_Z; i++)
+  for (int i = 0; i < MAX_AXIS; i++)
   {
     MC_Group[axis_group_number].localJogPins[i] = -1;
     MC_Group[axis_group_number].localJogPins[MAX_AXIS + i] = -1;
@@ -253,7 +276,39 @@ Machine::Machine(axisGroup_t axis_group)
 
 Machine::~Machine()
 {
+  int i;
+  Machine *slave;
   if (!isValid()) return;
+
+  slave = MC_Group[axis_group_number].g_code->isEGearAttached() ? MC_Group[axis_group_number].EGear_Machine : NULL;
+
+  // Stop the machine and release the interrupt / helper task before freeing anything
+  if (getMachineMode() != MachineOff)
+  {
+    emgStop();
+    machineOff();
+  }
+  // The helper task may be suspended inside this group (e.g. waiting in gcode_parse),
+  // the EMG status makes it return, so let it leave before the objects are deleted.
+  while (MC_Group_helperBusy[axis_group_number])
+  {
+    helperYield();
+    yield();
+  }
+  // emgStop() also stopped the EGear slave, clear it so the slave can be used again
+  if (slave != NULL && slave->isValid())
+    MC_Group[slave->axis_group_number].g_code->SetEMGStatus(false);
+
+  // Detach this machine from any master that uses it as an EGear slave
+  for (i = 0; i < __TOTAL_MACHINE_CNT; i++)
+  {
+    if (i == axis_group_number || !MC_Group[i].machine) continue;
+    if (MC_Group[i].EGear_Machine == this)
+    {
+      MC_Group[i].g_code->DettachEGear();
+      MC_Group[i].EGear_Machine = NULL;
+    }
+  }
 
   // close MC_Group[axis_group_number]
   delete MC_Group[axis_group_number].g_code;
@@ -263,6 +318,9 @@ Machine::~Machine()
   delete MC_Group[axis_group_number].squeue;
   delete MC_Group[axis_group_number].bqueue;
   delete MC_Group[axis_group_number].setting;
+
+  // Reset the slot (pointers, callbacks, EGear link) so the group can be constructed again
+  MC_Group[axis_group_number] = MotionController_t();
 
   axis_group_number = MACHINE_UNUSED;
 }
@@ -281,8 +339,30 @@ bool Machine::config_MaxAcc(double max_acc)
   if (!isValid()) return false;
   if (getMachineMode() != MachineOff) return false;
   MC_Group[axis_group_number].g_code->SetAcceleration(max_acc);
-  for (i = AXIS_X; i <= AXIS_Z; i++)
-    MC_Group[axis_group_number].g_code->SetMotorAcceleration(i, max_acc);
+  return true;
+}
+
+bool Machine::config_MaxMotorAcc(machineAxis_t axis, double max_acc)
+{
+  if (!isValid()) return false;
+  if (getMachineMode() != MachineOff) return false;
+  MC_Group[axis_group_number].g_code->SetMotorAcceleration(axis, max_acc);
+  return true;
+}
+
+bool Machine::config_MaxJerk(machineAxis_t axis, double max_jerk)
+{
+  if (!isValid()) return false;
+  if (getMachineMode() != MachineOff) return false;
+  MC_Group[axis_group_number].setting->setMaxJerk(axis, max_jerk);
+  return true;
+}
+
+bool Machine::config_StartUpDelay(int ms)
+{
+  if (!isValid()) return false;
+  if (getMachineMode() != MachineOff) return false;
+  MC_Group[axis_group_number].setting->SetStartUpDelay(ms);
   return true;
 }
 
@@ -365,6 +445,36 @@ bool Machine::config_EGearSlave(Machine &target, double xRatio, double yRatio, d
   return true;
 }
 
+bool Machine::config_EGearSlave(axisGroup_t axis_group, double xRatio, double yRatio, double zRatio)
+{
+  int target = MACHINE_UNUSED;
+  if (!isValid()) return false;
+  if (getMachineMode() != MachineOff) return false;
+
+  if (axis_group >= CUSTOM_MACHINE_0 && axis_group <= CUSTOM_MACHINE_2)
+  {
+    target = axis_group - CUSTOM_MACHINE_0 + __LOCAL_MACHINE_CNT;
+  }
+  else
+  {
+    target = axis_group;
+  }
+
+  if (!MC_Group[target].machine)
+  {
+    target = MACHINE_UNUSED;
+  }
+  if (target != MACHINE_UNUSED)
+  {
+    if (MC_Group[target].setting->machineMode != MachineOff) return false;
+    return config_EGearSlave(*MC_Group[target].machine, xRatio, yRatio, zRatio);
+  }
+
+  MC_Group[axis_group_number].g_code->DettachEGear();
+  return true;
+}
+
+
 bool Machine::config_HomeController_Callback(int (*cb)(homeCommand_t))
 {
   if (!isValid()) return false;
@@ -398,6 +508,18 @@ bool Machine::config_CustomActuators_Callbacks(void (*setCB)(int, long), long (*
   if (!MC_Group[axis_group_number].motDevice->isType<MotCustomDev>()) return false;
   MC_Group[axis_group_number].setAxisPositionCB = setCB;
   MC_Group[axis_group_number].getAxisPositionCB = getCB;
+  return true;
+}
+
+bool Machine::config_CustomKinematics_Callbacks(bool (*ikCB)(double *, double *, double *), 
+                                                bool (*fkCB)(double *, double *), 
+                                                double (*jfCB)(double *, double *))
+{
+  if (!isValid()) return false;
+  if (getMachineMode() != MachineOff) return false;
+  MC_Group[axis_group_number].__inverseKinematicsCB = ikCB;
+  MC_Group[axis_group_number].__forwardKinematicsCB = fkCB;
+  MC_Group[axis_group_number].__junctionFactorCB = jfCB;
   return true;
 }
 
@@ -444,6 +566,32 @@ void Machine::getActualPos(double &x, double &y, double &z)
   z = work_pos[AXIS_Z];
 }
 
+double Machine::getMachinePos(machineAxis_t axis)
+{
+  if (!isValid()) return -1;
+  return MC_Group[axis_group_number].g_code->GetMachinePos(axis);
+}
+
+void Machine::getMachinePos(double &x, double &y, double &z)
+{
+  if (!isValid()) return;
+  double machine_pos[MAX_AXIS];
+  MC_Group[axis_group_number].g_code->GetMachinePos(machine_pos);
+  x = machine_pos[AXIS_X];
+  y = machine_pos[AXIS_Y];
+  z = machine_pos[AXIS_Z];
+}
+
+bool Machine::setMachinePos(double *pos)
+{
+  if (!isValid()) return false;
+  if (pos == NULL) return false;
+  if (getMachineMode() != MachineOn) return false;
+  if (isMoving()) return false;
+  if (isEGearSlave()) return false;
+  return MC_Group[axis_group_number].g_code->SetMachinePosition(pos, MAX_AXIS);
+}
+
 double Machine::getFeedrateOverride()
 {
   if (!isValid()) return -1;
@@ -456,16 +604,34 @@ pulseMode_t Machine::getPulseMode(machineAxis_t axis)
   return MC_Group[axis_group_number].setting->GetPulseMode(axis);
 }
 
-int Machine::getCmdCount()
+int Machine::getStepCount()
+{
+  if (!isValid()) return -1;
+  return MC_Group[axis_group_number].squeue->get_stepper_num();
+}
+
+int Machine::getBlockCount()
 {
   if (!isValid()) return -1;
   return MC_Group[axis_group_number].g_code->getBlockCount();
 }
 
-int Machine::getFreeCmdCount()
+int Machine::getFreeBlockCount()
 {
   if (!isValid()) return -1;
   return MC_Group[axis_group_number].g_code->getFreeBlockCount();
+}
+
+int Machine::getCmdCount()
+{
+  if (!isValid()) return -1;
+  return MC_Group[axis_group_number].g_code->getCmdBufferCount();
+}
+
+int Machine::getFreeCmdCount()
+{
+  if (!isValid()) return -1;
+  return MC_Group[axis_group_number].g_code->getCmdBufferFreeCount();
 }
 
 void Machine::setDefaultFeedrate(double feedrate)
@@ -501,6 +667,38 @@ void Machine::setAbsolute()
   gcode("G90");
 }
 
+bool Machine::selectWorkCoord(int wcs)
+{
+  if (!isValid()) return false;
+  if (wcs < 1 || wcs > MAX_WCS) return false;
+  snprintf(buffer, sizeof(buffer), "G%d", 53 + wcs);
+  return gcode(buffer);
+}
+
+int Machine::getWorkCoord()
+{
+  if (!isValid()) return -1;
+  return MC_Group[axis_group_number].g_code->GetWorkCoord();
+}
+
+bool Machine::setWorkOffset(int wcs, double x, double y, double z)
+{
+  if (!isValid()) return false;
+  if (wcs < 1 || wcs > MAX_WCS) return false;
+  int len = snprintf(buffer, sizeof(buffer), "G10 L2 P%d X%.5f Y%.5f Z%.5f", wcs, x, y, z);
+  if (len >= sizeof(buffer)) return false;
+  return gcode(buffer);
+}
+
+void Machine::getWorkOffset(int wcs, double &x, double &y, double &z)
+{
+  if (!isValid()) return;
+  if (wcs < 1 || wcs > MAX_WCS) return;
+  x = MC_Group[axis_group_number].g_code->GetWorkOffset(wcs, AXIS_X);
+  y = MC_Group[axis_group_number].g_code->GetWorkOffset(wcs, AXIS_Y);
+  z = MC_Group[axis_group_number].g_code->GetWorkOffset(wcs, AXIS_Z);
+}
+
 double Machine::computePPU_Belt(double pulses_per_revolution, double belt_pitch, double pulley_tooth_count)
 {
   if (belt_pitch <= 0 || pulley_tooth_count <= 0)
@@ -532,6 +730,19 @@ bool Machine::isValid()
   return axis_group_number != MACHINE_UNUSED;
 }
 
+bool Machine::isEGearSlave()
+{
+  int i;
+  if (!isValid()) return false;
+  for (i = 0; i < __TOTAL_MACHINE_CNT; i++)
+  {
+    if (i == axis_group_number || !MC_Group[i].machine) continue;
+    if (MC_Group[i].EGear_Machine == this && MC_Group[i].g_code->isEGearAttached())
+      return true;
+  }
+  return false;
+}
+
 bool Machine::isCmdBufferFull()
 {
   if (!isValid()) return false;
@@ -559,17 +770,16 @@ void Machine::machineOn()
   for (i = 0; i < __TOTAL_MACHINE_CNT; i++)
     isUse |= MC_Group_inUse[i];
   if (!isUse)
-  {
     MotInterpolator::AttachInterrupt();
 
-    if (_jogTaskRTC == NULL)
-    {
-      _jogTaskRTC = myHelper.startLoop(100 * 1024);
-      if (_jogTaskRTC == NULL) return;
-      myHelper.start(0);
-      _jogTaskRTC->registerFunc(jog_task_handler);
-      _jogTaskRTC->start();
-    }
+  if (MC_Group_helperTask[axis_group_number] == NULL)
+  {
+    _HelperTask *task = myHelper.startLoop(100 * 1024);
+    if (task == NULL) return;
+    myHelper.start(0);
+    task->registerFunc(helper_task_handlers[axis_group_number]);
+    task->start();
+    MC_Group_helperTask[axis_group_number] = task;
   }
   MC_Group[axis_group_number].motDevice->AttachIfIdle();
   MC_Group[axis_group_number].motDevice->Init();
@@ -703,6 +913,8 @@ bool Machine::gcode(char *cmd)
 {
   if (!isValid()) return false;
   if (getMachineMode() != MachineOn) return false;
+  // The slave's planner is fed by its master, its own parser position is not kept up to date
+  if (isEGearSlave()) return false;
   MC_Group[axis_group_number].g_code->process_commands(cmd);
   return true;
 }
@@ -710,13 +922,17 @@ bool Machine::gcode(char *cmd)
 void Machine::home()
 {
   int i, j, cmd;
-  bool relativeMode = MC_Group[axis_group_number].g_code->IsRelativeMode();
-  bool softLimitMode = MC_Group[axis_group_number].g_code->GetSoftLimitMode();
+  bool relativeMode, softLimitMode;
   double move[3] = { -100000, 5, -10 };
+  double origin[3] = { 0.0, 0.0, 0.0 };
   MotPlanner* EGear_p = NULL;
 
   if (!isValid()) return;
   if (getMachineMode() != MachineOn) return;
+  // An attached slave is homed by its master (the master detaches it first)
+  if (isEGearSlave()) return;
+  relativeMode = MC_Group[axis_group_number].g_code->IsRelativeMode();
+  softLimitMode = MC_Group[axis_group_number].g_code->GetSoftLimitMode();
 
   if (MC_Group[axis_group_number].g_code->isEGearAttached())
   {
@@ -754,13 +970,18 @@ void Machine::home()
         }
       }
     }
-    gcode("G92 X0 Y0 Z0");
+    while (isMoving())
+    {
+      helperYield();
+      yield();
+    }
+    MC_Group[axis_group_number].g_code->SetMachinePosition(origin, 3);
     if (softLimitMode) enableSoftLimit();
     if (!relativeMode) setAbsolute();
   }
   else
   {
-    gcode("G92 X0 Y0 Z0");
+    MC_Group[axis_group_number].g_code->SetMachinePosition(origin, 3);
   }
 
   if (EGear_p != NULL)
@@ -800,6 +1021,7 @@ void Machine::feedrateOverride(double ratio)
 {
   if (!isValid()) return;
   if (getMachineMode() == MachineOff) return;
+  if (isEGearSlave()) return; // the master replans the slave with its own ratio
   MC_Group[axis_group_number].g_code->SetFeedrateRatio(ratio);
 }
 
@@ -809,7 +1031,8 @@ bool Machine::line(double x, double y, double z, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  sprintf(buffer, "G1 X%.5f Y%.5f Z%.5f F%.5f", x, y, z, defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G1 X%.5f Y%.5f Z%.5f F%.5f", x, y, z, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode(buffer);
   return true;
 }
@@ -820,8 +1043,9 @@ bool Machine::arcXY(double cX, double cY, double dstX, double dstY, bool revDir,
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f I%.5f J%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, cX, cY, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G17");
-  sprintf(buffer, "G%d X%.5f Y%.5f I%.5f J%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, cX, cY, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -832,8 +1056,9 @@ bool Machine::arcXZ(double cX, double cZ, double dstX, double dstZ, bool revDir,
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Z%.5f I%.5f K%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, cX, cZ, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G18");
-  sprintf(buffer, "G%d X%.5f Z%.5f I%.5f K%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, cX, cZ, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -844,8 +1069,9 @@ bool Machine::arcYZ(double cY, double cZ, double dstY, double dstZ, bool revDir,
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d Y%.5f Z%.5f J%.5f K%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, cY, cZ, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G19");
-  sprintf(buffer, "G%d Y%.5f Z%.5f J%.5f K%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, cY, cZ, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -856,8 +1082,9 @@ bool Machine::arcXY(double r, double dstX, double dstY, bool revDir, double feed
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f R%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, r, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G17");
-  sprintf(buffer, "G%d X%.5f Y%.5f R%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, r, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -868,8 +1095,9 @@ bool Machine::arcXZ(double r, double dstX, double dstZ, bool revDir, double feed
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Z%.5f R%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, r, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G18");
-  sprintf(buffer, "G%d X%.5f Z%.5f R%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, r, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -880,8 +1108,9 @@ bool Machine::arcYZ(double r, double dstY, double dstZ, bool revDir, double feed
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d Y%.5f Z%.5f R%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, r, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
   gcode("G19");
-  sprintf(buffer, "G%d Y%.5f Z%.5f R%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, r, defaultFeedrate);
   gcode(buffer);
   return true;
 }
@@ -892,10 +1121,11 @@ bool Machine::arcXY_Theta(double cX, double cY, double theta, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G17");
   double dstX, dstY;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cY, theta, &dstX, &dstY);
-  sprintf(buffer, "G%d X%.5f Y%.5f I%.5f J%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, cX, cY, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f I%.5f J%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, cX, cY, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G17");
   gcode(buffer);
   return true;
 }
@@ -906,10 +1136,11 @@ bool Machine::arcXZ_Theta(double cX, double cZ, double theta, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G18");
   double dstX, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cZ, theta, &dstX, &dstZ);
-  sprintf(buffer, "G%d X%.5f Z%.5f I%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstZ, cX, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Z%.5f I%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstZ, cX, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G18");
   gcode(buffer);
   return true;
 }
@@ -920,10 +1151,11 @@ bool Machine::arcYZ_Theta(double cY, double cZ, double theta, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G19");
   double dstY, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cY, cZ, theta, &dstY, &dstZ);
-  sprintf(buffer, "G%d Y%.5f Z%.5f J%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstY, dstZ, cY, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d Y%.5f Z%.5f J%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstY, dstZ, cY, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G19");
   gcode(buffer);
   return true;
 }
@@ -934,10 +1166,11 @@ bool Machine::circleXY(double cX, double cY, bool revDir, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G17");
   double dstX, dstY;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cY, M_PI * 2, &dstX, &dstY);
-  sprintf(buffer, "G%d X%.5f Y%.5f I%.5f J%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, cX, cY, defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f I%.5f J%.5f F%.5f", revDir ? 2 : 3, dstX, dstY, cX, cY, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G17");
   gcode(buffer);
   return true;
 }
@@ -948,10 +1181,11 @@ bool Machine::circleXZ(double cX, double cZ, bool revDir, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G18");
   double dstX, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cZ, M_PI * 2, &dstX, &dstZ);
-  sprintf(buffer, "G%d X%.5f Z%.5f I%.5f K%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, cX, cZ, defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Z%.5f I%.5f K%.5f F%.5f", revDir ? 2 : 3, dstX, dstZ, cX, cZ, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G18");
   gcode(buffer);
   return true;
 }
@@ -962,10 +1196,11 @@ bool Machine::circleYZ(double cY, double cZ, bool revDir, double feedrate)
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G19");
   double dstY, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cY, cZ, M_PI * 2, &dstY, &dstZ);
-  sprintf(buffer, "G%d Y%.5f Z%.5f J%.5f K%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, cY, cZ, defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d Y%.5f Z%.5f J%.5f K%.5f F%.5f", revDir ? 2 : 3, dstY, dstZ, cY, cZ, defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G19");
   gcode(buffer);
   return true;
 }
@@ -976,10 +1211,11 @@ bool Machine::helicalXY(double cX, double cY, double dstZ, double theta, double 
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G17");
   double dstX, dstY;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cY, theta, &dstX, &dstY);
-  sprintf(buffer, "G%d X%.5f Y%.5f Z%.5f I%.5f J%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cX, cY, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f Z%.5f I%.5f J%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cX, cY, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G17");
   gcode(buffer);
   return true;
 }
@@ -990,10 +1226,11 @@ bool Machine::helicalXZ(double cX, double cZ, double dstY, double theta, double 
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G18");
   double dstX, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cX, cZ, theta, &dstX, &dstZ);
-  sprintf(buffer, "G%d X%.5f Y%.5f Z%.5f I%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cX, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f Z%.5f I%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cX, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G18");
   gcode(buffer);
   return true;
 }
@@ -1004,10 +1241,11 @@ bool Machine::helicalYZ(double cY, double cZ, double dstX, double theta, double 
   if (getMachineMode() != MachineOn) return false;
   if (feedrate > 0)
     setDefaultFeedrate(feedrate);
-  gcode("G19");
   double dstY, dstZ;
   MC_Group[axis_group_number].g_code->ComputeDst(cY, cZ, theta, &dstY, &dstZ);
-  sprintf(buffer, "G%d X%.5f Y%.5f Z%.5f J%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cY, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  int len = snprintf(buffer, sizeof(buffer), "G%d X%.5f Y%.5f Z%.5f J%.5f K%.5f P%d F%.5f", theta < 0 ? 2 : 3, dstX, dstY, dstZ, cY, cZ, (int)ceil(fabs(theta) / (M_PI * 2)), defaultFeedrate);
+  if (len >= sizeof(buffer)) return false;
+  gcode("G19");
   gcode(buffer);
   return true;
 }
@@ -1017,13 +1255,14 @@ void Machine::beginJog(bool incJog)
   int i;
   if (!isValid()) return;
   if (getMachineMode() != MachineOn) return;
+  if (isEGearSlave()) return;
   while (isMoving())
   {
     helperYield();
     yield();
   }
 
-  for (i = AXIS_X; i <= AXIS_Z; i++)
+  for (i = 0; i < MAX_AXIS; i++)
   {
     MC_Group[axis_group_number].jogTriggerCounter[i] = 0;
     MC_Group[axis_group_number].jogVector[i] = 0;
@@ -1093,6 +1332,7 @@ void Machine::beginMpg()
 {
   if (!isValid()) return;
   if (getMachineMode() != MachineOn) return;
+  if (isEGearSlave()) return;
   while (isMoving())
   {
     helperYield();
@@ -1155,7 +1395,7 @@ void Machine::setMpgSpeed(double feedrate)
 void Machine::setMpgAxis(machineAxis_t axis)
 {
   if (!isValid()) return;
-  if (axis < AXIS_X || axis > AXIS_Z) return;
+  if (axis < 0 || axis >= MAX_AXIS) return;
   MC_Group[axis_group_number].mpgAxis = axis;
 }
 
@@ -1193,7 +1433,7 @@ void Machine::updateAxes()
 
 int Machine::homeIoHelper(homeCommand_t cmd)
 {
-  if (cmd < READ_HOME_X || cmd > READ_HOME_Z) return -1;
+  if (cmd < 0 || cmd >= MAX_AXIS) return -1;
   if (MC_Group[axis_group_number].homePins[cmd] < 0) return -1;
   return digitalRead(MC_Group[axis_group_number].homePins[cmd]) == 0;
 }
@@ -1225,6 +1465,42 @@ long Machine::getAxisPosition(int axis)
 {
   if (!MC_Group[axis_group_number].getAxisPositionCB) return 0;
   return MC_Group[axis_group_number].getAxisPositionCB(axis);
+}
+
+bool Machine::__inverseKinematics(double *Cartesian, double *Motor, double *PreMotor) 
+{
+  if (!MC_Group[axis_group_number].__inverseKinematicsCB)
+  {
+    int i, Used_Axis = MC_Group[axis_group_number].setting->getUsedAxis();
+    for (i = 0; i < Used_Axis; i++) {
+      Motor[i] = Cartesian[i];
+    }
+    return true;
+  }
+  else
+    return MC_Group[axis_group_number].__inverseKinematicsCB(Cartesian, Motor, PreMotor);
+}
+
+bool Machine::__forwardKinematics(double *Cartesian, double *Motor) 
+{
+  if (!MC_Group[axis_group_number].__forwardKinematicsCB)
+  {
+    int i, Used_Axis = MC_Group[axis_group_number].setting->getUsedAxis();
+    for (i = 0; i < Used_Axis; i++) {
+      Cartesian[i] = Motor[i];
+    }
+    return true;
+  }
+  else
+    return MC_Group[axis_group_number].__forwardKinematicsCB(Cartesian, Motor);
+}
+
+double Machine::__junctionFactor(double *IncomingVector, double *OutgoingVector)
+{
+  if (!MC_Group[axis_group_number].__junctionFactorCB)
+    return 1.0;
+  else
+    return MC_Group[axis_group_number].__junctionFactorCB(IncomingVector, OutgoingVector);
 }
 
 machineMode_t Machine::getMachineMode()

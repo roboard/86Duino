@@ -30,10 +30,17 @@ const int __LOCAL_MACHINE_CNT = 3;
 const int __CUSTOM_MACHINE_CNT = 3;
 const int __TOTAL_MACHINE_CNT = __LOCAL_MACHINE_CNT + __CUSTOM_MACHINE_CNT;
 // Maximum no. of axes in one motion controller
-const int MAX_AXIS = 3;
+const int MAX_AXIS = 9;
 
 const int X_AXIS = 0;
 const int Y_AXIS = 1;
 const int Z_AXIS = 2;
+const int U_AXIS = 3;
+const int V_AXIS = 4;
+const int W_AXIS = 5;
+const int A_AXIS = 6;
+const int B_AXIS = 7;
+const int C_AXIS = 8;
 
+const char __AXIS_CODES[10] = {'X','Y','Z','U','V','W','A','B','C', '\0'};
 #endif

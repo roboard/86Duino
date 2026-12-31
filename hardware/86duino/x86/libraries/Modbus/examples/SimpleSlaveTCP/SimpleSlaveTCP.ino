@@ -39,9 +39,9 @@ uint8_t write_multiple_registers(uint8_t function, uint16_t address, uint16_t le
 
     for (i = address; i < address + length; i++) {
         if (i == 16)
-            command = (command & 0xFF00) | node.readHoldingRegister(i);
+            command = (command & 0xFFFF0000) | (uint16_t)node.readHoldingRegister(i);
         else if (i == 17)
-            command = (command & 0x00FF) | (node.readHoldingRegister(i) << 16);
+            command = (command & 0x0000FFFF) | ((uint32_t)(uint16_t)node.readHoldingRegister(i) << 16);
     }
 
     return MODBUS_SUCCESS;

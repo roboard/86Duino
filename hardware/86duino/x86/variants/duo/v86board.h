@@ -72,7 +72,7 @@ struct pinsconfig {
 	void (*userfunc)(void);
 };
 	
-#define PINS                       (8) // GPIO PINS (8)
+#define PINS                       (59)
 #define EXTERNAL_NUM_INTERRUPTS    (15)
 #define CRBTABLE_SIZE              (0x130)
 #define FLASH_CRASH_LED_PIN        (13)
@@ -81,7 +81,10 @@ struct pinsconfig {
 
 // #define CRB_DEBUGMODE
 
-// EX3 EBOX Settings
+/*// EX3 EBOX Settings
+
+#define PINS                       (8)
+
 static const uint8_t SS   = 10;
 static const uint8_t MOSI = 11;
 static const uint8_t MISO = 12;
@@ -104,8 +107,9 @@ static struct pinsconfig PIN86[PINS] =
 };
 
 static int INTPINSMAP[EXTERNAL_NUM_INTERRUPTS] = {0, 0, 0};
+*/
 
-/*// DUO Settings
+// DUO Settings
 static const uint8_t SS   = 10;
 static const uint8_t MOSI = 11;
 static const uint8_t MISO = 12;
@@ -204,7 +208,7 @@ static int CROSSBARTABLE[CRBTABLE_SIZE] = {0x03, 0x08, 0x02, 0x01, 0x00, 0x09, 0
                                            0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x08, 0x08, 0x01, 0x01, 0x01, 0x01,
                                            0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
 #endif
-*/
+
 
 
 #endif

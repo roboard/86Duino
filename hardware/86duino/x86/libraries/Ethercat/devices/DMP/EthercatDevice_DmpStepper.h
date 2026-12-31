@@ -10,6 +10,7 @@ class EthercatDevice_QECR00MP3S;
 class EthercatDevice_QECR11MV3S;
 class EthercatDevice_QECR00MV3S;
 class EthercatDevice_QECR11MV6S;
+class EthercatDevice_QECR00MV6S;
 
 /* Machine Axes. */
 #define ECAT_MACHINE_X_AXIS (0)
@@ -313,6 +314,11 @@ public:
 class EthercatDevice_QECR11MV6S : public EthercatDevice_DmpStepper_Generic {
 public:
     EthercatDevice_QECR11MV6S();
+};
+
+class EthercatDevice_QECR00MV6S : public EthercatDevice_DmpStepper_Generic {
+public:
+    EthercatDevice_QECR00MV6S();
 };
 
 #endif

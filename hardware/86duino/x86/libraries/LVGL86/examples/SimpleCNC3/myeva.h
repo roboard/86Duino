@@ -4,18 +4,26 @@
 #include <stdint.h>
 #include "Arduino.h"
 #include "Ethercat.h"
-#include "VirtualSerial.h"
-#include "VirtualLcm.h"
-#include "VirtualMpg.h"
-#include "VirtualKeypad.h"
-#include "VirtualLcd.h"
-#include "VirtualMic.h"
-#include "VirtualSpeaker.h"
-#include "VirtualServo.h"
-#include "VirtualCNC.h"
-#include "VirtualEncoder.h"
-#include "VirtualEMSensor.h"
-#include "VirtualForceSensor.h"
+#include "Ethernet.h"
+#include "86EVA/pt.h"
+#include "86EVA/list.h"
+#include "86EVA/timer.h"
+#include "86EVA/crc.h"
+#include "86EVA/NetworkEoE.h"
+#include "86EVA/EcProtocolDefs.h"
+#include "86EVA/NetworkSerial.h"
+#include "86EVA/VirtualSerial.h"
+#include "86EVA/VirtualLcm.h"
+#include "86EVA/VirtualMpg.h"
+#include "86EVA/VirtualKeypad.h"
+#include "86EVA/VirtualLcd.h"
+#include "86EVA/VirtualMic.h"
+#include "86EVA/VirtualSpeaker.h"
+#include "86EVA/VirtualServo.h"
+#include "86EVA/VirtualCNC.h"
+#include "86EVA/VirtualEncoder.h"
+#include "86EVA/VirtualEMSensor.h"
+#include "86EVA/VirtualForceSensor.h"
 //If ChatGPT use the C++11 feature on for loops, will need to include initializer_list header
 #include <initializer_list>
 
@@ -30,7 +38,7 @@ class MyEVA {
 
     public:
         MyEVA();
-        int begin(void (*myCallback)(void) = NULL);
+        int begin(void (*userCallback)(void) = NULL, bool skipStart = false);
         void end();
 
         int digitalDataRead(int pin);
@@ -45,6 +53,8 @@ class MyEVA {
         int analogPinMode(int pin, uint32_t range);
         int analogWrite(int pin, int32_t value);
         int analogRead(int pin);
+        int voltageWrite(int pin, double value);
+        double voltageRead(int pin);
         int tone(int pin, uint32_t freq, uint32_t duration);
         double getUsVoltage(short alias);
         double getUpVoltage(short alias);
@@ -56,9 +66,11 @@ class MyEVA {
 };
 
 const char* getMachineName(int aliasAddress);
+void EthercatCallback(void);
 
 extern MyEVA EVA;
 extern EthercatMaster EcatMaster;
+
 
 extern MyVirtualCNC VirtualCNC1;
 extern MyVirtualCNC VirtualCNC2;

@@ -1,3 +1,6 @@
+/**
+ * @example JogControl.ino
+ */
 /*
   JOG Control
   This example implements the jog control on machine.

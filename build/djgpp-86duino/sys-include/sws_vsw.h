@@ -27,8 +27,9 @@ public:
     NetIfaceType getType() const override;
     EthernetFrame requestFrame() override;
     EthernetFrame receiveFrame(size_t *psize) override;
-    void sendFrame(EthernetFrame frame, size_t size) override;
+    int sendFrame(EthernetFrame frame, size_t size) override;
     void releaseFrame(EthernetFrame frame) override;
+    PtpInterface *ptpInterface(PtpTimestamping mode) override;
 
 private:
     static void PacketRecv(void* userData);

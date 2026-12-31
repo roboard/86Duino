@@ -385,6 +385,14 @@ int SwsSockClass::isInitialized()
     return sock->initialized;
 }
 
+PtpInterface *SwsSockClass::ptpInterface(PtpTimestamping mode)
+{
+    SwsSock_t *sock = (SwsSock_t *)this->_privateData;
+    if (sock == NULL || sock->iface == NULL)
+        return NULL;
+    return sock->iface->ptpInterface(mode);
+}
+
 int SwsSockClass::getChip()
 {
     SwsSock_t *sock = (SwsSock_t *)this->_privateData;

@@ -28,11 +28,11 @@
 class MotBlock
 {
   public:
-    long steps[MAX_AXIS];
+    unsigned long steps[MAX_AXIS];
     unsigned long step_event_count;
     long accelerate_until;
     long decelerate_after;
-    unsigned char direction_bits;
+    unsigned long direction_bits;
 
     double nominal_speed;
     double entry_speed;
@@ -47,6 +47,8 @@ class MotBlock
     unsigned long final_rate;
     unsigned long acceleration_st;
 
+    unsigned long plan_time;
+    bool avalable;
     double work[MAX_AXIS];
     double feed_rate;
     double current_speed[MAX_AXIS]; // Speed of path line segment

@@ -61,6 +61,8 @@ public:
     void setRetransmissionTimeout(uint16_t milliseconds) {}
     void setRetransmissionCount(uint8_t num) {}
 
+    PtpInterface *ptpInterface(PtpTimestamping mode = PTP_TIMESTAMP_AUTO);
+
     static void process();
 
     friend class EthernetClient;

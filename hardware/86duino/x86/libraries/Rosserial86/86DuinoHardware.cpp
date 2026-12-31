@@ -376,26 +376,44 @@ void Vortex86Hardware::init(char *p, long baud)
 				Serial1.begin(baud);
 				handle.port  = &Serial1;
 				handle.port_ = NULL;
-			} else if (strcmp(&pName[1], "Serial2") == 0) {
+			}
+            #if defined (HAVE_HWSERIAL2)
+            else if (strcmp(&pName[1], "Serial2") == 0) {
 				Serial2.begin(baud);
 				handle.port  = &Serial2;
 				handle.port_ = NULL;
-			} else if (strcmp(&pName[1], "Serial3") == 0) {
+			}
+            #endif
+            #if defined (HAVE_HWSERIAL3)
+            else if (strcmp(&pName[1], "Serial3") == 0) {
 				Serial3.begin(baud);
 				handle.port  = &Serial3;
 				handle.port_ = NULL;
-			} else if (strcmp(&pName[1], "Serial485") == 0) {
+			}
+            #endif
+            #if defined (HAVE_HWSERIAL485)
+            else if (strcmp(&pName[1], "Serial485") == 0) {
 				Serial485.begin(baud);
 				handle.port  = &Serial485;
 				handle.port_ = NULL;
-			}  else if (strcmp(&pName[1], "Serial232") == 0) {
+			}
+            #endif
+            #if defined (HAVE_HWSERIAL232)
+            else if (strcmp(&pName[1], "Serial232") == 0) {
 				Serial232.begin(baud);
 				handle.port  = &Serial232;
 				handle.port_ = NULL;
-			} else {
+			}
+            #endif
+            else {
 				Serial.begin(baud);
-				handle.port  = NULL;
+                #if defined (__86DUINO_QEC) || defined (__86DUINO_QEC_7) || defined (__86DUINO_QEC_9)  || defined (__86DUINO_QEC_15) || defined (__86DUINO_QEC_M2) || defined (__86DUINO_CYF001) || defined (__86DUINO_QEC_M02) || defined (__86DUINO_QEC_PPC104) || defined (__86DUINO_QEC_PPC9) || defined (__86DUINO_PPC9S) || defined (__86DUINO_PPC15S)
+				handle.port  = &Serial;
+				handle.port_ = NULL;
+                #else
+                handle.port  = NULL;
 				handle.port_ = &Serial;
+                #endif
 			}
 			
 		/* Initial Serial on DOS for Vortex86 chip. */
